@@ -1,7 +1,7 @@
 name: probar-windows
 on:
   push:
-    branches: [prueba-windows]
+    branches: [todo-windows]
 permissions:
   contents: read
 jobs:
