@@ -1,0 +1,42 @@
+name: probar-windows
+on:
+  push:
+    branches: [prueba-windows]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scripts de las 4 skills
+        shell: powershell
+        run: |
+          python -m pip install -q numpy pytest pillow
+          choco install ffmpeg -y --no-progress | Out-Null
+          python .github\pruebas\probar.py
+      - name: Instalar en Claude Code y en Codex
+        if: always()
+        shell: powershell
+        run: |
+          npm install -g @anthropic-ai/claude-code @openai/codex | Out-Null
+          claude plugin marketplace add "$env:GITHUB_WORKSPACE"
+          codex plugin marketplace add "$env:GITHUB_WORKSPACE"
+          $mal = 0
+          foreach ($n in "constructor-carruseles","editor-dopaminico","investigador-contenido","optimizador-bio-ig") {
+            claude plugin install "$n@nbl-skills"; if ($LASTEXITCODE) { $mal++; echo "FALLA claude $n" }
+            codex plugin add "$n@nbl-skills"; if ($LASTEXITCODE) { $mal++; echo "FALLA codex $n" }
+          }
+          claude plugin list
+          codex plugin list
+          exit $mal
+      - name: Los ZIP se descomprimen en Windows
+        if: always()
+        shell: powershell
+        run: |
+          foreach ($n in "constructor-carruseles","editor-dopaminico","investigador-contenido","optimizador-bio-ig") {
+            Expand-Archive "descargas\$n.zip" "$HOME\.agents\skills" -Force
+            if (-not (Test-Path "$HOME\.agents\skills\$n\SKILL.md")) { echo "FALLA $n"; exit 1 }
+            echo "OK $n"
+          }
