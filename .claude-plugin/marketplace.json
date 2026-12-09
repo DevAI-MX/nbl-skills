@@ -10,7 +10,7 @@
     {
       "name": "bienvenida",
       "description": "Presenta cada skill la primera vez que abres Claude Code: qué hace, qué pedirle y qué programas te faltan. Se instala sola con las demás.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Nomad Business Lab"
       },
@@ -20,7 +20,7 @@
     {
       "name": "constructor-carruseles",
       "description": "Arma carruseles de Instagram listos para subir en 6 formatos, rehace en tu marca un carrusel viral que te gustó y te da los prompts para generar las imágenes en ChatGPT.",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "author": {
         "name": "Nomad Business Lab"
       },
@@ -30,7 +30,7 @@
     {
       "name": "editor-dopaminico",
       "description": "Edita reels y shorts para retener: cortes en el silencio real, subtítulos exactos, música y efectos medidos en dB y LUFS, y una lista de QA con comandos antes de publicar.",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "author": {
         "name": "Nomad Business Lab"
       },
@@ -40,7 +40,7 @@
     {
       "name": "elevenlabs-expert",
       "description": "Voz con IA en ElevenLabs que suena humana: qué modelo, voz y ajustes usar en español mexicano, cómo clonar tu voz y qué plan necesitas para anuncios.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "author": {
         "name": "Nomad Business Lab"
       },
@@ -50,7 +50,7 @@
     {
       "name": "higgsfield-expert",
       "description": "Imagen y video con IA en Higgsfield: qué modelo elegir, cómo escribir el prompt, cómo hacer avatares que hablan con tu voz y cómo no quemar créditos.",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "author": {
         "name": "Nomad Business Lab"
       },
@@ -60,7 +60,7 @@
     {
       "name": "investigador-contenido",
       "description": "Investiga con datos reales qué funciona en Instagram y en la Biblioteca de anuncios de Meta: virales, cuentas, competencia, comentarios y anuncios, sin inventar un solo número.",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "author": {
         "name": "Nomad Business Lab"
       },
@@ -68,9 +68,19 @@
       "source": "./plugins/investigador-contenido"
     },
     {
+      "name": "narrativa-de-marca",
+      "description": "Te entrevista con preguntas, una por una, hasta armar tu narrativa de marca: personaje, historia de origen, quiénes son, cómo piensan y a dónde van. Guarda un archivo que Claude Code y Codex cargan para hablar como tu marca.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Nomad Business Lab"
+      },
+      "category": "Marketing",
+      "source": "./plugins/narrativa-de-marca"
+    },
+    {
       "name": "optimizador-bio-ig",
       "description": "Revisa tu perfil de Instagram como página de ventas, califica los 6 elementos que deciden si te escriben y te reescribe la bio lista para pegar, sin seguidores como prueba ni promesas infladas.",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "author": {
         "name": "Nomad Business Lab"
       },
@@ -80,7 +90,7 @@
     {
       "name": "ugc-ad-pipeline",
       "description": "Un anuncio UGC vertical de principio a fin: brief, guion, voz, persona, lip-sync, edición y entrega, usando ElevenLabs y Higgsfield.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "author": {
         "name": "Nomad Business Lab"
       },

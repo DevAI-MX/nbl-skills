@@ -1,7 +1,7 @@
 {
   "name": "ugc-ad-pipeline",
-  "version": "1.2.0",
-  "description": "Úsala cuando alguien quiera crear un anuncio o ad UGC completo — video vertical estilo creador (9:16), una persona hablando a cámara, comercial o testimonial con IA — o llevar una idea de marca hasta un video final editado combinando…",
+  "version": "1.3.0",
+  "description": "Orquesta un anuncio UGC vertical (9:16) con IA de principio a fin, una persona hablando a cámara estilo creador, comercial o testimonial, combinando imagen, voz y video hasta un MP4 editado; pide el sí antes de cada paso que cuesta y no…",
   "author": {
     "name": "Eduardo Solórzano"
   },

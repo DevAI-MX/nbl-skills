@@ -18,6 +18,10 @@ No necesita instalar nada.
 
 Para generar necesitas tu cuenta de Higgsfield, conectada por su MCP oficial o en su página. Generar cuesta créditos: siempre te dice el costo y espera tu sí.
 
+## La primera vez te pregunta
+
+Antes de trabajar te hace unas preguntas, una a la vez y con un ejemplo de respuesta: qué quieres generar (imagen, video o una persona que habla a cámara), en qué formato, cuántos créditos o qué plan tienes (si Higgsfield está conectado lo revisa solo, sin cobrar) y si tienes fotos o referencias propias. Lo que contestas se guarda en `~/.nbl-skills/higgsfield-expert.md` (Windows: `%USERPROFILE%\.nbl-skills\`) para no volver a preguntártelo; si algo cambia, dile y lo actualiza. También revisa si tienes conectado Higgsfield y, si no, te dice cómo conectarlo en Claude Code o en Codex.
+
 ## Dónde funciona
 
 | Dónde | Estado |

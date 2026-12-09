@@ -18,6 +18,10 @@ No necesita instalar nada.
 
 Para generar audio necesitas tu cuenta de ElevenLabs. Se puede conectar por su MCP oficial o usar su página. Generar cuesta créditos: siempre te pregunta antes.
 
+## La primera vez te pregunta
+
+Antes de trabajar te hace unas preguntas, una a la vez y con un ejemplo de respuesta: para qué es la voz (anuncio, reel o curso), en qué idioma y acento, si clonas tu voz o usas una de la biblioteca, y qué plan de ElevenLabs tienes (el gratis no sirve para anuncios). Lo que contestas se guarda en `~/.nbl-skills/elevenlabs-expert.md` (Windows: `%USERPROFILE%\.nbl-skills\`) para no volver a preguntártelo; si algo cambia, dile y lo actualiza. También revisa si tienes conectado ElevenLabs y, si no, te dice cómo conectarlo en Claude Code o en Codex.
+
 ## Dónde funciona
 
 | Dónde | Estado |

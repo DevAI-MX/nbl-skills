@@ -1,27 +1,39 @@
-# Mi marca
+# Cómo se guarda la marca
 
-## Mi contenido
-- Qué hago: [tema y tipo de contenido]
-- A quién le hablo: [situación, qué le preocupa, qué quiere lograr]
-- A quién le vendo y qué: [cliente y producto o servicio]
+Lo que la persona contesta en el arranque se guarda en `~/.nbl-skills/` (Windows: `%USERPROFILE%\.nbl-skills\`),
+una línea `- clave: valor (confirmado AAAA-MM-DD)` por dato. Solo se guarda lo que la persona confirmó.
 
-## Mi cuenta
-- @: [@usuario]
-- @ en TikTok (si es otro): [@usuario_tiktok]
-- Nombre en el perfil: [nombre]
-- Verificado: [sí / no]
-- Foto: marca/foto.jpg [o "no hay"]
+## `~/.nbl-skills/perfil.md` (lo comparten todas las skills de Nomad)
 
-## Mi regalo
-- Qué regalo: [guía, plantilla... o "nada por ahora"]
-- Palabra para pedirlo: [PALABRA]
-- Palabras ya activas en otros carruseles: en marca/palabras-activas.txt (una por renglón)
+```
+- nombre: [nombre en el perfil] (confirmado AAAA-MM-DD)
+- instagram: [@usuario] (confirmado AAAA-MM-DD)
+- nicho: [qué contenido hace y de qué tema, a quién ayuda, con qué problema y qué resultado] (confirmado AAAA-MM-DD)
+- avatar: [situación, qué le preocupa, qué quiere lograr] (confirmado AAAA-MM-DD)
+- oferta: [a quién le vende y qué producto o servicio] (confirmado AAAA-MM-DD)
+```
 
-## Mi diseño
-- Acento: [#hex]
-- Fondo oscuro: [#hex]  · Fondo claro: [#hex]
-- Fuente de títulos: [nombre]  · Fuente para resaltar: [nombre]  · Fuente de texto: [nombre]
-- Google Fonts: [url]
+Si otra skill ya escribió este archivo, se agrega solo lo que falte (también puede traer `pais` y `cta`).
 
-## Cómo hablo
-- [palabras que uso, cosas que nunca diría, tú o usted]
+## `~/.nbl-skills/constructor-carruseles.md` (solo esta skill)
+
+```
+- verificado: [sí / no] (confirmado AAAA-MM-DD)
+- tiktok: [@usuario_tiktok, si es otro] (confirmado AAAA-MM-DD)
+- foto: [ruta de la foto de perfil, o "no hay"] (confirmado AAAA-MM-DD)
+- regalo: [guía, plantilla... o "nada por ahora"] (confirmado AAAA-MM-DD)
+- palabra: [PALABRA para pedir el regalo] (confirmado AAAA-MM-DD)
+- colores: acento [#hex], fondo oscuro [#hex], fondo claro [#hex] (confirmado AAAA-MM-DD)
+- fuentes: títulos [nombre], resaltar [nombre], texto [nombre], Google Fonts [url] (confirmado AAAA-MM-DD)
+- como_hablo: [palabras que usa, cosas que nunca diría, tú o usted] (confirmado AAAA-MM-DD)
+```
+
+## En la carpeta de trabajo (los leen los scripts)
+
+- `marca/marca.css`: las variables de `assets/plantillas/base.css.txt` con sus colores y fuentes, y arriba,
+  en un comentario, la URL de Google Fonts. Se arma con lo guardado en `constructor-carruseles.md`.
+- `marca/palabras-activas.txt`: las palabras ya activas en otros carruseles, una por renglón.
+- `marca/foto.jpg`: la foto de perfil, si el formato la usa.
+
+Versiones anteriores guardaban todo esto en `marca/perfil.md` de la carpeta de trabajo. Si existe, se lee y se
+ofrece pasar sus datos a `~/.nbl-skills/`.

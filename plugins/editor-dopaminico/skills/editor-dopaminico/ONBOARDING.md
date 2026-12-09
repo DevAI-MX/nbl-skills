@@ -23,6 +23,18 @@ Edita videos verticales (reels, TikTok, anuncios a cámara) para que no los pase
 
 La música y los efectos los pones tú, con licencia. Los gráficos animados necesitan un motor aparte (HyperFrames) o un editor como CapCut.
 
+Si falta un programa, te digo para qué sirve y el comando para tu sistema; con tu sí lo instalo y lo vuelvo a revisar (hasta 3 intentos). Si decides no instalarlo, te digo qué partes no van a funcionar y seguimos con lo demás.
+
+## Antes de editar te pregunto (una cosa a la vez)
+
+- Tu nicho: a quién ayudas, con qué problema y qué resultado. Sirve para elegir música y b-roll.
+- Qué quieres con el video (editarlo completo, solo quitar silencios, revisarlo) y dónde está el archivo.
+- El formato de edición. Si no sabes, te propongo dos o tres.
+- Si lleva música y de dónde la sacas (tu librería con licencia o sin música).
+- Opcional: a qué red va (Instagram por omisión), dónde te entrego el video (una carpeta `listos` junto al crudo por omisión), tus fuentes y colores.
+
+Lo que contestas se guarda en `~/.nbl-skills/` (Windows: `%USERPROFILE%\.nbl-skills\`): tu nicho en `perfil.md`, que comparten todas las skills, y lo de edición en `editor-dopaminico.md`. La próxima vez no te lo vuelvo a preguntar; si algo cambia, dímelo y lo actualizo.
+
 ## Dónde funciona
 
 | Dónde | Estado |

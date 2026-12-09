@@ -18,8 +18,9 @@ import shutil
 import subprocess
 import sys
 
-from seleccion import (carruseles_por_idioma, carruseles_virales, elegir_por_cuota, fecha_de_publicacion, mediana_vistas_por_like,
-                       reels_virales, tope_por_cuenta)
+from seleccion import (IDIOMA_FUERA, IDIOMAS_DE_INVESTIGACION, carruseles_por_idioma, carruseles_virales, conteo_por_idioma,
+                       elegir_por_cuota, fecha_de_publicacion, mediana_vistas_por_like, reels_virales, separar_por_cuota,
+                       tope_por_cuenta, validar_cuotas, validar_idiomas)
 
 TIPO_VIDEO, TIPO_CARRUSEL = 2, 8
 MARGEN_POOL = 3
@@ -27,7 +28,12 @@ MARGEN_CARRUSELES_EN_POOL = 1.5
 LOTES = 3
 IDIOMA = {'en': 'Inglés', 'pt': 'Portugués', 'es': 'Español', 'otro': 'Otro idioma'}
 LARGO_CAPTION = 600
-CARRUSELES_APARTE, CARRUSELES_POR_CUENTA_APARTE = 12, 2
+# [PENDIENTE] Cuántos carruseles van por omisión en la sección aparte (por idioma) no está definido por el dueño.
+# Este es el único lugar: mientras valga None, la skill lo pregunta y lo guarda en config.json
+# como carruseles_aparte_por_idioma.
+CARRUSELES_APARTE_POR_IDIOMA = None
+CARRUSELES_POR_CUENTA_APARTE = 2
+IDIOMAS_DE_CLASIFICACION = IDIOMAS_DE_INVESTIGACION + (IDIOMA_FUERA,)
 
 
 class Investigacion:
@@ -50,8 +56,11 @@ class Investigacion:
 
     def carruseles_aparte(self):
         """Cupo por idioma y orden de idiomas de la sección aparte de carruseles."""
-        return (self.config.get('carruseles_aparte_por_idioma', CARRUSELES_APARTE),
-                self.config.get('orden_carruseles_aparte', list(self.config['cuotas'])))
+        cupo = self.config.get('carruseles_aparte_por_idioma', CARRUSELES_APARTE_POR_IDIOMA)
+        if cupo is None:
+            raise ValueError('Falta carruseles_aparte_por_idioma en config.json: cuántos carruseles van aparte por idioma '
+                             '[PENDIENTE de definir por omisión]. Pregúntaselo a la persona y guárdalo ahí.')
+        return cupo, self.config.get('orden_carruseles_aparte', list(self.config['cuotas']))
 
     def texto(self, nombre):
         with open(self.ruta(nombre), encoding='utf-8') as archivo:
@@ -151,15 +160,17 @@ def paso_cuentas(inv):
 
 
 def cuentas_aceptadas(inv):
-    """Idioma de cada cuenta del nicho sin exclusiones."""
-    return {c['cuenta']: c['idioma'] for c in inv.leer('clasificacion_cuentas.json')
-            if c['nicho'] in ('si', 'mixto') and not c['excluir_por']}
+    """Idioma de cada cuenta del nicho sin exclusiones. Un idioma inválido detiene la corrida."""
+    aceptadas = [c for c in inv.leer('clasificacion_cuentas.json') if c['nicho'] in ('si', 'mixto') and not c['excluir_por']]
+    validar_idiomas(aceptadas, IDIOMAS_DE_CLASIFICACION, 'cuenta')
+    return {c['cuenta']: c['idioma'] for c in aceptadas}
 
 
 def piezas_del_pool(inv):
     """Por idioma de la cuenta, las de más alcance (tope por cuenta) hasta MARGEN_POOL veces el cupo,
     más los carruseles con más likes de cada idioma para la sección aparte. Lo demás no puede entrar en la lista final.
     El idioma de la cuenta se copia a 'idioma' para agrupar; la clasificación de cada pieza lo reemplaza después."""
+    validar_cuotas(inv.config['cuotas'])
     idioma_de = cuentas_aceptadas(inv)
     candidatos = [{**c, 'idioma_cuenta': idioma_de[c['cuenta']], 'idioma': idioma_de[c['cuenta']]}
                   for c in inv.leer('candidatos.json') if c['cuenta'] in idioma_de]
@@ -229,6 +240,8 @@ def paso_elegibles(inv):
     # Los agentes a veces devuelven el id como texto: se normaliza a entero para cruzarlo con el pool.
     clasificacion = {int(c['id']): {**c, 'id': int(c['id'])}
                      for n in range(LOTES) for c in inv.leer(f'clasificacion_lote_{n + 1}.json')}
+    validar_idiomas([c for c in clasificacion.values() if c['en_nicho'] and not c['excluir']], IDIOMAS_DE_CLASIFICACION,
+                    'pieza clasificada')
     a_mano = inv.config.get('excluidas_a_mano', {'cuentas': [], 'codes': []})
     fechas, elegibles, sin_fecha = fechas_reales(inv), [], []
     for pieza in inv.leer('pool.json'):
@@ -249,9 +262,24 @@ def paso_elegibles(inv):
           f'sin fecha real confirmada: {len(sin_fecha)}')
 
 
+def texto_conteo_por_idioma(final, cuotas):
+    """«Inglés 27 de 25 (2 completan lo que faltó), Español 8 de 10 (faltaron 2)», en el orden de la cuota."""
+    partes = []
+    for c in conteo_por_idioma(final, cuotas):
+        notas = ([f"{c['completan_faltante']} completan lo que faltó"] if c['completan_faltante'] else []) + \
+                ([f"faltaron {c['faltaron']}"] if c['faltaron'] else [])
+        partes.append(f"{IDIOMA[c['idioma']]} {c['entregadas']} de {c['pedidas']}" + (f" ({'; '.join(notas)})" if notas else ''))
+    return ', '.join(partes) + '.'
+
+
 def paso_final(inv):
-    final = elegir_por_cuota(inv.leer('elegibles.json'), inv.config['cuotas'], inv.config['max_por_cuenta'])
+    cuotas = inv.config['cuotas']
+    dentro, fuera = separar_por_cuota(inv.leer('elegibles.json'), cuotas)
+    final = elegir_por_cuota(dentro, cuotas, inv.config['max_por_cuenta'])
     inv.guardar('final.json', final)
+    if fuera:
+        print(f'{sum(fuera.values())} elegibles no entran por estar fuera de la cuota de idiomas: {fuera}')
+    print(f'Conteo por idioma: {texto_conteo_por_idioma(final, cuotas)}')
     for p in final:
         print(p['n'], p['idioma'], p['formato'], p['cuenta'], p['seguidores'], p['vistas'] or p['likes'],
               p['fecha_real'], p['tema'])
@@ -341,6 +369,7 @@ def paso_documento(inv):
     final, config = inv.leer('final.json'), inv.config
     partes = [f"# {config['titulo']}", f"_{config['subtitulo']}_\n", inv.texto('tendencias_texto.md') + '\n',
               f'## Los {len(final)}\n',
+              f"**Conteo por idioma:** {texto_conteo_por_idioma(final, config['cuotas'])}\n",
               '| # | Cuenta | Seguidores | Mercado | Idioma | Formato | Alcance | Relación | Fecha | Tema | Gancho de portada | Enlace |',
               '|---|---|---|---|---|---|---|---|---|---|---|---|']
     partes += [fila(p) for p in final]

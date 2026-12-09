@@ -24,6 +24,14 @@ Investiga con datos reales qué funciona en Instagram y en la Biblioteca de anun
 
 Para Instagram necesitas una **cuenta secundaria**, nunca la principal: la abres tú una vez en un navegador aparte y tú escribes la contraseña. ffmpeg y Whisper solo hacen falta para los guiones.
 
+## Antes de empezar te pregunta lo que necesita
+
+La primera vez revisa qué programas tienes (solo los de lo que pediste) y te pregunta, **una cosa a la vez**, lo que falta para tu encargo: tu nicho y tu avatar, tu país, qué quieres investigar, si tienes una cuenta secundaria de Instagram y qué navegador usas. No adivina nada.
+
+Para buscar virales ya trae sus reglas: solo Instagram, últimos 3 meses, 50 reels (25 en inglés, 15 en portugués y 10 en español), máximo 3 por cuenta. Te las dice y te pregunta una sola vez si quieres cambiar algo.
+
+Lo que contestas se guarda en tu computadora, en `~/.nbl-skills/` (Windows: `%USERPROFILE%\.nbl-skills\`), para no volver a preguntártelo. Si algo cambia, dile y lo actualiza.
+
 ## Dónde funciona
 
 | Dónde | Estado |

@@ -42,6 +42,7 @@ class PruebaDePuntaAPunta(unittest.TestCase):
         escribir(self.dir, 'config.json', {
             'titulo': 'Virales de prueba', 'subtitulo': 'Datos inventados', 'desde': '2026-01-01',
             'min_likes_video': 100, 'min_likes_carrusel': 100, 'cuotas': {'en': 1, 'es': 1}, 'max_por_cuenta': 3,
+            'carruseles_aparte_por_idioma': 12,
             'salida_md': 'salida/doc.md', 'carpeta_portadas': 'salida/portadas',
             'excluidas_a_mano': {'cuentas': [], 'codes': ['A2']}, 'grupos': [['Ganchos', 'gancho']]})
         escribir(self.dir, 'serp.json', {'done': {'ganchos': 3}, 'media': {
@@ -64,11 +65,11 @@ class PruebaDePuntaAPunta(unittest.TestCase):
             pasos.PASOS[nombre](pasos.Investigacion(self.dir))
         return salida.getvalue()
 
-    def clasificar_pool(self):
+    def clasificar_pool(self, idioma_de=lambda p: p['idioma']):
         for n in range(1, pasos.LOTES + 1):
             lote = leer(self.dir, f'lote_{n}.json')
             escribir(self.dir, f'clasificacion_lote_{n}.json', [{
-                'id': str(p['id']), 'idioma': p['idioma'], 'en_nicho': True, 'excluir': [], 'tema': 'Ganchos y retención',
+                'id': str(p['id']), 'idioma': idioma_de(p), 'en_nicho': True, 'excluir': [], 'tema': 'Ganchos y retención',
                 'gancho_portada': f"PORTADA {p['code']}", 'gancho_caption': '', 'de_que_trata': 'Enseña ganchos.',
                 'formato_visual': 'Creador a cámara', 'mercado': 'EE. UU.' if p['idioma'] == 'en' else ''} for p in lote])
 
@@ -109,10 +110,54 @@ class PruebaDePuntaAPunta(unittest.TestCase):
         with open(os.path.join(self.dir, 'salida/doc.md'), encoding='utf-8') as archivo:
             documento = archivo.read()
         self.assertIn('| # | Cuenta | Seguidores | Mercado | Idioma |', documento)
+        self.assertIn('**Conteo por idioma:** Inglés 1 de 1, Español 1 de 1.', documento)
         self.assertIn('| 1 | @cuenta_c | 20,000 | EE. UU. | Inglés | carrusel |', documento)
         self.assertIn('| 2 | @cuenta_b | 80,000 | no visible | Español | reel | 2,000,000 vistas | 25.0x (nivel S) |', documento)
         self.assertIn('## Aparte: los 12 carruseles con más likes de cada idioma', documento)
         self.assertIn('## Método y límites', documento)
+
+    def hasta_el_pool(self):
+        self.paso('listas')
+        self.paso('candidatos')
+        self.paso('cuentas')
+        escribir(self.dir, 'clasificacion_cuentas.json', [
+            {'cuenta': 'cuenta_a', 'nicho': 'si', 'idioma': 'en', 'excluir_por': []},
+            {'cuenta': 'cuenta_b', 'nicho': 'si', 'idioma': 'es', 'excluir_por': []},
+            {'cuenta': 'cuenta_c', 'nicho': 'mixto', 'idioma': 'en', 'excluir_por': []}])
+        self.paso('pool')
+
+    def test_idioma_invalido_en_la_clasificacion_de_piezas_detiene_la_corrida(self):
+        self.hasta_el_pool()
+        self.clasificar_pool(lambda p: 'Español' if p['code'] == 'B1' else p['idioma'])
+        with self.assertRaises(ValueError) as error:
+            self.paso('elegibles')
+        self.assertIn('Español', str(error.exception))
+
+    def test_pieza_en_otro_idioma_no_entra_y_se_reporta_con_numeros(self):
+        self.hasta_el_pool()
+        self.clasificar_pool(lambda p: 'otro' if p['code'] == 'B1' else p['idioma'])
+        self.paso('elegibles')
+        salida = self.paso('final')
+        self.assertNotIn('B1', [p['code'] for p in leer(self.dir, 'final.json')])
+        self.assertIn("fuera de la cuota de idiomas: {'otro': 1}", salida)
+        self.assertIn('Español 0 de 1', salida)
+
+    def test_idioma_invalido_en_la_clasificacion_de_cuentas_detiene_la_corrida(self):
+        self.paso('listas')
+        self.paso('candidatos')
+        escribir(self.dir, 'clasificacion_cuentas.json', [
+            {'cuenta': 'cuenta_a', 'nicho': 'si', 'excluir_por': []}])
+        with self.assertRaises(ValueError) as error:
+            self.paso('faltantes')
+        self.assertIn('cuenta_a', str(error.exception))
+
+    def test_sin_cantidad_de_carruseles_aparte_pide_el_dato(self):
+        config = leer(self.dir, 'config.json')
+        del config['carruseles_aparte_por_idioma']
+        escribir(self.dir, 'config.json', config)
+        with self.assertRaises(ValueError) as error:
+            pasos.Investigacion(self.dir).carruseles_aparte()
+        self.assertIn('carruseles_aparte_por_idioma', str(error.exception))
 
 
 class PruebaCarpetaDeEscaneos(unittest.TestCase):

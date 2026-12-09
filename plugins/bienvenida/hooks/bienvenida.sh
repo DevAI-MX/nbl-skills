@@ -67,7 +67,9 @@ Antes de atender su primer mensaje, aunque pida otra cosa, preséntale cada una,
 2. Tres frases de ejemplo que puede decirte para usarla.
 3. Qué programas necesita. Revisa con un comando si ya los tiene, en su sistema (Mac o Windows). Si falta alguno, dile
    cuál y ofrece instalarlo. No instales nada sin su sí. Si no necesita nada, dilo.
-4. Ofrécele una prueba de 2 minutos con algo suyo.
+4. Dile que la primera vez que la use le va a preguntar lo que necesita (su nicho, qué quiere producir y los datos de
+   su trabajo), una pregunta a la vez, y que lo guarda en ~/.nbl-skills/ para no volver a preguntarlo.
+5. Ofrécele una prueba de 2 minutos con algo suyo.
 Si son varias, una tabla corta con las tres primeras y al final la oferta de prueba. Después atiende lo que pidió, en el
 mismo turno. Ya quedaron marcadas como presentadas: no repitas el «Primer uso» de su SKILL.md.
 TXT

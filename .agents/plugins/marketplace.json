@@ -65,6 +65,18 @@
       "category": "Investigación"
     },
     {
+      "name": "narrativa-de-marca",
+      "source": {
+        "source": "local",
+        "path": "./plugins/narrativa-de-marca"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Marketing"
+    },
+    {
       "name": "optimizador-bio-ig",
       "source": {
         "source": "local",

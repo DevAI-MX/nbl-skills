@@ -73,6 +73,36 @@ class Estructura(unittest.TestCase):
         self.assertIn("la bio viene como código: debe ser texto plano", reglas(bio))
 
 
+class LimiteDeInstagram(unittest.TestCase):
+    """Instagram corta la bio en 150 caracteres (cuentan espacios y saltos de línea). El enlace va en su
+    campo propio, así que la línea que solo trae el enlace no cuenta."""
+
+    REGLA_PREFIJO = "la bio pasa de 150 caracteres"
+
+    def largas(self, texto):
+        return [r for r in reglas(texto) if r.startswith(self.REGLA_PREFIJO)]
+
+    def test_bio_de_exactamente_150_caracteres_pasa(self):
+        relleno = "🎯 Te ayudo a vender más\n🏆 +120 alumnos con su primera venta\n👇 Empieza aquí "
+        bio = relleno + "x" * (150 - len(relleno)) + "\ntupagina.com/empieza"
+        self.assertEqual(self.largas(bio), [])
+
+    def test_bio_de_151_caracteres_falla(self):
+        relleno = "🎯 Te ayudo a vender más\n🏆 +120 alumnos con su primera venta\n👇 Empieza aquí "
+        bio = relleno + "x" * (151 - len(relleno)) + "\ntupagina.com/empieza"
+        self.assertEqual(self.largas(bio), ["la bio pasa de 150 caracteres (tiene 151)"])
+
+    def test_el_enlace_en_su_linea_no_cuenta(self):
+        bio = BIO_BUENA.replace("tupagina.com/empieza", "https://tupagina.com/" + "a" * 120)
+        self.assertEqual(self.largas(bio), [])
+
+    def test_los_saltos_de_linea_si_cuentan(self):
+        linea = "🎯 " + "a" * 48
+        bio = "\n".join([linea, linea, linea]) + "\ntupagina.com"
+        self.assertEqual(len("\n".join([linea, linea, linea])), 152)
+        self.assertEqual(self.largas(bio), ["la bio pasa de 150 caracteres (tiene 152)"])
+
+
 class Vocabulario(unittest.TestCase):
     def assert_prohibida(self, frase):
         bio = f"🎯 {frase}\n👇 Empieza aquí\ntupagina.com"

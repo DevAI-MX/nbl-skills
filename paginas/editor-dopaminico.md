@@ -51,6 +51,22 @@ codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add editor-dopami
 
 La música y los efectos los pones tú, con licencia. Los gráficos animados necesitan un motor aparte (HyperFrames) o un editor como CapCut.
 
+Si falta un programa, la skill te dice para qué sirve y el comando para tu sistema; con tu sí lo instala y lo vuelve a revisar (hasta 3 intentos). Si decides no instalarlo, te dice qué partes no van a funcionar y sigue con lo demás.
+
+## Lo que te pregunta antes de editar (una cosa a la vez)
+
+- Tu nicho: a quién ayudas, con qué problema y qué resultado.
+- Qué quieres con el video (editarlo completo, solo quitar silencios, revisarlo) y dónde está el archivo.
+- El formato de edición. Si no sabes, te propone dos o tres.
+- Si lleva música y de dónde la sacas (tu librería con licencia o sin música).
+- Opcional: a qué red va (Instagram por omisión), dónde te entrega el video, tus fuentes y colores.
+
+Lo que contestas se guarda en `~/.nbl-skills/` (Windows: `%USERPROFILE%\.nbl-skills\`): tu nicho en `perfil.md`, que comparten todas las skills, y lo de edición en `editor-dopaminico.md`. No te lo vuelve a preguntar. Si usabas un `*.local.md` de una versión anterior, lo sigue leyendo y te ofrece pasarlo.
+
+## Lo que no hace
+
+No escribe guiones ni ganchos, no enseña a grabarse, no genera voz ni video con IA (para eso están `elevenlabs-expert` y `higgsfield-expert`) y no publica: te entrega el archivo y tú decides.
+
 ## Dónde funciona
 
 | Dónde | Estado |
@@ -64,4 +80,4 @@ La música y los efectos los pones tú, con licencia. Los gráficos animados nec
 
 Baja el ZIP y súbelo en Configuración → Capacidades → Skills: https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/editor-dopaminico.zip
 
-Versión 0.2.1.
+Versión 0.3.0.

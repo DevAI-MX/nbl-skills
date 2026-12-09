@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 LINEAS_DE_LA_BIO = 3
+MAX_CARACTERES = 150  # límite de la bio en Instagram; cuentan espacios y saltos de línea
 GENERAL = 0
 
 LLAMADA = r"(llamada|videollamada|sesion|consulta|asesoria|diagnostico|valoracion|evaluacion)"
@@ -79,6 +80,7 @@ def revisar(texto):
         _vocabulario(numeradas)
         + _lineas_de_contenido(numeradas)
         + _bio_completa(texto)
+        + _largo(numeradas)
     )
 
 
@@ -107,6 +109,14 @@ def _lineas_de_contenido(numeradas):
         if OTRA_CUENTA.search(linea):
             fallas.append(Falla(numero, "menciona otra cuenta: la bio no manda a cuentas secundarias", linea))
     return fallas
+
+
+def _largo(numeradas):
+    """El enlace va en su propio campo de Instagram: la línea que solo trae el enlace no cuenta."""
+    texto = "\n".join(l.strip() for _, l in numeradas if _es_contenido(l))
+    if len(texto) > MAX_CARACTERES:
+        return [Falla(GENERAL, f"la bio pasa de {MAX_CARACTERES} caracteres (tiene {len(texto)})")]
+    return []
 
 
 def _es_contenido(linea):

@@ -1,9 +1,9 @@
 import datetime
 import unittest
 
-from seleccion import (carrusel_es_viral, carruseles_por_idioma, carruseles_virales, cascada_comentarios, elegir_por_cuota,
-                       es_viral, es_viral_nivel_2, fecha_de_pk, fecha_de_publicacion, mediana_vistas_por_like, nivel,
-                       reels_virales, tope_por_cuenta)
+from seleccion import (IdiomaInvalido, carrusel_es_viral, carruseles_por_idioma, carruseles_virales, cascada_comentarios,
+                       conteo_por_idioma, elegir_por_cuota, es_viral, es_viral_nivel_2, fecha_de_pk, fecha_de_publicacion,
+                       mediana_vistas_por_like, nivel, reels_virales, separar_por_cuota, tope_por_cuenta)
 
 PK_CON_FECHA_CONOCIDA = '3963304110324151101'  # id de reel público con fecha conocida; no es teléfono (vault:inventado)
 TAKEN_AT_CONOCIDO = 1786895789  # segundos unix, no es teléfono (vault:inventado)
@@ -172,6 +172,58 @@ class PruebasCarruselesPorIdioma(unittest.TestCase):
 
     def test_idioma_sin_carruseles_queda_vacio(self):
         self.assertEqual(carruseles_por_idioma([], ['es'], cupo=5, maximo_por_cuenta=2), [('es', [])])
+
+
+class PruebasIdiomasReglaDura(unittest.TestCase):
+    """Idiomas, orden y cuota son reglas duras: nada entra ni se cae en silencio por su idioma."""
+
+    def pieza(self, code, idioma, alcance=1, cuenta=None):
+        datos = {'code': code, 'cuenta': cuenta or code, 'alcance': alcance}
+        return datos if idioma is None else {**datos, 'idioma': idioma}
+
+    def test_pieza_sin_idioma_falla_con_mensaje_claro(self):
+        with self.assertRaises(IdiomaInvalido) as error:
+            elegir_por_cuota([self.pieza('SIN1', None)], {'en': 1}, 3)
+        self.assertIn('SIN1', str(error.exception))
+        self.assertIn('en, pt o es', str(error.exception))
+
+    def test_pieza_con_idioma_fuera_de_la_lista_falla(self):
+        for idioma in ('fr', 'Español', 'otro', ''):
+            with self.assertRaises(IdiomaInvalido, msg=idioma):
+                elegir_por_cuota([self.pieza('X1', 'en'), self.pieza('X2', idioma)], {'en': 1}, 3)
+
+    def test_pieza_de_un_idioma_valido_que_no_esta_en_la_cuota_falla(self):
+        with self.assertRaises(IdiomaInvalido) as error:
+            elegir_por_cuota([self.pieza('P1', 'pt')], {'en': 1, 'es': 1}, 3)
+        self.assertIn('P1', str(error.exception))
+
+    def test_cuota_con_idioma_que_no_se_investiga_o_cupo_invalido_falla(self):
+        for cuotas in ({'fr': 1}, {}, {'en': -1}, {'en': '25'}, {'en': True}):
+            with self.assertRaises(IdiomaInvalido, msg=cuotas):
+                elegir_por_cuota([], cuotas, 3)
+
+    def test_las_que_completan_lo_que_falto_quedan_marcadas_y_se_cuentan(self):
+        piezas = [self.pieza(f'E{n}', 'en', 10 - n) for n in range(4)] + [self.pieza('S1', 'es')]
+        final = elegir_por_cuota(piezas, {'en': 2, 'pt': 1, 'es': 2}, 3)
+        self.assertEqual([(p['code'], p['completa_faltante']) for p in final],
+                         [('E0', False), ('E1', False), ('E2', True), ('E3', True), ('S1', False)])
+        self.assertEqual(conteo_por_idioma(final, {'en': 2, 'pt': 1, 'es': 2}), [
+            {'idioma': 'en', 'pedidas': 2, 'entregadas': 4, 'completan_faltante': 2, 'faltaron': 0},
+            {'idioma': 'pt', 'pedidas': 1, 'entregadas': 0, 'completan_faltante': 0, 'faltaron': 1},
+            {'idioma': 'es', 'pedidas': 2, 'entregadas': 1, 'completan_faltante': 0, 'faltaron': 1}])
+
+    def test_separar_por_cuota_aparta_y_cuenta_lo_que_no_va(self):
+        piezas = [self.pieza('A', 'en'), self.pieza('B', 'pt'), self.pieza('C', 'otro'), self.pieza('D', 'otro')]
+        dentro, fuera = separar_por_cuota(piezas, {'en': 1, 'es': 1})
+        self.assertEqual(([p['code'] for p in dentro], fuera), (['A'], {'pt': 1, 'otro': 2}))
+
+    def test_separar_por_cuota_tambien_falla_sin_idioma(self):
+        with self.assertRaises(IdiomaInvalido):
+            separar_por_cuota([self.pieza('N1', None)], {'en': 1})
+
+    def test_carruseles_aparte_con_idioma_que_no_se_investiga_falla(self):
+        with self.assertRaises(IdiomaInvalido):
+            carruseles_por_idioma([], ['fr'], cupo=5, maximo_por_cuenta=2)
 
 
 if __name__ == '__main__':

@@ -1,7 +1,7 @@
 {
   "name": "bienvenida",
-  "version": "1.0.0",
-  "description": "Úsala cuando alguien pregunte qué skills tiene instaladas, para qué sirve cada una, cómo se usa una skill que acaba de instalar, «qué puedo hacer con esto», «enséñame mis skills», «preséntame la skill X otra vez» o «vuelve a darme la…",
+  "version": "1.1.0",
+  "description": "Presenta las skills del catálogo de Nomad que la persona tiene instaladas, explica para qué sirve cada una y cómo pedírsela, vuelve a dar la bienvenida de una skill y enseña lo que las skills guardaron de ella en ~/.nbl-skills/. Se instala…",
   "author": {
     "name": "Eduardo Solórzano"
   }

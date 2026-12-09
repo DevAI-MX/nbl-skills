@@ -38,24 +38,45 @@ Los carruseles no muestran vistas (una extensión que diga «Vistas: 0» da un d
 
 ## Parámetros de una investigación viral
 
-Los parámetros confirmados se recitan antes de cada corrida y se pregunta solo lo que cambie (guárdalos en `*.local.md`).
-Los que se usan por omisión:
+Estos son los valores por omisión, confirmados por el dueño. La skill ya los trae: en el arranque se recitan y se
+pregunta **una sola vez** si la persona quiere cambiar alguno. Lo que confirme (los de omisión o sus cambios) se guarda
+en `~/.nbl-skills/investigador-contenido.md` y se recita antes de cada corrida.
 
 - Plataforma: solo Instagram.
-- Idiomas y cuota: inglés, luego portugués, luego español, 25/15/10 de 50. El orden ha cambiado entre encargos (una
-  serie de corridas fue con español primero): **pregunta si no lo dicen**.
 - Ventana: últimos 3 meses (para noticias, unos pocos días).
+- Cantidad e idiomas: 50 reels, 25 en inglés, 15 en portugués y 10 en español, en ese orden. En `config.json`:
+  `"cuotas": {"en": 25, "pt": 15, "es": 10}`.
+- Criterio de reel: la tabla de arriba (menos de 50 mil seguidores, vistas de al menos 10 veces sus seguidores; 50 mil
+  o más, más de 1 millón de vistas).
 - Máximo 3 piezas por cuenta (`tope_por_cuenta()`).
-- Excluir: lujo como estilo de vida, humor y memes del nicho, contenido dirigido a la audiencia que el encargo
-  excluye (por ejemplo, si el avatar son hombres, lo dirigido a mujeres) y lo que no sea del nicho. Los recortes de
-  pódcast de personas conocidas sí cuentan.
+- Carruseles: el umbral sale de los likes con la mediana de vistas por like de los reels de la misma investigación
+  (sección Carruseles). Cuántos van por omisión: **[PENDIENTE]**. Es un solo parámetro,
+  `CARRUSELES_APARTE_POR_IDIOMA` en `scripts/virales/pasos.py` (en `config.json`: `carruseles_aparte_por_idioma`).
+  Mientras siga pendiente, pregúntalo; sin ese dato el paso se detiene con un mensaje.
+- Excluir: lujo como estilo de vida, memes y humor del nicho, contenido dirigido a una audiencia que no es el avatar de
+  la persona y lo que esté fuera del nicho. Los recortes de pódcast sí cuentan.
 - Likes mínimos en la búsqueda para escanear una cuenta: 1,000.
 - Si una cuenta sube el mismo video varias veces (con vistas distintas), se cuenta una vez.
 - Las cuentas oficiales de las marcas que se buscan (por ejemplo la cuenta de una app cuando buscas esa app) se
   excluyen y se reportan aparte.
 
-Cuando la cuota de un idioma no se llena, `elegir_por_cuota()` completa con el primer idioma de la lista y con ningún
-otro: dilo en el documento («faltaron 4 en español; se completaron con inglés»).
+## Idiomas: reglas duras
+
+Se cumplen siempre; el código las hace cumplir (`seleccion.py`, `pasos.py`, `carruseles.py`) y se detiene con un
+mensaje si algo no cuadra.
+
+1. Solo inglés (`en`), portugués (`pt`) y español (`es`). Idiomas, orden y cuota se fijan en el arranque y se guardan;
+   nunca se arranca una investigación viral sin tenerlos confirmados.
+2. Cada pieza lleva su campo `idioma` (`en`, `pt` o `es`), decidido por el idioma del contenido (caption, audio o texto
+   en pantalla), no por el país de la cuenta. Lo que no está en ninguno de los tres se marca `otro` y no entra. Una
+   pieza sin idioma o con otro valor detiene la corrida (`IdiomaInvalido`).
+3. Si la cuota de un idioma no se llena, `elegir_por_cuota()` completa con el primer idioma de la lista y con ningún
+   otro; si tampoco alcanza, la lista sale corta. Las que completan salen con `completa_faltante` y se reporta con
+   números («faltaron 4 en español; se completaron con inglés»).
+4. El documento final trae el conteo por idioma (`pasos.py documento` lo escribe bajo la tabla).
+5. Las búsquedas de cada idioma usan términos del nicho propios de ese idioma, de 2 palabras (con 3 o más el buscador
+   devuelve 0). No se traduce palabra por palabra: se usa como lo dice la gente de ese idioma.
+6. Los ganchos se citan en su idioma original. Si se traducen, la traducción va aparte y marcada como traducción.
 
 ## Competidores
 
@@ -96,4 +117,5 @@ Funciones puras, sin red ni archivos. Esperan un escaneo por cuenta como el que 
 ```
 
 `type` es `clips` para reels y `carousel_container` para carruseles (estos llevan `slides` y no `play_count`). Para
-cuotas por idioma, cada pieza necesita un campo `idioma` que pone la clasificación.
+cuotas por idioma, cada pieza necesita un campo `idioma` (`en`, `pt` o `es`; `otro` si no es ninguno) que pone la
+clasificación; sin él, la selección falla en vez de descartar la pieza en silencio.

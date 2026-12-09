@@ -1,7 +1,10 @@
 # Recolectores y pipeline: cómo correr la investigación de punta a punta
 
 Todo está en `scripts/`. Las rutas de abajo son relativas a esa carpeta. Pruebas de todo (sin red, sin navegador):
-`bash scripts/probar.sh`.
+`python3 scripts/probar.py` (Windows: `py -3 scripts/probar.py`).
+
+Los comandos de abajo se escriben con `python3`, como en Mac. En Windows cambia `python3` por `py -3` (o `python` si
+`py` no existe) y pon antes `$env:PYTHONUTF8=1` en PowerShell para que los acentos no se rompan.
 
 ## Requisitos y configuración
 
@@ -10,7 +13,18 @@ Todo está en `scripts/`. Las rutas de abajo son relativas a esa carpeta. Prueba
 - Python 3.9 o más reciente para `virales/`, `anuncios/`, `guiones/` y `negocios/`. Para guiones: `ffmpeg`, `yt-dlp`
   (por ejemplo con `uvx yt-dlp`) y un Whisper local: `mlx_whisper` en Mac con Apple Silicon, `faster-whisper` en Windows, Linux o Mac Intel.
 
-Variables de entorno (cada quien guarda las suyas en su `*.local.md`; ningún valor viene fijo en los scripts):
+Variables de entorno (cada quien guarda las suyas en `~/.nbl-skills/investigador-contenido.md`, Windows:
+`%USERPROFILE%\.nbl-skills\investigador-contenido.md`; ningún valor viene fijo en los scripts). Si la carpeta de la
+skill trae un `*.local.md` de una versión anterior, se lee también y se ofrece pasarlo ahí.
+
+Cómo se ponen antes de un comando:
+
+| Terminal | Ejemplo |
+|---|---|
+| Mac o Git Bash | `CDP_PUERTO=9333 node scripts/research-browser.mjs status` |
+| PowerShell (Windows, y Codex en Windows) | `$env:CDP_PUERTO="9333"; node scripts/research-browser.mjs status` |
+
+En PowerShell no se usa `export` ni `&&`: cada comando va separado con `;`.
 
 | Variable | Para qué | Obligatoria |
 |---|---|---|
@@ -32,7 +46,8 @@ node scripts/research-browser.mjs login       # ventana visible: SOLO con permis
 ```
 
 Crear una pestaña: `curl -s -X PUT "http://127.0.0.1:$CDP_PUERTO/json/new?https://www.instagram.com/"` (con `GET`
-devuelve vacío). El id que devuelve va en `TARGET`. Reutiliza esa pestaña: navega en ella en vez de abrir y cerrar.
+devuelve vacío). En PowerShell: `curl.exe -s -X PUT "http://127.0.0.1:$env:CDP_PUERTO/json/new?https://www.instagram.com/"`
+(con `.exe`, porque `curl` a secas puede ser otro comando). El id que devuelve va en `TARGET`. Reutiliza esa pestaña: navega en ella en vez de abrir y cerrar.
 
 Todos los recolectores de Instagram salen con **código 3** si aparece login, checkpoint o límite de actividad: detente,
 no reintentes en bucle. Si la sesión venció, pide permiso para `login`. La sesión de ese perfil es siempre la de una
@@ -64,14 +79,15 @@ Cada investigación vive en una carpeta `<tema>_<fecha>/` con `config.json`:
 | `titulo`, `subtitulo` | Encabezado del documento |
 | `desde` | Fecha mínima de publicación (AAAA-MM-DD, UTC) |
 | `min_likes_video`, `min_likes_carrusel` | Likes mínimos en la búsqueda para escanear la cuenta (1,000 en las corridas de referencia) |
-| `cuotas` | Piezas por idioma en orden de prioridad, por ejemplo `{"en": 25, "pt": 15, "es": 10}` |
+| `cuotas` | Piezas por idioma en orden de prioridad; por omisión `{"en": 25, "pt": 15, "es": 10}`. Solo `en`, `pt` y `es`: otro idioma detiene la corrida (reglas duras en `criterios-viralidad.md`) |
 | `max_por_cuenta` | Tope de piezas por cuenta (3) |
-| `carruseles_aparte_por_idioma`, `orden_carruseles_aparte` | Sección aparte de carruseles (12 por idioma por omisión) |
+| `carruseles_aparte_por_idioma`, `orden_carruseles_aparte` | Sección aparte de carruseles. La cantidad por omisión está **[PENDIENTE]** (`CARRUSELES_APARTE_POR_IDIOMA` en `pasos.py`, hoy `None`): pregúntala y escríbela aquí; sin ella los pasos `faltantes`, `pool` y `documento` se detienen |
 | `salida_md`, `carpeta_portadas` | Documento final y portadas numeradas (relativas a la carpeta o absolutas) |
 | `excluidas_a_mano` | `{"cuentas": [...], "codes": [...]}`: lo quitado tras revisar y lo que ya salió en corridas previas |
 | `grupos` | `[[nombre, regex], ...]` para contar tendencias por tema |
 
-Orden (los pasos entre corchetes corren fuera de `pasos.py`):
+Orden (los pasos entre corchetes corren fuera de `pasos.py`; donde dice subagente, si tu entorno no tiene subagentes,
+hazlo tú en secuencia, lote por lote, con el mismo formato de salida):
 
 ```
 [node ig/serp.mjs <carpeta>/consultas.json <carpeta>/serp.json 3]
@@ -84,10 +100,13 @@ python3 virales/pasos.py <carpeta> cuentas      # -> [subagente: clasificacion_c
 python3 virales/pasos.py <carpeta> faltantes    # -> [node ig/minfo.mjs pks_sin_caption.json fichas.json]
 python3 virales/pasos.py <carpeta> pool         # baja portadas y parte en 3 lotes -> [subagentes: clasificacion_lote_N.json]
 python3 virales/pasos.py <carpeta> elegibles    # une clasificación, quita excluidas y confirma fechas reales
-python3 virales/pasos.py <carpeta> final        # cuotas por idioma y tope por cuenta
+python3 virales/pasos.py <carpeta> final        # cuotas por idioma y tope por cuenta; imprime lo que quedó fuera y el conteo por idioma
 python3 virales/pasos.py <carpeta> tendencias   # cifras para escribir tendencias_texto.md
 python3 virales/pasos.py <carpeta> documento    # requiere tendencias_texto.md y metodo.md
 ```
+
+Hoy la lista principal de `final` admite reels y carruseles virales juntos en la cuota. [PENDIENTE: el dueño definió
+«50 reels»; falta decidir si los carruseles salen de esa lista y quedan solo en la sección aparte.]
 
 Scrolls: 4 en reels y 3 en feed por omisión; 6 si las cuentas del nicho publican a diario.
 

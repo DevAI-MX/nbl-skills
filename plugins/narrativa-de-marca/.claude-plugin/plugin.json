@@ -1,0 +1,11 @@
+{
+  "name": "narrativa-de-marca",
+  "version": "0.1.0",
+  "description": "Entrevista a la persona, una pregunta a la vez, hasta sacar su narrativa de marca: personaje, historia de origen, quiénes somos, cómo pensamos y a dónde vamos, y la guarda para que Claude Code y Codex la lean…",
+  "author": {
+    "name": "Abrahán Narcio"
+  },
+  "dependencies": [
+    "bienvenida"
+  ]
+}

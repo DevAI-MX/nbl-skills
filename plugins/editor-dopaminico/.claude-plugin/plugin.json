@@ -1,7 +1,7 @@
 {
   "name": "editor-dopaminico",
-  "version": "0.2.1",
-  "description": "Úsala cuando alguien pida editar, corregir o revisar un video vertical corto (reel, short, TikTok, anuncio a cámara) para retención: «edita este video», «edítame el crudo», «estilo dopamínico», «quita los silencios», «quita las…",
+  "version": "0.3.0",
+  "description": "Edita y revisa videos verticales cortos (reel, short, TikTok, anuncio a cámara) para retención: corta silencios y respiraciones, subtitula literal, mezcla música y efectos con medidas, masteriza y pasa QA antes de entregar.",
   "author": {
     "name": "Abrahán Narcio"
   },

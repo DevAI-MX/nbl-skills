@@ -48,6 +48,10 @@ codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add ugc-ad-pipeli
 
 También usa las skills `higgsfield-expert` y `elevenlabs-expert`, y tus cuentas de Higgsfield y ElevenLabs. Generar cuesta créditos. El brief y el guion salen sin nada de eso.
 
+## La primera vez te pregunta
+
+Antes de trabajar te hace unas preguntas, una a la vez y con un ejemplo de respuesta: qué producto u oferta anuncias, a quién se lo vendes, qué promesa sí puedes probar (nada de prometer lo que no se puede comprobar), en qué plataforma va y cuántos créditos quieres gastar. Si ya contestaste tu nicho, avatar u oferta en otra skill, los lee de `~/.nbl-skills/perfil.md` y no te los vuelve a preguntar; lo demás lo guarda en `~/.nbl-skills/ugc-ad-pipeline.md` (Windows: `%USERPROFILE%\.nbl-skills\`). Si algo cambia, dile y lo actualiza.
+
 ## Dónde funciona
 
 | Dónde | Estado |
@@ -61,4 +65,4 @@ También usa las skills `higgsfield-expert` y `elevenlabs-expert`, y tus cuentas
 
 Baja el ZIP y súbelo en Configuración → Capacidades → Skills: https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/ugc-ad-pipeline.zip
 
-Versión 1.2.0.
+Versión 1.3.0.

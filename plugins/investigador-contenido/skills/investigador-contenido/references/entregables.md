@@ -58,5 +58,6 @@ Ver `embudos-y-guiones.md`.
 ## Cierre en el chat (todos los modos)
 Ruta del documento y de los datos crudos, cuántas piezas calificaron de cuántas revisadas y por qué, 3 a 5 hallazgos,
 qué es dato y qué es supuesto, qué no se pudo ver. No vuelques tablas enteras en el mensaje. Al final abre el documento
-(en macOS `open -R <ruta>` lo muestra en Finder; o en el editor que la persona tenga abierto), salvo que esté
+(en Mac `open -R "<ruta>"` lo muestra en Finder; en Windows `explorer /select,"<ruta>"` lo muestra en el Explorador; o en
+el editor que la persona tenga abierto), salvo que esté
 editando video: entonces solo da la ruta.

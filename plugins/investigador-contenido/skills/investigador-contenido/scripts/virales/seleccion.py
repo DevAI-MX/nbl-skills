@@ -1,5 +1,5 @@
 """Reglas puras de la investigación de virales: fechas, criterio de viralidad, niveles, equivalencia likes-vistas,
-cascada de comentarios y cuotas.
+cascada de comentarios y cuotas por idioma.
 
 Criterio (references/criterios-viralidad.md): cuenta < 50 mil seguidores -> vistas >= 10x seguidores;
 cuenta >= 50 mil -> más de 1 millón de vistas. Los carruseles no muestran vistas: sus likes se pasan a
@@ -15,6 +15,13 @@ MULTIPLO_CUENTA_CHICA = 10
 VISTAS_CUENTA_GRANDE = 1_000_000
 ESCALONES_COMENTARIOS = (1000, 700, 500, 300, 100)
 PRIORIDAD_NIVEL = {'S': 0, 'A': 1, 'B': 2}  # el nivel B solo entra si S y A no llenan la cuota
+IDIOMAS_DE_INVESTIGACION = ('en', 'pt', 'es')  # regla dura: solo inglés, portugués y español
+IDIOMA_FUERA = 'otro'  # lo que la clasificación marca cuando el contenido no está en ninguno de los tres
+MUESTRA_EN_ERROR = 5
+
+
+class IdiomaInvalido(ValueError):
+    """Una cuota o una pieza rompe la regla dura de idiomas. Nunca se ignora: la corrida se detiene."""
 
 
 def fecha_de_pk(pk):
@@ -148,10 +155,46 @@ def tope_por_cuenta(piezas, maximo):
     return elegidas
 
 
+def validar_lista_de_idiomas(idiomas, que_es):
+    fuera = [i for i in idiomas if i not in IDIOMAS_DE_INVESTIGACION]
+    if not idiomas or fuera:
+        raise IdiomaInvalido(f'{que_es} trae {list(idiomas) or "ningún idioma"}: solo se investiga en inglés (en), '
+                             'portugués (pt) y español (es). Corrige config.json con los idiomas que confirmó la persona.')
+
+
+def validar_cuotas(cuotas):
+    validar_lista_de_idiomas(list(cuotas), 'La cuota por idioma')
+    malos = {i: c for i, c in cuotas.items() if isinstance(c, bool) or not isinstance(c, int) or c < 0}
+    if malos:
+        raise IdiomaInvalido(f'La cuota por idioma tiene cupos que no son números enteros de 0 o más: {malos}.')
+
+
+def validar_idiomas(piezas, permitidos, origen='pieza'):
+    """Falla si alguna pieza no trae `idioma` o trae uno fuera de `permitidos`. Nunca se descarta en silencio."""
+    malas = [(p.get('code') or p.get('cuenta') or p.get('id') or '?', p.get('idioma')) for p in piezas
+             if p.get('idioma') not in permitidos]
+    if malas:
+        muestra = ', '.join(f'{nombre} (idioma: {idioma!r})' for nombre, idioma in malas[:MUESTRA_EN_ERROR])
+        raise IdiomaInvalido(
+            f'{len(malas)} {origen}(s) sin idioma válido: {muestra}. Cada una lleva idioma en, pt o es '
+            f'(se aceptan aquí: {", ".join(permitidos)}), decidido por el idioma del contenido (caption, audio o texto '
+            'en pantalla), no por el país de la cuenta. Corrige la clasificación y vuelve a correr el paso.')
+
+
+def separar_por_cuota(piezas, cuotas):
+    """(las que van en la cuota, {idioma: cuántas quedaron fuera}). Lo de fuera se reporta, no se esconde."""
+    validar_cuotas(cuotas)
+    validar_idiomas(piezas, IDIOMAS_DE_INVESTIGACION + (IDIOMA_FUERA,))
+    dentro = [p for p in piezas if p['idioma'] in cuotas]
+    fuera = collections.Counter(p['idioma'] for p in piezas if p['idioma'] not in cuotas)
+    return dentro, dict(fuera)
+
+
 def carruseles_por_idioma(piezas, orden, cupo, maximo_por_cuenta):
     """[(idioma, carruseles)] en el orden dado; en cada idioma, los de más likes hasta el cupo, con tope por cuenta."""
+    validar_lista_de_idiomas(list(orden), 'El orden de los carruseles aparte')
     carruseles = [p for p in piezas if p['formato'] == 'carrusel']
-    return [(idioma, sorted(tope_por_cuenta([c for c in carruseles if c['idioma'] == idioma], maximo_por_cuenta),
+    return [(idioma, sorted(tope_por_cuenta([c for c in carruseles if c.get('idioma') == idioma], maximo_por_cuenta),
                             key=lambda c: -c['likes'])[:cupo])
             for idioma in orden]
 
@@ -159,13 +202,30 @@ def carruseles_por_idioma(piezas, orden, cupo, maximo_por_cuenta):
 def elegir_por_cuota(piezas, cuotas, maximo_por_cuenta):
     """Llena cada idioma en el orden de `cuotas`; si uno no alcanza, lo que falta lo completa SOLO el primer idioma
     (no el segundo ni el tercero). Si el primero tampoco alcanza, la lista sale corta: no se rellena.
-    Dentro de cada idioma, el nivel B solo entra si S y A no llenan su cupo, y sale marcado como relleno."""
+    Dentro de cada idioma, el nivel B solo entra si S y A no llenan su cupo, y sale marcado como relleno.
+    Regla dura: toda pieza trae un `idioma` de la cuota; si no, falla (separar_por_cuota() aparta antes lo que no va).
+    Las que completan lo que faltó salen con completa_faltante=True para reportarlas con números."""
+    validar_cuotas(cuotas)
+    validar_idiomas(piezas, tuple(cuotas))
     por_idioma = {idioma: tope_por_cuenta([p for p in piezas if p['idioma'] == idioma], maximo_por_cuenta)
                   for idioma in cuotas}
     elegidas = {idioma: por_idioma[idioma][:cupo] for idioma, cupo in cuotas.items()}
     faltan = sum(cuotas.values()) - sum(len(v) for v in elegidas.values())
     primero = next(iter(cuotas))
+    elegidas = {idioma: [{**p, 'completa_faltante': False} for p in lista] for idioma, lista in elegidas.items()}
     if faltan > 0:
-        elegidas[primero] += por_idioma[primero][cuotas[primero]:cuotas[primero] + faltan]
+        elegidas[primero] += [{**p, 'completa_faltante': True}
+                              for p in por_idioma[primero][cuotas[primero]:cuotas[primero] + faltan]]
     final = [p for idioma in cuotas for p in elegidas[idioma]]
     return [{**p, 'n': i, 'relleno_nivel_b': p.get('nivel') == 'B'} for i, p in enumerate(final, 1)]
+
+
+def conteo_por_idioma(final, cuotas):
+    """Por idioma de la cuota, en su orden: pedidas, entregadas, cuántas completan lo que faltó y cuántas faltaron."""
+    conteo = []
+    for idioma, cupo in cuotas.items():
+        del_idioma = [p for p in final if p['idioma'] == idioma]
+        completan = sum(1 for p in del_idioma if p.get('completa_faltante'))
+        conteo.append({'idioma': idioma, 'pedidas': cupo, 'entregadas': len(del_idioma),
+                       'completan_faltante': completan, 'faltaron': max(cupo - (len(del_idioma) - completan), 0)})
+    return conteo

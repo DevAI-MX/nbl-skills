@@ -21,7 +21,7 @@ import json
 import os
 import sys
 
-from seleccion import fecha_de_publicacion
+from seleccion import IDIOMA_FUERA, IDIOMAS_DE_INVESTIGACION, fecha_de_publicacion, validar_cuotas, validar_idiomas
 
 MAXIMO_POR_CUENTA = 3
 
@@ -75,14 +75,18 @@ def seleccionar(pool, cuotas, oficiales=frozenset(), previos=frozenset(), fuerte
 
 
 def unir_clasificacion(pool, clasificaciones):
-    """Solo las piezas clasificadas y sin exclusión, con su nicho e idioma."""
+    """Solo las piezas clasificadas y sin exclusión, con su nicho e idioma. Un idioma inválido detiene la corrida."""
     por_codigo = {c['code']: c for c in clasificaciones}
-    return [{**p, 'nicho': c['nicho'], 'idioma': c['idioma'], 'nota': c.get('nota', '')}
-            for p in pool for c in [por_codigo.get(p['code'])] if c and not c.get('excluir')]
+    unidas = [{**p, 'nicho': c['nicho'], 'idioma': c.get('idioma'), 'nota': c.get('nota', '')}
+              for p in pool for c in [por_codigo.get(p['code'])] if c and not c.get('excluir')]
+    validar_idiomas(unidas, IDIOMAS_DE_INVESTIGACION + (IDIOMA_FUERA,), 'carrusel clasificado')
+    return unidas
 
 
 def seleccion_de_carpeta(carpeta):
     config = leer(os.path.join(carpeta, 'config.json'))
+    for por_idioma in config['cuotas'].values():
+        validar_cuotas(por_idioma)
     clasificaciones = [c for ruta in sorted(glob.glob(os.path.join(carpeta, 'clasificacion_*.json'))) for c in leer(ruta)]
     pool = unir_clasificacion(leer(os.path.join(carpeta, 'pool.json')), clasificaciones)
     cuotas = {(nicho, idioma): cupo for nicho, por_idioma in config['cuotas'].items() for idioma, cupo in por_idioma.items()}

@@ -10,7 +10,7 @@ class RecorteFalso:
         self.caja, self.guardadas = caja, guardadas
 
     def save(self, ruta, quality):
-        open(ruta, 'w').close()
+        open(ruta, 'w', encoding='utf-8').close()
         self.guardadas.append((os.path.basename(ruta), self.caja))
 
 
@@ -37,7 +37,7 @@ class PruebasRecortar(unittest.TestCase):
     def test_recorta_cada_landing_una_sola_vez(self):
         base = tempfile.mkdtemp()
         os.makedirs(os.path.join(base, 'landing_a'))
-        open(os.path.join(base, 'landing_a', 'shot.png'), 'w').close()
+        open(os.path.join(base, 'landing_a', 'shot.png'), 'w', encoding='utf-8').close()
         guardadas = []
         hechas = recortar_carpeta(base, lambda _ruta: ImagenFalsa(390, 2000, guardadas))
         self.assertEqual(hechas, [('landing_a', 2, False)])

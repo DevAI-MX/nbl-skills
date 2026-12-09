@@ -1,7 +1,7 @@
 {
   "name": "elevenlabs-expert",
-  "version": "1.2.0",
-  "description": "Úsala cuando se genere voz, locución, voiceover o TTS con IA; se elija una voz; se ajusten settings de voz (stability, similarity, style, speed); se clone una voz; se use Voice Changer o Dubbing; se necesite voz en español mexicano o…",
+  "version": "1.3.0",
+  "description": "Dirige voz con IA en ElevenLabs para que una locución en español suene humana, con la licencia correcta y sin gastar créditos de más; elige voz, modelo y ajustes, escribe el guion para voz, y guía clonación, Voice Changer y Dubbing. Se usa…",
   "author": {
     "name": "Eduardo Solórzano"
   },

@@ -6,6 +6,8 @@ La bio no está para verse bonita. Está para que quien entra entienda qué hace
 
 Exactamente tres líneas más el enlace. Cada línea empieza con un emoji, para que se lea fácil.
 
+Instagram corta la bio en 150 caracteres: cuentan espacios, emojis y saltos de línea. El enlace va en su propio campo y no cuenta. El revisor lo mide.
+
 ```
 [emoji] Te ayudo a [resultado claro] en [tiempo]
 [emoji] [Prueba social real según el nicho]

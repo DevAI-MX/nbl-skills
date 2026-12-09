@@ -7,7 +7,7 @@
 //   node research-browser.mjs stop     apaga solo este navegador (por su perfil), nunca el personal
 //   node research-browser.mjs status   dice si responde el puerto
 //
-// Configuración (variables de entorno; guárdalas en tu *.local.md):
+// Configuración (variables de entorno; se guardan en ~/.nbl-skills/investigador-contenido.md):
 //   CDP_PUERTO            puerto de depuración de ESTE navegador (obligatorio; distinto al de tu navegador personal)
 //   NAVEGADOR             ruta del ejecutable de Chrome, Chromium o Brave (si falta, se busca en los lugares de siempre)
 //   PERFIL_INVESTIGACION  carpeta del perfil aislado (por omisión ~/.perfil-investigacion)

@@ -20,7 +20,11 @@ Arma carruseles de Instagram de principio a fin: te ayuda con el texto, los dise
 | Node 18 o más | `node --version` | `brew install node` | `winget install -e --id OpenJS.NodeJS.LTS` |
 | Playwright (convierte los slides en imágenes) | `npx playwright --version` en tu carpeta de trabajo | `npm init -y && npm install playwright && npx playwright install chromium` | Los mismos tres comandos, uno por uno |
 
-La primera vez también te pregunta por tu marca (colores, tipografías, a quién le hablas) y lo guarda en `marca/` para no volver a preguntar.
+## Lo que te va a preguntar (solo la primera vez)
+
+Antes de escribir te pregunta, una cosa a la vez y con un ejemplo, solo lo que falte: tu @ y nombre, de qué es tu contenido y a quién le hablas, qué vendes, tus colores y tipografías (si no tienes, te propone dos opciones), qué regalas al final y con qué palabra. La foto solo si eliges el formato tuit. En cada carrusel te pregunta el tema (o la referencia) y el formato.
+
+Lo que contestas se guarda en `~/.nbl-skills/` (Windows: `%USERPROFILE%\.nbl-skills\`): `perfil.md` lo comparten todas las skills de Nomad y `constructor-carruseles.md` es solo de esta. La próxima vez no te lo vuelve a preguntar. En tu carpeta de trabajo deja `marca/marca.css` y `marca/palabras-activas.txt`, que usan los scripts. Si ya hiciste tu narrativa de marca con `narrativa-de-marca`, también lee `marca.md` para respetar tu voz y tu historia.
 
 ## Dónde funciona
 

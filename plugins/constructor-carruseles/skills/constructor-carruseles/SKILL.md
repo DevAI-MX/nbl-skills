@@ -1,13 +1,15 @@
 ---
 name: constructor-carruseles
 description: >
-  Úsala cuando alguien quiera un carrusel orgánico de Instagram listo para subir, para su marca o la de un
-  cliente: «hazme un carrusel», «carrusel para Instagram sobre…», «convierte este transcript o este reel en
-  slides», «carrusel viral de…», «quiero uno como este carrusel de @cuenta», «adapta este carrusel a mi
-  marca», «transcribe este carrusel», «dame los prompts de cada slide para ChatGPT», «cambia la portada»,
-  «hazlo en estilo tuit, noticia, limpio o pantalla partida», «haz la versión para TikTok», o cuando pase el
-  enlace o las capturas de un carrusel ajeno para hacer su versión. No la uses para tarjetas de anuncio
-  pagado que van a Ads Manager ni para escribir solo el guion de un reel.
+  Arma carruseles orgánicos de Instagram listos para subir, con la marca de la persona o de un cliente:
+  texto con reglas de retención, slides desde plantillas propias y PNG 4:5; también rehace en su marca un
+  carrusel ajeno de referencia. Se usa cuando la persona dice «hazme un carrusel», «carrusel para Instagram
+  sobre…», «convierte este transcript o este reel en slides», «carrusel viral de…», «quiero uno como este
+  carrusel de @cuenta», «adapta este carrusel a mi marca», «transcribe este carrusel», «dame los prompts de
+  cada slide para ChatGPT», «cambia la portada», «hazlo en estilo tuit, noticia, limpio o pantalla partida»,
+  «haz la versión para TikTok», o cuando pasa el enlace o las capturas de un carrusel ajeno para hacer su
+  versión. No se usa para tarjetas de anuncio pagado que van a Ads Manager, para escribir solo el guion de
+  un reel ni para investigar qué carruseles son virales (eso lo hace investigador-contenido).
 ---
 
 # Constructor de carruseles
@@ -24,6 +26,135 @@ Solo se omite si corres como rutina programada o subagente. Si no puedes guardar
 En Windows, donde este documento diga `python3` usa `py -3` (o `python`).
 <!-- /primer-uso -->
 
+## Alcance
+
+**Te ayudo con:**
+- Carruseles de Instagram desde un tema, una idea, un transcript o un video, con tus colores y tu letra.
+- Tu versión de un carrusel de otra cuenta que te gustó (con el gancho tal cual), o solo su transcript.
+- Los prompts de cada slide para que generes las imágenes en ChatGPT, Codex u otro generador.
+- Cambios sobre un carrusel ya hecho (portada, un slide, colores) y su versión para TikTok.
+
+**No hago (y a dónde te mando):**
+- Investigar qué carruseles o reels son virales en tu nicho, o qué hace tu competencia: `investigador-contenido`.
+- Revisar tu perfil o reescribir tu bio: `optimizador-bio-ig`.
+- Definir tu personaje, tu historia o tu narrativa de marca: `narrativa-de-marca`.
+- Editar reels o shorts: `editor-dopaminico`.
+- Generar imagen o video con IA dentro de Higgsfield: `higgsfield-expert`.
+- Anuncios UGC en video con IA: `ugc-ad-pipeline`.
+- Tarjetas de anuncio pagado para Ads Manager, guiones de reels, publicar o programar el carrusel, o
+  configurar la herramienta de respuestas automáticas: ninguna skill del catálogo lo hace. Yo solo te
+  recuerdo la palabra del cierre.
+
+**Si me piden algo fuera de esto:**
+Revisa esto antes de cualquier otro paso, también cuando te llaman por nombre (`/constructor-carruseles` en Claude Code o
+`$constructor-carruseles` en Codex): que te llamen no vuelve tuyo el encargo. Si el pedido no está en «Te ayudo con», tu
+respuesta es solo este protocolo, sin adelantar el trabajo.
+1. Lo digo en una línea, sin regaños: «Eso no lo hago yo; lo hace la skill X».
+2. Si la skill X está instalada, te doy la frase exacta para pedírsela. Si no está, te digo que existe en el
+   catálogo de Nomad y cómo instalarla (`/plugin` en Claude Code, `codex plugin` en Codex).
+3. Si ninguna skill lo hace, lo digo así.
+4. No lo hago «más o menos» aquí. Si insistes en que lo haga yo, te aviso que sale sin las reglas de esa
+   especialidad, y lo hago solo con tu sí.
+
+## Arranque (antes de trabajar)
+
+Es el paso 1 del algoritmo. No se escribe ni se diseña nada mientras falte un dato obligatorio.
+
+En este documento, «la carpeta de la skill» es donde está este SKILL.md y «la carpeta de trabajo» es donde
+la persona abrió Claude Code o Codex.
+
+**Si el primer mensaje es vago** («hola», «qué haces», solo el nombre de la skill): explica en dos líneas que
+armas carruseles de Instagram con su marca, de la idea a las imágenes, y haz **una** pregunta con ejemplos:
+«¿Qué carrusel quieres? Por ejemplo: "uno sobre los 5 errores de mis clientes", "convierte este transcript"
+o "quiero uno como este" (con el enlace)».
+
+### Revisión del entorno
+1. Detecta el sistema con un comando (`uname` en Mac; en Windows, `$env:OS` en PowerShell o `echo $OS` en
+   Git Bash) y el agente por las herramientas que tienes (Claude Code o Codex).
+2. Revisa solo los programas que pide este encargo:
+
+| Programa | Para qué | Revisar | Instalar en Mac | Instalar en Windows |
+|---|---|---|---|---|
+| Python 3.9 o más | Generar las slides (`build.py`) y revisarlas (`revisar.py`) | `python3 --version` (Windows: `py -3 --version`) | `brew install python` | `winget install -e --id Python.Python.3.12` |
+| Node 18 o más | Sacar los PNG y bajar referencias | `node --version` | `brew install node` | `winget install -e --id OpenJS.NodeJS.LTS` |
+| Playwright | El navegador que convierte las slides en imágenes | `npx playwright --version` en la carpeta de trabajo | Los tres comandos del paso 5 | Los mismos tres, uno por uno |
+| Pillow | Solo para recortar a 4:5 una portada hecha en un generador | `python3 -c "import PIL"` | `python3 -m pip install pillow` | `py -3 -m pip install pillow` |
+
+   Si la persona solo quiere el texto o los prompts de imagen, no hace falta ningún programa: dilo en una
+   línea y sigue. En Windows, antes de correr los scripts de Python pon `$env:PYTHONUTF8=1` (PowerShell)
+   para que los acentos no se rompan.
+3. Si falta uno: di cuál, para qué sirve y el comando de su sistema. Con su sí, instálalo y **vuelve a
+   revisarlo**. Tope: 3 intentos por programa. Si no quiere o no se pudo, di qué no va a funcionar (sin
+   Python no hay slides; sin Node o Playwright no hay PNG ni descarga de referencias) y sigue con lo que sí:
+   texto aprobado y `PROMPTS.md`.
+
+### Datos que necesito
+
+| Dato | Para qué | Ejemplo de respuesta | ¿Obligatorio? | Dónde se guarda |
+|---|---|---|---|---|
+| @ de Instagram y nombre del perfil | Van en la cabecera o el pie de cada slide | «@nutri.ana, Ana López» | Sí | `perfil.md`, `instagram` y `nombre` |
+| Nicho: qué contenido hace y de qué tema, a quién ayuda y con qué resultado | Que el texto hable de lo suyo | «Nutrición para mujeres de más de 40» | Sí | `perfil.md`, `nicho` |
+| Avatar: a quién le habla (situación, qué le preocupa, qué quiere) | El tono y los ejemplos del texto | «Mujeres de 45 que ya probaron dietas y se rinden» | Sí | `perfil.md`, `avatar` |
+| Oferta: a quién le vende y qué | Que el cierre lleve a algo real | «Programa de 12 semanas» | Sí | `perfil.md`, `oferta` |
+| Colores de marca (acento, fondo oscuro, fondo claro) | Las slides solo usan sus colores | «#E63946, #111111, #F5F1EA» | Sí. Si no tiene, le propones dos opciones y elige | `constructor-carruseles.md`, `colores` |
+| Tipografías (títulos, resaltar, texto) | Las slides solo usan su letra | «Inter para todo» | Sí. Si no tiene, le propones dos opciones y elige | `constructor-carruseles.md`, `fuentes` |
+| Verificado | La palomita junto al nombre | «no» | No. Por omisión, no | `constructor-carruseles.md`, `verificado` |
+| Foto de perfil | Solo si el formato la usa (tuit) | Una foto cuadrada de su cara | Solo para tuit. Sin foto sale la inicial en un círculo | `constructor-carruseles.md`, `foto` (la ruta) |
+| Recurso o CTA del cierre y su palabra | El último slide dice qué hacer y qué regala | «Guía de 7 desayunos, palabra DESAYUNO» o «nada por ahora» | Sí («nada por ahora» vale) | `constructor-carruseles.md`, `regalo` y `palabra` |
+| @ en TikTok | Solo para la versión de TikTok | «@ana.nutri» | No. Por omisión, el mismo @ | `constructor-carruseles.md`, `tiktok` |
+| Cómo habla | Palabras que usa, cosas que nunca diría, tú o usted | «De tú, sin groserías» | No. Por omisión, de tú y platicado | `constructor-carruseles.md`, `como_hablo` |
+| Tema o referencia (por encargo) | De qué trata este carrusel | «Los 5 errores al desayunar» o un enlace | Sí | No se guarda |
+| Formato (por encargo) | Cómo se ve este carrusel | «tipográfico» | Sí; lo elige ella en el paso 2 | No se guarda |
+
+### Dónde se guarda lo que contesta
+Carpeta `~/.nbl-skills/` (Windows: `%USERPROFILE%\.nbl-skills\`), fuera de la carpeta de la skill para que
+no se pierda al actualizar:
+- `perfil.md`: lo que sirve a todas las skills de Nomad (nombre, @, nicho, avatar, país, oferta, CTA). Si ya
+  existe porque otra skill lo escribió, úsalo y agrega solo lo que falte; si una línea dice lo mismo con otro
+  nombre (por ejemplo `usuario` en lugar de `instagram`), úsala y no la dupliques.
+- `constructor-carruseles.md`: lo que solo usa esta skill (colores, fuentes, foto, regalo y palabra, TikTok,
+  cómo habla).
+- `marca.md`: lo escribe solo `narrativa-de-marca`. Si existe, léelo para que el texto de los carruseles
+  respete la voz, la historia y el personaje de la marca. No lo modifiques.
+
+Formato: una línea `- clave: valor (confirmado AAAA-MM-DD)` por dato, nada más. `references/perfil-ejemplo.md`
+trae el ejemplo completo de los dos archivos.
+
+**Compatibilidad.** Si en la carpeta de esta skill hay un `*.local.md`, o en la carpeta de trabajo existe
+`marca/perfil.md` (versiones anteriores guardaban ahí la marca, sus rutas y sus formatos aprobados), léelos
+también y ofrece pasar sus datos a `~/.nbl-skills/`.
+
+**Archivos de trabajo.** `build.py` y `revisar.py` leen de la carpeta de trabajo `marca/marca.css` y
+`marca/palabras-activas.txt`. Siguen ahí. Si faltan pero los colores y las fuentes ya están guardados,
+créalos con lo guardado sin volver a preguntar.
+
+**Carrusel para un cliente.** Si el carrusel es para la marca de un cliente y no para la de la persona, sus
+datos no van a `perfil.md`: guárdalos en `constructor-carruseles.md` bajo un título `## Cliente @usuario`, y
+trabaja en una carpeta de trabajo propia de ese cliente (con su `marca/`).
+
+### El orden del arranque
+1. Haz la revisión del entorno.
+2. Lee los archivos de `~/.nbl-skills/` que existan, el `*.local.md` y `marca/perfil.md` si hay. No los
+   inventes si no existen.
+3. Compara con «Datos que necesito». **Si ya está todo**, di en una línea con qué trabajas («Trabajo con tu
+   marca @…, tu avatar: … y tus colores …») y sigue sin volver a preguntar.
+4. **Si falta algo obligatorio**, pregúntalo **una pregunta a la vez**, con un ejemplo de respuesta. No
+   empieces hasta tenerlo. Si tu entorno tiene una herramienta para hacer preguntas con opciones, úsala; si
+   no, pregunta en texto. La foto y el @ de TikTok se preguntan solo cuando el encargo los usa.
+5. **Nunca adivines ni rellenes.** Puedes proponer («por tu bio parece que le hablas a nutriólogas; ¿es
+   así?»), pero solo se guarda lo que la persona confirma.
+6. Guarda después de cada respuesta confirmada, no al final. La primera vez que guardes, di la ruta del
+   archivo. Si dice que algo cambió, actualiza esa línea y su fecha.
+7. Si no puedes escribir en esa carpeta (claude.ai, o Codex sin permiso), pide permiso una vez con una frase
+   que diga para qué («para guardar tu marca y tus colores y no volver a preguntártelos»). Si no hay permiso,
+   trabaja con las respuestas de la conversación y avisa que la próxima vez se volverán a preguntar.
+8. **Corrida sin persona** (rutina programada o subagente): no preguntes. Si falta un dato obligatorio, para
+   y reporta cuál falta.
+9. **Solo la primera vez que se arma la marca:** escribe `marca/marca.css` con las mismas variables de
+   `assets/plantillas/base.css.txt` (y en un comentario arriba, la URL de Google Fonts) y crea
+   `marca/palabras-activas.txt` con las palabras de los carruseles que ya tiene publicados (una por
+   renglón). Haz una portada de prueba en formato tipográfico, sácale la imagen y enséñasela antes de seguir.
+
 ## Overview
 Carruseles de Instagram de principio a fin: se entiende a la persona y su marca, se elige el formato, se
 escribe el texto con reglas de retención, se genera el HTML con `scripts/build.py` desde plantillas propias
@@ -32,47 +163,29 @@ primero se baja y se entiende **por qué funciona** (ficha de concepto) y luego 
 persona con el gancho tal cual. Un carrusel funciona cuando la portada detiene el dedo, cada slide empuja al
 siguiente y el último dice qué hacer.
 
-En este documento, «la carpeta de la skill» es donde está este SKILL.md y «la carpeta de trabajo» es donde
-la persona abrió Claude Code o Codex.
-
 ## When to Use
 - Carrusel nuevo desde un tema, una idea, un transcript o un video.
 - Versión propia de un carrusel de otra cuenta (referencia), o solo su transcript.
 - Prompts para que la persona genere las imágenes en un generador (ChatGPT, Codex u otro).
 - Cambios sobre un carrusel ya hecho (portada, un slide, colores) o su versión para TikTok.
-- **Cuándo NO usarla:** creativos para anuncios pagados (otra skill arma esas tarjetas con su flujo de
-  anuncio), investigar qué carruseles son virales (eso es investigación) o escribir guiones de video.
+- Lo que no hace está en «Alcance».
 
-## Configuración personal (opcional)
-Si en la carpeta de esta skill hay un archivo `*.local.md`, léelo al empezar: ahí cada quien guarda su
-marca, sus rutas y sus formatos aprobados. Si en la carpeta de trabajo existe `marca/perfil.md`, también.
-Los dos son solo tuyos: no se comparten con la skill.
+## Cómo trabajo (algoritmo)
 
-## El orden es fijo
-1. Conocer a la persona y su marca (solo la primera vez).
-2. Tema, referencia y formato.
-3. Escribir el texto y que la persona lo apruebe.
-4. Generar los slides con `build.py` (o escribir los prompts de imagen).
-5. Sacar las imágenes.
-6. Revisar con `revisar.py`, mirar cada PNG y entregar.
+El orden es fijo y ningún paso se salta. Si la persona da todo de golpe, igual confirma el texto antes de
+diseñar: rehacer texto sobre slides ya diseñados cuesta el doble. Al terminar cada paso revisa su «Sale
+cuando». Si no se cumple, repite ese paso corrigiendo lo que faltó. **Tope: 3 vueltas por paso.** Si llegas
+al tope, para y dile a la persona qué falta y por qué; nunca sigas como si estuviera cumplido. Si un comando
+falla, explica en español llano qué pasó y cuál es el siguiente paso; no pegues el error crudo.
 
-No saltes pasos. Si la persona da todo de golpe, igual confirma el texto antes de diseñar: rehacer texto
-sobre slides ya diseñados cuesta el doble.
+### Paso 1. Conocer a la persona y su marca (arranque)
+Haz todo lo de «Arranque (antes de trabajar)».
 
-## Paso 1. Conocer a la persona (solo la primera vez)
-Si existe `marca/perfil.md` en la carpeta de trabajo, léelo y pasa al paso 2. Si no, pregunta en una sola
-tanda: qué contenido hace y de qué tema; a quién le habla (situación, qué le preocupa, qué quiere); a
-quién le vende y qué; su @ y nombre de perfil (y si tiene verificado; si tiene otro @ en TikTok); colores y
-fuentes de su marca (si no tiene, le propones dos opciones); foto de perfil si quiere el formato tuit; y si
-regala algo al final y con qué palabra se lo piden.
+Sale cuando: los datos obligatorios están confirmados y guardados (o anotados en la conversación si no se
+pudo guardar), existen `marca/marca.css` y `marca/palabras-activas.txt` en la carpeta de trabajo (si el
+encargo lleva slides) y, la primera vez, la persona aprobó la portada de prueba.
 
-Con las respuestas escribe `marca/perfil.md` siguiendo `references/perfil-ejemplo.md` y `marca/marca.css`
-con las mismas variables de `assets/plantillas/base.css.txt` (y en un comentario arriba, la URL de Google
-Fonts). Crea `marca/palabras-activas.txt` con las palabras de los carruseles que ya tiene publicados (una
-por renglón). Haz una portada de prueba en formato tipográfico, sácale la imagen y enséñasela antes de
-seguir.
-
-## Paso 2. Tema, referencia y formato
+### Paso 2. Tema, referencia y formato
 El tema llega como idea, transcript (saca 5 a 8 ideas y quédate con las más fuertes) o **referencia**: el
 enlace o las capturas de un carrusel de otra cuenta. Con referencia, lee `references/referencias.md` y
 sigue su flujo:
@@ -90,7 +203,13 @@ Enséñale los formatos de `references/formatos.md` con las muestras de `assets/
 según el tema (`references/formatos-extra.md` trae la técnica de otros formatos probados). Ella elige. Un
 carrusel usa un solo formato de principio a fin y cada carrusel tiene su propio mundo visual.
 
-## Paso 3. Escribir el texto
+Antes de escribir, repite en 2 o 3 líneas lo que entendiste (tema, formato y qué regala el cierre) y espera
+su sí.
+
+Sale cuando: el tema está claro (con referencia, el transcript está entregado y `CONCEPTO.md` escrito), la
+persona eligió el formato y dijo que sí al resumen.
+
+### Paso 3. Escribir el texto
 Sigue `references/reglas-del-carrusel.md`. Escribe slide por slide en una tabla (número, rol del slide,
 texto) y enséñasela. No diseñes nada hasta que la apruebe.
 
@@ -109,7 +228,10 @@ Las reglas que más se rompen:
 - **La palabra del cierre es única** entre los carruseles activos (revísala contra
   `marca/palabras-activas.txt`).
 
-## Paso 4. Generar los slides
+Sale cuando: la persona aprobó la tabla, ninguna lámina interior pasa de 14 palabras de título y 30 de
+cuerpo, el gancho de referencia está tal cual y la palabra del cierre no está en `marca/palabras-activas.txt`.
+
+### Paso 4. Generar los slides
 Crea `carruseles/AAAA-MM-DD_tema/` con `imagenes/` y `mis-capturas/`. Escribe ahí `carrusel.json` con el
 formato, los campos comunes (el @) y cada slide con su plantilla y sus campos, siguiendo
 `references/build.md`. Después, siempre:
@@ -134,10 +256,23 @@ exacto. Si la persona prefiere generar todos los slides ella (letra a mano sobre
 no se hacen en HTML), en lugar de slides entrega `PROMPTS.md` (y `CODEX.md` si usa un agente que lee
 archivos).
 
-## Paso 5. Sacar las imágenes
-La primera vez, en la carpeta de trabajo: `npm init -y && npm install playwright && npx playwright install chromium`.
-Si prefiere usar un navegador instalado, sáltate la última línea y pon su ruta en `BRAVE_PATH` (Brave) o
-`BROWSER_PATH` (Chrome u otro).
+Sale cuando: `build.py` termina sin errores y hay un `slide-NN.html` por slide de la tabla aprobada (o, si
+eligió generarlos ella, `PROMPTS.md` trae un prompt por slide con el texto aprobado).
+
+### Paso 5. Sacar las imágenes
+La primera vez, en la carpeta de trabajo, corre estos tres comandos, uno por uno (así funcionan igual en Mac,
+en PowerShell y en Git Bash):
+
+```bash
+npm init -y
+npm install playwright
+npx playwright install chromium
+```
+
+Si prefiere usar un navegador instalado, sáltate el último y pon su ruta en `BRAVE_PATH` (Brave) o
+`BROWSER_PATH` (Chrome u otro). En Mac: `BROWSER_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node …`.
+En PowerShell, primero `$env:BROWSER_PATH="C:\Program Files\Google\Chrome\Application\chrome.exe"` y luego el
+comando de `node`.
 Corre el render desde la carpeta donde quedó `node_modules/playwright`.
 
 **En Codex** el navegador no abre dentro de su sandbox (truena con «Target page, context or browser has been closed»).
@@ -151,7 +286,10 @@ node "<carpeta de la skill>/scripts/render.mjs" --slides "carruseles/AAAA-MM-DD_
 Sale un PNG de 2160x2700 por slide en `png/` y un `preview.html` en la carpeta del carrusel con todos en
 cuadrícula, portada incluida.
 
-## Paso 6. Revisar y entregar
+Sale cuando: hay un PNG de 2160x2700 por cada `slide-NN.html` y existe `preview.html`. Si Codex no dio
+permiso, la entrega empieza con «Incompleto: faltan los PNG» y trae el comando listo para pegar.
+
+### Paso 6. Revisar y entregar
 
 ```bash
 python3 "<carpeta de la skill>/scripts/revisar.py" "carruseles/AAAA-MM-DD_tema"
@@ -163,7 +301,8 @@ renglón, números de las capturas legibles, copy idéntico al aprobado palabra 
 `references/verificacion.md` para los errores comunes, el recorte 4:5 de portadas hechas en un generador
 (`scripts/recortar_45.py`) y el editor de portada.
 
-Entrega la ruta de la carpeta con los PNG en orden y ábrele el `preview.html` y la carpeta. Di cuántas
+Entrega la ruta de la carpeta con los PNG en orden y ábrele el `preview.html` y la carpeta (Mac: `open`;
+Windows: `Start-Process` en PowerShell o `start ""` en cmd). Di cuántas
 slides, qué formato y por qué, qué cambió en esta ronda y un texto para la descripción del post (la primera
 línea repite la promesa del gancho y al final va la misma palabra del cierre). Di qué no pudiste verificar
 y qué falta para publicar: el recurso del cierre, la palabra configurada en la herramienta de mensajes
@@ -179,6 +318,21 @@ cierre de «guarda y sígueme», sin regalo) y corre `build.py` y `render.mjs` c
 Si piden cambios, cambia **solo lo que pidieron y donde lo pidieron** (si dice «solo la primera slide», no
 toques las demás); las versiones nuevas van en carpeta o archivo aparte y las anteriores no se borran.
 
+Sale cuando: `revisar.py` termina sin errores y todas las casillas de la lista de control están marcadas.
+
+### Lista de control antes de entregar
+Revisa cada casilla. Si falla una, vuelve al paso que la produce (con el mismo tope). Mientras falte una, no
+se entrega como terminado; si se entrega incompleto por el tope, la primera línea dice «Incompleto: falta …».
+- [ ] Los datos obligatorios están confirmados y guardados (o se avisó que no se pudieron guardar).
+- [ ] La lista final de `references/reglas-del-carrusel.md` pasa completa.
+- [ ] El copy de cada PNG es idéntico al aprobado, palabra por palabra.
+- [ ] Toda cifra, resultado o captura salió de la persona; ninguna de la cuenta de referencia.
+- [ ] Solo hay colores y fuentes de su marca.
+- [ ] El recurso del cierre existe (o se dijo que falta) y resuelve lo que promete el gancho.
+- [ ] La palabra del cierre no choca con ninguna de `marca/palabras-activas.txt`.
+- [ ] `revisar.py` sin errores y miraste cada PNG, no solo el HTML.
+- [ ] La entrega dice ruta, número de slides, formato, texto para la descripción y qué falta para publicar.
+
 ## Lo que nunca haces
 - Inventar cifras, testimonios, resultados, capturas ni interfaces.
 - Cambiar el gancho de una referencia o cortar las frases importantes de su copy.
@@ -193,6 +347,7 @@ toques las demás); las versiones nuevas van en carpeta o archivo aparte y las a
 - Repetir la misma imagen en dos slides, o la foto de la portada en el cierre.
 - Publicar, mandar mensajes o configurar la herramienta de respuestas automáticas: solo recuerdas la palabra.
 - Poner fotos fotorrealistas generadas de personas reales en escenas que no pasaron.
+- Volver a preguntar algo que ya está guardado en `~/.nbl-skills/`.
 
 ## Recursos
 - `references/formatos.md`: los 6 formatos con plantilla y cómo recomendar.
@@ -203,7 +358,7 @@ toques las demás); las versiones nuevas van en carpeta o archivo aparte y las a
 - `references/prompts-de-imagen.md`: prompts copiar y pegar para generar slides o imágenes, y `CODEX.md`.
 - `references/build.md`: el formato de `carrusel.json`.
 - `references/verificacion.md`: revisión, recorte 4:5, fotos, editor de portada y errores ya resueltos.
-- `references/perfil-ejemplo.md`: plantilla de `marca/perfil.md`.
+- `references/perfil-ejemplo.md`: cómo quedan `~/.nbl-skills/perfil.md` y `~/.nbl-skills/constructor-carruseles.md`.
 - `assets/plantillas/`: base.css.txt y portada, contenido y cierre de cada formato. `assets/muestras/`: una
   muestra por formato. `assets/editor-portada.html`: editor de encuadre de la portada.
 - `scripts/build.py`: genera las slides desde `carrusel.json` (Python 3.9+, sin dependencias).
@@ -213,3 +368,20 @@ toques las demás); las versiones nuevas van en carpeta o archivo aparte y las a
 - `scripts/recortar_45.py`: recorte a 4:5 en 2160x2700 (Pillow).
 - Pruebas, desde la carpeta de la skill: `python3 -m unittest discover -s scripts/tests` y
   `node --test "scripts/tests/*.test.mjs"` (con comillas, así lo expande Node; funciona de Node 21 a 26).
+
+## Mapa del catálogo
+
+| Si la persona quiere… | Skill |
+|---|---|
+| Definir su personaje, su historia y su narrativa de marca | `narrativa-de-marca` |
+| Revisar su perfil de Instagram o reescribir su bio | `optimizador-bio-ig` |
+| Investigar con datos qué funciona en Instagram o en anuncios de Meta | `investigador-contenido` |
+| Hacer un carrusel de Instagram | `constructor-carruseles` |
+| Editar un reel o un short ya grabado | `editor-dopaminico` |
+| Generar una voz con IA en ElevenLabs | `elevenlabs-expert` |
+| Generar imagen o video con IA en Higgsfield | `higgsfield-expert` |
+| Hacer un anuncio UGC completo con IA, de la idea al video | `ugc-ad-pipeline` |
+| Ver qué skills tiene y para qué sirve cada una | `bienvenida` |
+
+Ninguna skill del catálogo escribe anuncios de pago para Ads Manager, monta campañas, hace páginas web ni
+programa publicaciones.

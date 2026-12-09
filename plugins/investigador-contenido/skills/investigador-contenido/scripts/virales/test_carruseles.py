@@ -56,6 +56,21 @@ class PruebasClasificacionYConfig(unittest.TestCase):
                 {'code': 'b', 'nicho': 'ia', 'idioma': 'es', 'excluir': ['humor o meme']}]
         self.assertEqual(ca.unir_clasificacion(pool, clas), [{'code': 'a', 'nicho': 'ia', 'idioma': 'en', 'nota': ''}])
 
+    def test_idioma_de_clasificacion_invalido_falla_con_mensaje_claro(self):
+        pool = [{'code': 'a'}, {'code': 'b'}]
+        clas = [{'code': 'a', 'nicho': 'ia', 'idioma': 'en', 'excluir': []},
+                {'code': 'b', 'nicho': 'ia', 'idioma': 'Español', 'excluir': []}]
+        with self.assertRaises(ValueError) as error:
+            ca.unir_clasificacion(pool, clas)
+        self.assertIn('b', str(error.exception))
+
+    def test_cuota_con_idioma_que_no_se_investiga_falla(self):
+        d = tempfile.mkdtemp()
+        ca.guardar(os.path.join(d, 'pool.json'), [])
+        ca.guardar(os.path.join(d, 'config.json'), {'cuotas': {'ia': {'fr': 1}}})
+        with self.assertRaises(ValueError):
+            ca.seleccion_de_carpeta(d)
+
     def test_seleccion_por_linea_de_comandos(self):
         d = tempfile.mkdtemp()
         ca.guardar(os.path.join(d, 'pool.json'), ca.con_rangos([pieza('a', 'x', 9, 9), pieza('b', 'y', 5, 5)]))

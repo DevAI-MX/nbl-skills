@@ -1,7 +1,7 @@
 {
   "name": "higgsfield-expert",
-  "version": "2.1.0",
-  "description": "Úsala cuando se trabaje con Higgsfield o generación de imagen/video con IA — elegir entre modelos (Soul, Nano Banana, Flux, GPT Image, Seedream, Kling, Veo, Wan, Hailuo, Recraft), lip-sync o avatares parlantes, JSON prompting, presets de…",
+  "version": "2.2.0",
+  "description": "Guía a cualquier persona, aunque no sepa nada, a sacar imagen y video con IA de nivel profesional en Higgsfield sin quemar créditos; elige modelo (Soul, Nano Banana, Flux, GPT Image, Seedream, Kling, Veo, Wan, Hailuo, Recraft), escribe el…",
   "author": {
     "name": "Eduardo Solórzano"
   },

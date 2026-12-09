@@ -1,7 +1,7 @@
 {
   "name": "constructor-carruseles",
-  "version": "0.2.1",
-  "description": "Úsala cuando alguien quiera un carrusel orgánico de Instagram listo para subir, para su marca o la de un cliente: «hazme un carrusel», «carrusel para Instagram sobre…», «convierte este transcript o este reel en slides», «carrusel viral…",
+  "version": "0.3.0",
+  "description": "Arma carruseles orgánicos de Instagram listos para subir, con la marca de la persona o de un cliente. Se usa con «hazme un carrusel», «convierte este transcript en slides», «quiero uno como este carrusel de @cuenta»,…",
   "author": {
     "name": "Abrahán Narcio"
   },

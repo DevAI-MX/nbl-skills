@@ -30,7 +30,7 @@ class PruebasMedios(unittest.TestCase):
         d = tempfile.mkdtemp()
         existente = os.path.join(d, 'C1', '01.jpg')
         os.makedirs(os.path.dirname(existente))
-        open(existente, 'w').close()
+        open(existente, 'w', encoding='utf-8').close()
         plan = [('u1', existente), ('u2', os.path.join(d, 'C1', '02.jpg')), ('u3', os.path.join(d, 'C1', '03.jpg'))]
         llamadas, pausas = [], []
         ejecutar = lambda cmd, check: llamadas.append(cmd) or types.SimpleNamespace(returncode=0 if cmd[-1] == 'u2' else 22)
@@ -41,7 +41,7 @@ class PruebasMedios(unittest.TestCase):
         d = tempfile.mkdtemp()
         lista = os.path.join(d, 'descargas.json')
         destino = os.path.join(d, 'x', 'referencia', '01.jpg')
-        with open(lista, 'w') as archivo:
+        with open(lista, 'w', encoding='utf-8') as archivo:
             json.dump([['https://example.invalid/1.jpg', destino]], archivo)
         llamadas = []
         falso = lambda cmd, check: llamadas.append(cmd) or types.SimpleNamespace(returncode=0)

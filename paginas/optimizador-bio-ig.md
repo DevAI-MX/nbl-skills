@@ -4,7 +4,7 @@
 
 ## Qué hace
 
-Revisa tu perfil de Instagram como lo ve un cliente nuevo: califica foto, nombre, bio, enlace, destacadas y publicaciones, y te escribe una bio nueva lista para pegar.
+Revisa tu perfil de Instagram como lo ve un cliente nuevo: califica foto, nombre, bio, enlace, destacadas y publicaciones. Siempre te deja una bio de ejemplo armada con tus palabras y lista para pegar, aunque todavía no tengas bio; si ya tienes una, también te la reescribe y te enseña las dos.
 
 ## Pídele así
 
@@ -48,6 +48,12 @@ codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add optimizador-b
 
 Python solo se usa para el revisor automático de la bio. Sin él, las reglas se revisan a mano.
 
+## Lo que te va a preguntar (solo la primera vez)
+
+Antes de revisar te pide una captura de tu perfil o tu bio pegada (si todavía no tienes bio, basta con decirlo). Con eso propone lo que ve y te pregunta, una cosa a la vez, solo lo que falte: a quién ayudas y en cuánto tiempo, qué vendes, qué prueba real tienes (si no tienes, lo dices; nunca se inventa) y a dónde quieres llevar a quien entra.
+
+Lo que contestas se guarda en `~/.nbl-skills/` (Windows: `%USERPROFILE%\.nbl-skills\`): `perfil.md` lo comparten todas las skills de Nomad y `optimizador-bio-ig.md` es solo de esta. La próxima vez no te lo vuelve a preguntar. Si ya hiciste tu narrativa de marca con `narrativa-de-marca`, también lee `marca.md` para respetar tu voz.
+
 ## Dónde funciona
 
 | Dónde | Estado |
@@ -61,4 +67,4 @@ Python solo se usa para el revisor automático de la bio. Sin él, las reglas se
 
 Baja el ZIP y súbelo en Configuración → Capacidades → Skills: https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/optimizador-bio-ig.zip
 
-Versión 0.2.1.
+Versión 0.3.0.

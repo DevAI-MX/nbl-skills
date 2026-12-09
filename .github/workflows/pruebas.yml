@@ -1,0 +1,25 @@
+name: Pruebas de las skills
+on:
+  push:
+  pull_request:
+jobs:
+  pruebas:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Dependencias de las pruebas
+        run: python -m pip install pytest numpy
+      - name: Contrato y pruebas de todas las skills
+        run: python scripts/probar_todo.py
