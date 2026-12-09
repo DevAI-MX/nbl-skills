@@ -1,0 +1,17 @@
+https://github.com/czlonkowski/n8n-skills/tree/main/skills
+https://github.com/greensock/gsap-skills/tree/main/skills
+https://github.com/pbakaus/impeccable/tree/main/.agents/skills/impeccable impeccable
+https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/ui-ux-pro-max ui-ux-pro-max
+https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill design-taste-frontend
+https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines web-design-guidelines
+https://github.com/vercel/components.build/tree/main/skills/building-components building-components
+https://github.com/bobmatnyc/claude-mpm-skills/tree/main/toolchains/ui/components/shadcn shadcn-ui
+https://github.com/DevAI-MX/nbl-skills/tree/main/plugins/investigador-contenido/skills/investigador-contenido investigador-contenido
+https://github.com/bytedance/deer-flow/tree/main/skills/public/deep-research deep-research
+https://github.com/DevAI-MX/nbl-skills/tree/main/plugins/constructor-carruseles/skills/constructor-carruseles constructor-carruseles
+https://github.com/DevAI-MX/nbl-skills/tree/main/plugins/optimizador-bio-ig/skills/optimizador-bio-ig optimizador-bio-ig
+https://github.com/coreyhaines31/marketingskills/tree/main/skills/seo-audit seo-audit
+https://github.com/DevAI-MX/nbl-skills/tree/main/plugins/editor-dopaminico/skills/editor-dopaminico editor-dopaminico
+https://github.com/DevAI-MX/nbl-skills/tree/main/plugins/elevenlabs-expert/skills/elevenlabs-expert elevenlabs-expert
+https://github.com/DevAI-MX/nbl-skills/tree/main/plugins/higgsfield-expert/skills/higgsfield-expert higgsfield-expert
+https://github.com/DevAI-MX/nbl-skills/tree/main/plugins/ugc-ad-pipeline/skills/ugc-ad-pipeline ugc-ad-pipeline

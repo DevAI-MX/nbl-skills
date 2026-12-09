@@ -1,0 +1,54 @@
+name: probar-windows
+on:
+  push:
+    branches: [prueba-windows]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scripts de las 4 skills
+        shell: powershell
+        run: |
+          python -m pip install -q numpy pytest pillow
+          choco install ffmpeg -y --no-progress | Out-Null
+          python .github\pruebas\probar.py
+      - name: Detalle de las pruebas
+        if: failure()
+        shell: bash
+        run: |
+          set +e
+          export PYTHONIOENCODING=utf-8
+          (cd plugins/constructor-carruseles/skills/constructor-carruseles && node --test 'scripts/tests/*.test.mjs' 2>&1 | grep -v '^✔' | head -150)
+          cd plugins/investigador-contenido/skills/investigador-contenido/scripts
+          (cd virales && python -m unittest discover -p 'test_*.py' 2>&1 | tail -80)
+          node --test ig/test/*.test.mjs web/test/*.test.mjs 2>&1 | grep -A25 '^not ok'
+      - name: Las 17 en Claude Code
+        if: always()
+        shell: powershell
+        run: |
+          npm install -g @anthropic-ai/claude-code @openai/codex | Out-Null
+          claude plugin marketplace add "$env:GITHUB_WORKSPACE" | Out-Null
+          codex plugin marketplace add "$env:GITHUB_WORKSPACE" | Out-Null
+          $mal = 0
+          foreach ($p in (Get-Content .claude-plugin\marketplace.json -Raw -Encoding UTF8 | ConvertFrom-Json).plugins) {
+            $s = claude plugin install "$($p.name)@nbl-skills" 2>&1
+            if ($LASTEXITCODE) { $mal++; echo "FALLA claude $($p.name) $s" } else { echo "OK    claude $($p.name)" }
+          }
+          foreach ($p in (Get-Content .agents\plugins\marketplace.json -Raw -Encoding UTF8 | ConvertFrom-Json).plugins) {
+            $s = codex plugin add "$($p.name)@nbl-skills" 2>&1
+            if ($LASTEXITCODE) { $mal++; echo "FALLA codex-plugin $($p.name) $s" } else { echo "OK    codex-plugin $($p.name)" }
+          }
+          exit $mal
+      - name: Las 17 en Codex con su instalador
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          git clone -q --depth 1 https://github.com/openai/skills.git "$RUNNER_TEMP/oai"
+          python .github/pruebas/codex_todas.py "$RUNNER_TEMP/oai/skills/.system/skill-installer/scripts/install-skill-from-github.py" .github/pruebas/codex.txt
