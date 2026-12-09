@@ -14,7 +14,7 @@ test('el puerto del navegador de investigación es obligatorio y no puede ser el
 test('la carpeta de escaneos se resuelve contra la carpeta de la corrida, igual que en pasos.py', () => {
   assert.equal(carpetaEscaneos({}, '/datos/corrida'), path.resolve('/datos/corrida/escaneos'));
   assert.equal(carpetaEscaneos({ ESCANEOS_DIR: '../comunes' }, '/datos/corrida'), path.resolve('/datos/comunes'));
-  assert.equal(carpetaEscaneos({ ESCANEOS_DIR: '/fija' }, '/datos/corrida'), '/fija');
+  assert.equal(carpetaEscaneos({ ESCANEOS_DIR: '/fija' }, '/datos/corrida'), path.resolve('/fija'));
 });
 
 test('batchscan toma como carpeta de la corrida la de su lista', () => {

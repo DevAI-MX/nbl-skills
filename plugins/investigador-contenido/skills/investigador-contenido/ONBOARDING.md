@@ -1,0 +1,38 @@
+# Bienvenida: investigador-contenido
+
+Para el agente: preséntale esto a la persona la primera vez, en español, corto y sin tecnicismos. Revisa tú con un comando qué programas ya tiene en su sistema (Mac o Windows) y dile solo los que faltan. Ofrece instalarlos y no instales nada sin su sí. Termina ofreciendo la prueba corta y luego atiende lo que pidió.
+
+## Qué hace
+
+Investiga con datos reales qué funciona en Instagram y en la Biblioteca de anuncios de Meta: los reels más virales de tu tema, qué publica tu competencia, qué dice la gente en los comentarios y qué anuncios llevan más tiempo activos. Nunca inventa cifras.
+
+## Pídele así
+
+- «Investígame los 20 reels más virales de nutrición»
+- «Audita la cuenta de @ejemplo»
+- «Busca anuncios ganadores de clínicas dentales»
+
+## Qué necesita
+
+| Programa | Cómo revisar si ya está | Mac | Windows |
+|---|---|---|---|
+| Chrome o Brave | Que esté instalado | `brew install --cask google-chrome` | `winget install -e --id Google.Chrome` |
+| Node 22 o más | `node --version` | `brew install node` | `winget install -e --id OpenJS.NodeJS.LTS` |
+| Python 3.9 o más | `python3 --version` (Windows: `py -3 --version`) | `brew install python` | `winget install -e --id Python.Python.3.12` |
+| ffmpeg | `ffmpeg -version` | `brew install ffmpeg` | `winget install -e --id Gyan.FFmpeg` |
+| Whisper (solo para sacar guiones de videos) | `python3 -c "import mlx_whisper"` (Windows: `py -3 -c "import faster_whisper"`) | `python3 -m pip install --user mlx-whisper` | `py -3 -m pip install faster-whisper` |
+
+Para Instagram necesitas una **cuenta secundaria**, nunca la principal: la abres tú una vez en un navegador aparte y tú escribes la contraseña. ffmpeg y Whisper solo hacen falta para los guiones.
+
+## Dónde funciona
+
+| Dónde | Estado |
+|---|---|
+| Claude Code en Mac | El navegador aislado y los scripts sí, probados. Falta una investigación completa instalada desde cero. |
+| Windows | Debería funcionar; todavía no se ha probado en una Windows real. |
+| Codex | En Mac se probaron la revisión de programas y el plan de búsqueda; falta una investigación completa. Te va a pedir permiso para usar internet y abrir el navegador. |
+| claude.ai | No: necesita un navegador en tu computadora. |
+
+## Prueba de 2 minutos
+
+«Dime tu tema y tu país y te propongo las búsquedas y los criterios antes de abrir nada.»

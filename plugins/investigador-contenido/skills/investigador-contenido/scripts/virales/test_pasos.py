@@ -6,6 +6,7 @@ import os
 import subprocess
 import tempfile
 import unittest
+from pathlib import Path
 import unittest.mock
 
 import pasos
@@ -119,7 +120,7 @@ class PruebaCarpetaDeEscaneos(unittest.TestCase):
     AQUI = os.path.dirname(os.path.abspath(__file__))
 
     def carpeta_en_node(self, carpeta, entorno):
-        codigo = ("import('" + os.path.join(self.AQUI, '..', 'ig', 'config.mjs') + "').then(m => "
+        codigo = ("import('" + Path(self.AQUI, '..', 'ig', 'config.mjs').resolve().as_uri() + "').then(m => "
                   "console.log(m.carpetaEscaneos(process.env, m.carpetaDeLaCorrida(process.argv[1]))))")
         r = subprocess.run(['node', '-e', codigo, os.path.join(carpeta, 'cuentas_a.json')], capture_output=True,
                            text=True, env={**os.environ, **entorno}, cwd=tempfile.mkdtemp(), check=True)

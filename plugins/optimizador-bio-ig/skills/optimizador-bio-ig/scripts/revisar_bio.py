@@ -162,8 +162,10 @@ def _imprimir(fallas):
 
 def _leer(archivo):
     if archivo == "-":
-        return sys.stdin.read()
-    return Path(archivo).read_text(encoding="utf-8")
+        # En Windows la entrada estándar no es UTF-8 y los emojis llegaban rotos.
+        crudo = getattr(sys.stdin, "buffer", None)
+        return crudo.read().decode("utf-8-sig") if crudo else sys.stdin.read()
+    return Path(archivo).read_text(encoding="utf-8-sig")
 
 
 def main():
@@ -181,4 +183,7 @@ def main():
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):  # en Windows la consola no es UTF-8: acentos y emojis tronaban
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

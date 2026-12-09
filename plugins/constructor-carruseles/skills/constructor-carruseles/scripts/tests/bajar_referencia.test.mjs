@@ -1,6 +1,7 @@
 // Pruebas de bajar_referencia.mjs (sin red). Correr: node --test "scripts/tests/*.test.mjs"
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { join } from 'node:path';
 import {
   shortcodeDe, pkDeCodigo, buscarNodos, nodoDesdeHtml, metaDeNodo, revisarRespuestaApi,
   ErrorDeReferencia, AlertaDeSesion, argumentos, rutaDeSalida, revisarDescarga, resumenLote, rutaNavegador,
@@ -75,7 +76,7 @@ test('argumentos: varios enlaces, --out, --cdp y --perfil', () => {
 
 test('con un enlace guarda en --out; con varios, una carpeta por shortcode', () => {
   assert.equal(rutaDeSalida('/r', 'ABC', false), '/r');
-  assert.equal(rutaDeSalida('/r', 'ABC', true), '/r/ABC');
+  assert.equal(rutaDeSalida('/r', 'ABC', true), join('/r', 'ABC'));
 });
 
 test('una descarga sin ninguna lámina es error (pasa con carruseles vacíos)', () => {

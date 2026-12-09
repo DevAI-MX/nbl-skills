@@ -56,7 +56,8 @@ def aplicar(entrada, salida, ancho=1080, alto=1920):
     with tempfile.TemporaryDirectory() as tmp:
         textura = Path(tmp) / "lineas.pgm"
         escribir_pgm(textura, textura_lineas(ancho, alto))
-        proc = subprocess.run(comando(ffmpeg, entrada, textura, salida), capture_output=True, text=True)
+        proc = subprocess.run(comando(ffmpeg, entrada, textura, salida), capture_output=True, text=True,
+                              encoding="utf-8", errors="replace")
     if proc.returncode != 0:
         raise ErrorDeLook(f"ffmpeg fallo con {entrada}: {proc.stderr.strip()[-300:]}")
 
@@ -74,4 +75,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):  # en Windows la consola no es UTF-8: acentos y emojis tronaban
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

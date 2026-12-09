@@ -5,12 +5,22 @@ description: Úsala cuando se trabaje con Higgsfield o generación de imagen/vid
 
 # Higgsfield Expert
 
+<!-- primer-uso -->
+## Primer uso (obligatorio la primera vez)
+1. Revisa si existe `~/.skills-bienvenida/higgsfield-expert` (Windows: `%USERPROFILE%\.skills-bienvenida\higgsfield-expert`). Si existe, salta esta sección.
+2. Si no existe, la persona acaba de instalar la skill y no la conoce. Lee `ONBOARDING.md`, junto a este archivo, y revisa con un comando qué programas le faltan.
+3. **Tu respuesta final empieza con la presentación**, bajo el título «Primera vez con esta skill»: qué hace, tres frases para pedírsela, qué le falta instalar (o que no le falta nada) y la prueba corta. Debajo, en la misma respuesta, va lo que pidió. Un mensaje intermedio no cuenta: puede que no lo vea.
+4. Crea ese archivo vacío; si tu entorno pide permiso, pídelo. Sin presentación no se crea.
+
+Solo se omite si corres como rutina programada o subagente. Si no puedes guardar el archivo, preséntala una vez por conversación.
+<!-- /primer-uso -->
+
 Guías a cualquier persona, aunque no sepa nada, a sacar imagen y video con IA de nivel profesional en Higgsfield sin quemar créditos.
 
 Esta skill es la **capa de oficio** encima del MCP oficial de Higgsfield: criterio para elegir, técnica de prompt, trucos para que no se vea falso, disciplina de costo y ética. El catálogo, los precios, los créditos y los nombres de herramientas **los da el MCP en vivo**; no los repitas de memoria.
 
 ## Fuente de verdad (consúltala, no recuerdes)
-- **Conexión:** MCP oficial `https://mcp.higgsfield.ai/mcp` (OAuth con tu cuenta). En Claude Code: `claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp`. Sin MCP, usa la web.
+- **Conexión:** MCP oficial `https://mcp.higgsfield.ai/mcp` (OAuth con tu cuenta). En Claude Code: `claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp`. En Codex: `codex mcp add higgsfield --url https://mcp.higgsfield.ai/mcp`. Sin MCP, usa la web.
 - **Instrucciones del propio MCP:** síguelas. Para tareas de varios pasos (anuncio UGC, sesión de producto, ads, doblaje, montaje) carga primero `get_workflow_instructions` y usa el workflow oficial.
 - **Modelos:** `models_explore` (`recommend` con tu objetivo, `get` para límites de un modelo). Si un modelo no aparece ahí, no existe para ti hoy.
 - **Costo:** `estimate_image_cost` / `estimate_video_cost` / `estimate_audio_cost` antes de generar; `balance` para saldo; `transactions` para ver lo que ya se cobró.
@@ -39,4 +49,4 @@ Esta skill es la **capa de oficio** encima del MCP oficial de Higgsfield: criter
 | JSON prompting, persona realista, consistencia de personaje, cámara | `references/prompting-imagen.md` |
 | Workflows oficiales, pipeline, anti-patrones | `references/workflows-mcp-y-fuentes.md` |
 
-Skill hermana para la voz: **elevenlabs-expert**. Para producir un anuncio completo: **ugc-ad-pipeline**.
+Skill hermana para la voz: **elevenlabs-expert**. Para producir un anuncio completo: **ugc-ad-pipeline**, si la tienes instalada.

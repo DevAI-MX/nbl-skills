@@ -19,6 +19,13 @@ class ErrorDeAudio(Exception):
     """El audio no se pudo leer o no sirve para medir."""
 
 
+def leer_texto(ruta):
+    """Texto de un archivo. Acepta UTF-8, con o sin BOM, y el UTF-16 que escribe `>` en Windows PowerShell 5.1."""
+    with open(ruta, "rb") as f:
+        crudo = f.read()
+    return crudo.decode("utf-16" if crudo[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
+
+
 def leer_audio(ruta, sr=16000):
     """Audio mono como array('d') entre -1 y 1, a `sr` muestras por segundo."""
     if str(ruta).lower().endswith(".wav"):

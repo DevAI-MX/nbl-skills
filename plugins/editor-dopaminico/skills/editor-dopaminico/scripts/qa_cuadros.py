@@ -25,6 +25,9 @@ from pathlib import Path
 
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from audio_io import leer_texto  # noqa: E402
+
 ANCHO, ALTO = 90, 160              # los cuadros se comparan reducidos y en gris
 POP_VECES = 3.0
 POP_MINIMO = 2.0
@@ -102,7 +105,7 @@ def negro_fuera_del_cierre(tramos, duracion, cierre):
 def meta(video):
     salida = subprocess.run([_herramienta("ffprobe"), "-v", "error", "-select_streams", "v:0", "-show_entries",
                              "stream=r_frame_rate:format=duration", "-of", "json", video],
-                            capture_output=True, text=True)
+                            capture_output=True, text=True, encoding="utf-8", errors="replace")
     if salida.returncode != 0:
         raise ErrorDeQA(f"ffprobe no pudo leer {video}: {salida.stderr.strip()[-200:]}")
     datos = json.loads(salida.stdout)
@@ -121,7 +124,7 @@ def leer_cuadros(video):
 def detectar_negro(video):
     proc = subprocess.run([_herramienta("ffmpeg"), "-nostdin", "-hide_banner", "-nostats", "-i", video, "-vf",
                            f"blackdetect=d={NEGRO_DURACION}:pix_th={NEGRO_UMBRAL_PIXEL}", "-an", "-f", "null", "-"],
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, encoding="utf-8", errors="replace")
     return leer_negro(proc.stderr)
 
 
@@ -148,7 +151,7 @@ def main(argv=None):
     p.add_argument("--cierre", type=float, default=0.0, help="segundos finales con cierre a negro a proposito")
     p.add_argument("--hojas", help="carpeta donde dejar hoja.jpg y celular.jpg")
     a = p.parse_args(argv)
-    bloques = json.loads(Path(a.bloques).read_text(encoding="utf-8")) if a.bloques else []
+    bloques = json.loads(leer_texto(a.bloques)) if a.bloques else []
     r = revisar(a.video, bloques, a.cierre)
     if a.hojas:
         hojas(a.video, r["duracion"], a.hojas)
@@ -163,4 +166,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):  # en Windows la consola no es UTF-8: acentos y emojis tronaban
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

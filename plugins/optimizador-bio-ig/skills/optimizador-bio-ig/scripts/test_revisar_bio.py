@@ -181,7 +181,7 @@ class OtrasCuentas(unittest.TestCase):
 class LineaDeComandos(unittest.TestCase):
     def correr(self, *args):
         return subprocess.run(
-            [sys.executable, str(SCRIPT), *args], capture_output=True, text=True, timeout=20, check=False
+            [sys.executable, str(SCRIPT), *args], capture_output=True, text=True, encoding="utf-8", timeout=20, check=False
         )
 
     def archivo_con(self, contenido: bytes):
@@ -211,7 +211,7 @@ class LineaDeComandos(unittest.TestCase):
 
     def test_guion_lee_la_bio_desde_la_entrada_estandar(self):
         resultado = subprocess.run(
-            [sys.executable, str(SCRIPT), "-"], input=BIO_BUENA, capture_output=True, text=True, timeout=20, check=False
+            [sys.executable, str(SCRIPT), "-"], input=BIO_BUENA, capture_output=True, text=True, encoding="utf-8", timeout=20, check=False
         )
         self.assertEqual(resultado.returncode, 0)
         self.assertIn("sin fallas", resultado.stdout)

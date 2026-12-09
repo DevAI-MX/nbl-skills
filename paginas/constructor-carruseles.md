@@ -4,26 +4,63 @@
 
 ## Qué hace
 
-Arma carruseles de Instagram listos para subir en 6 formatos, rehace en tu marca un carrusel viral que te gustó y te da los prompts para generar las imágenes en ChatGPT.
+Arma carruseles de Instagram de principio a fin: te ayuda con el texto, los diseña con los colores de tu marca y te deja las imágenes listas para subir. También puede tomar un carrusel que te gustó y hacer tu versión.
 
-## Cuándo la usa Claude
+## Pídele así
 
-Úsala cuando alguien quiera un carrusel orgánico de Instagram listo para subir, para su marca o la de un cliente: «hazme un carrusel», «carrusel para Instagram sobre…», «convierte este transcript o este reel en slides», «carrusel viral…
+- «Hazme un carrusel sobre los 5 errores al elegir gimnasio»
+- «Convierte este transcript en un carrusel»
+- «Quiero uno como este: (pega el enlace o las capturas)»
 
-## Instálala: copia esto y pégalo en Claude Code
+## Instálala en Claude Code: copia esto y pégalo en un chat
 
 ```
-Instala la skill `constructor-carruseles` de Nomad Business Lab en mi Claude Code. Corre en la terminal `claude plugin marketplace add DevAI-MX/nbl-skills` (si ya está dado de alta, sigue) y luego `claude plugin install constructor-carruseles@nbl-skills`. Después prende la actualización automática del marketplace `nbl-skills` (en /plugin → Marketplaces) para que me lleguen las mejoras, y dime cuando quede lista.
+Instala la skill `constructor-carruseles` de Nomad Business Lab en mi Claude Code. Corre en la terminal `claude plugin marketplace add DevAI-MX/nbl-skills` (si ya está dado de alta, sigue) y luego `claude plugin install constructor-carruseles@nbl-skills`. Dime cómo prender la actualización automática de `nbl-skills` (en /plugin → Marketplaces). Cuando quede, lee su `ONBOARDING.md` (si no trae, su `SKILL.md`) en la carpeta donde se instaló y preséntamela: qué hace, tres cosas que te puedo pedir y qué programas necesita. Revisa cuáles me faltan y no instales nada más sin mi sí. Al final crea el archivo vacío `~/.skills-bienvenida/constructor-carruseles` para que no se presente otra vez.
 ```
 
-## O desde la terminal
+## Instálala en Codex: copia esto y pégalo en un chat
+
+```
+$skill-installer Instala la skill de https://github.com/DevAI-MX/nbl-skills/tree/main/plugins/constructor-carruseles/skills/constructor-carruseles con el nombre `constructor-carruseles`. Cuando quede, lee su `ONBOARDING.md` (si no trae, su `SKILL.md`) en la carpeta donde se instaló y preséntamela: qué hace, tres cosas que te puedo pedir y qué programas necesita. Revisa cuáles me faltan y no instales nada más sin mi sí. Al final crea el archivo vacío `~/.skills-bienvenida/constructor-carruseles` para que no se presente otra vez.
+```
+
+Son las mismas frases en Mac y en Windows. Al terminar, la skill se presenta sola.
+
+## O desde la terminal (Mac o PowerShell)
+
+Claude Code:
 
 ```bash
 claude plugin marketplace add DevAI-MX/nbl-skills; claude plugin install constructor-carruseles@nbl-skills
 ```
 
+Codex (si ya usaste la frase, sáltate esto):
+
+```bash
+codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add constructor-carruseles@nbl-skills
+```
+
+## Qué necesita
+
+| Programa | Cómo revisar si ya está | Mac | Windows |
+|---|---|---|---|
+| Python 3.9 o más | `python3 --version` (Windows: `py -3 --version`) | `brew install python` | `winget install -e --id Python.Python.3.12` |
+| Node 18 o más | `node --version` | `brew install node` | `winget install -e --id OpenJS.NodeJS.LTS` |
+| Playwright (convierte los slides en imágenes) | `npx playwright --version` en tu carpeta de trabajo | `npm init -y && npm install playwright && npx playwright install chromium` | Los mismos tres comandos, uno por uno |
+
+La primera vez también te pregunta por tu marca (colores, tipografías, a quién le hablas) y lo guarda en `marca/` para no volver a preguntar.
+
+## Dónde funciona
+
+| Dónde | Estado |
+|---|---|
+| Claude Code en Mac | Sí. |
+| Windows | Debería funcionar; todavía no se ha probado en una Windows real. |
+| Codex | En Mac se probaron el texto y las láminas. Para sacar los PNG te pide permiso de abrir el navegador: acéptalo. Falta ver ese paso aceptado dentro de Codex. |
+| claude.ai | Solo el texto y los prompts de imagen; para sacar los PNG usa Claude Code o Codex. |
+
 ## ¿Usas claude.ai (web o app)?
 
 Baja el ZIP y súbelo en Configuración → Capacidades → Skills: https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/constructor-carruseles.zip
 
-Versión 0.1.0.
+Versión 0.2.0.

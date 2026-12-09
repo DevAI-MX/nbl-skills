@@ -1,0 +1,80 @@
+{
+  "name": "nbl-skills",
+  "interface": {
+    "displayName": "Skills de Nomad Business Lab"
+  },
+  "plugins": [
+    {
+      "name": "constructor-carruseles",
+      "source": {
+        "source": "local",
+        "path": "./plugins/constructor-carruseles"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Marketing"
+    },
+    {
+      "name": "editor-dopaminico",
+      "source": {
+        "source": "local",
+        "path": "./plugins/editor-dopaminico"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Video y anuncios con IA"
+    },
+    {
+      "name": "elevenlabs-expert",
+      "source": {
+        "source": "local",
+        "path": "./plugins/elevenlabs-expert"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Video y anuncios con IA"
+    },
+    {
+      "name": "higgsfield-expert",
+      "source": {
+        "source": "local",
+        "path": "./plugins/higgsfield-expert"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Video y anuncios con IA"
+    },
+    {
+      "name": "investigador-contenido",
+      "source": {
+        "source": "local",
+        "path": "./plugins/investigador-contenido"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Investigación"
+    },
+    {
+      "name": "optimizador-bio-ig",
+      "source": {
+        "source": "local",
+        "path": "./plugins/optimizador-bio-ig"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Marketing"
+    }
+  ]
+}

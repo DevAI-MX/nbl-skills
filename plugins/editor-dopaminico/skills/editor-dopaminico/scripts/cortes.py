@@ -22,7 +22,7 @@ from itertools import accumulate
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from audio_io import PASO, envolvente_dbfs, envolvente_relativa, leer_audio, percentil  # noqa: E402
+from audio_io import PASO, envolvente_dbfs, envolvente_relativa, leer_audio, leer_texto, percentil  # noqa: E402
 
 SR = 16000
 # Corte compactado (vigente desde el 2-nov para todo corte nuevo; defaults reafirmados el 4-nov)
@@ -256,8 +256,16 @@ def filtro_ffmpeg(tramos):
 
 # ---------------------------------------------------------------- CLI
 
+def _entregar(texto, salida):
+    """Imprime, o escribe en UTF-8: en Windows PowerShell 5.1 un `>` deja UTF-16 y ffmpeg no lo lee."""
+    if salida:
+        Path(salida).write_bytes((texto + "\n").encode("utf-8"))
+    else:
+        print(texto)
+
+
 def _leer_tramos(ruta):
-    datos = json.loads(Path(ruta).read_text(encoding="utf-8"))
+    datos = json.loads(leer_texto(ruta))
     tramos = datos["tramos"] if isinstance(datos, dict) else datos
     if not tramos or any(len(t) != 2 or float(t[1]) <= float(t[0]) for t in tramos):
         raise ErrorDeCorte(f"{ruta}: los tramos van como [[ini, fin], ...] con fin > ini")
@@ -275,7 +283,7 @@ def _cmd_compactar(args):
 
 
 def _cmd_bordes(args):
-    frases = json.loads(Path(args.frases).read_text(encoding="utf-8"))
+    frases = json.loads(leer_texto(args.frases))
     return {"cortes": bordes(envolvente_dbfs(leer_audio(args.audio, SR), SR), frases)}
 
 
@@ -285,7 +293,7 @@ def _cmd_partir(args):
 
 
 def _cmd_elegir(args):
-    tomas = json.loads(Path(args.tomas).read_text(encoding="utf-8"))
+    tomas = json.loads(leer_texto(args.tomas))
     elegidas = json.loads(args.elegidas)
     env = envolvente_dbfs(leer_audio(args.audio, SR), SR)
     return {"tramos": segmentos_de_tomas(tomas, elegidas, env)}
@@ -317,16 +325,21 @@ def main(argv=None):
     e.add_argument("--elegidas", required=True)
     f = sub.add_parser("filtro")
     f.add_argument("cortes")
+    for s in sub.choices.values():
+        s.add_argument("--salida", help="escribe el resultado en este archivo (UTF-8) en vez de imprimirlo")
     args = p.parse_args(argv)
     if args.cmd == "filtro":
-        print(filtro_ffmpeg(_leer_tramos(args.cortes)))
+        _entregar(filtro_ffmpeg(_leer_tramos(args.cortes)), args.salida)
         return 0
     comandos = {"compactar": _cmd_compactar, "bordes": _cmd_bordes, "uniones": _cmd_uniones,
                 "partir": _cmd_partir, "elegir": _cmd_elegir}
     resultado = comandos[args.cmd](args)
-    print(json.dumps(resultado, ensure_ascii=False, indent=1))
+    _entregar(json.dumps(resultado, ensure_ascii=False, indent=1), args.salida)
     return 0 if resultado.get("todas_pasan", True) else 1
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):  # en Windows la consola no es UTF-8: acentos y emojis tronaban
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())
