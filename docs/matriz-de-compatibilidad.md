@@ -43,10 +43,14 @@ PASA = cumplió la condición. FALLA = no la cumplió. SIN PROBAR = no se corri�
 
 ## Windows
 
-No hay una máquina con Windows a la mano. Para cerrar esas dos columnas:
+No hay una máquina con Windows a la mano. Estado de esas dos columnas:
 
-1. **Scripts:** `.github/workflows/pruebas.yml` corre el revisor del contrato y todas las pruebas en
-   `windows-latest` y `macos-latest`. Arranca solo cuando se sube la rama a GitHub.
+1. **Scripts: PASA en Windows y en Mac** (9-dic-2026, [corrida 48374505770](https://github.com/DevAI-MX/nbl-skills/actions/runs/48374505770)).
+   `.github/workflows/pruebas.yml` corre en `windows-latest` el revisor del contrato y todas las pruebas de las skills
+   (Python y Node).
+   - Primera corrida (48373279525): falló por dos cosas que ya están corregidas. Faltaba Pillow en el CI, y en Windows
+     los ZIP ordenaban los archivos de otra forma, porque Windows compara las rutas sin distinguir mayúsculas.
+   - Esto prueba los scripts, no la conversación de las skills en un chat de Windows.
 2. **Skills en un chat:** en una PC con Windows (o una VM con Parallels o UTM en la Mac), instalar Claude Code y Codex,
    instalar cada skill con su frase del README y correr los mismos encargos de esta tabla. Anotar PASA o FALLA con
    lo que respondió.
