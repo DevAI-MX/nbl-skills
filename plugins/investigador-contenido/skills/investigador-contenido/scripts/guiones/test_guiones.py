@@ -77,5 +77,12 @@ class PruebasTranscribir(unittest.TestCase):
         self.assertIn('otro problema', salida['roto.mp4']['error'])
 
 
+class PruebaElegirTranscriptor(unittest.TestCase):
+    def test_mlx_solo_en_mac_con_apple_silicon(self):
+        self.assertEqual(tr.elegir_transcriptor(None, 'darwin', 'arm64'), (tr.transcriptor_mlx, tr.MODELO))
+        self.assertEqual(tr.elegir_transcriptor(None, 'darwin', 'x86_64'), (tr.transcriptor_faster, tr.MODELO_FASTER))
+        self.assertEqual(tr.elegir_transcriptor('small', 'win32', 'AMD64'), (tr.transcriptor_faster, 'small'))
+
+
 if __name__ == '__main__':
     unittest.main()

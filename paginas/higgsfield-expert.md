@@ -4,26 +4,59 @@
 
 ## Qué hace
 
-Imagen y video con IA en Higgsfield: qué modelo elegir, cómo escribir el prompt, cómo hacer avatares que hablan con tu voz y cómo no quemar créditos.
+Te guía para hacer imágenes y videos con IA en Higgsfield sin quemar créditos: qué modelo usar, cómo escribir el prompt y cómo evitar que se vea falso.
 
-## Cuándo la usa Claude
+## Pídele así
 
-Úsala cuando se trabaje con Higgsfield o generación de imagen/video con IA — elegir entre modelos (Soul, Nano Banana, Flux, GPT Image, Seedream, Kling, Veo, Wan, Hailuo, Recraft), lip-sync o avatares parlantes, JSON prompting, presets de…
+- «¿Qué modelo uso para una foto de producto?»
+- «Hazme el prompt para una persona hablando a cámara»
+- «Este video se ve falso, ¿qué cambio?»
 
-## Instálala: copia esto y pégalo en Claude Code
+## Instálala en Claude Code: copia esto y pégalo en un chat
 
 ```
-Instala la skill `higgsfield-expert` de Nomad Business Lab en mi Claude Code. Corre en la terminal `claude plugin marketplace add DevAI-MX/nbl-skills` (si ya está dado de alta, sigue) y luego `claude plugin install higgsfield-expert@nbl-skills`. Después prende la actualización automática del marketplace `nbl-skills` (en /plugin → Marketplaces) para que me lleguen las mejoras, y dime cuando quede lista.
+Instala la skill `higgsfield-expert` de Nomad Business Lab en mi Claude Code. Corre en la terminal `claude plugin marketplace add DevAI-MX/nbl-skills` (si ya está dado de alta, sigue) y luego `claude plugin install higgsfield-expert@nbl-skills`. Dime cómo prender la actualización automática de `nbl-skills` (en /plugin → Marketplaces). Cuando quede, lee su `ONBOARDING.md` (si no trae, su `SKILL.md`) en la carpeta donde se instaló y preséntamela: qué hace, tres cosas que te puedo pedir y qué programas necesita. Revisa cuáles me faltan y no instales nada más sin mi sí. Al final crea el archivo vacío `~/.skills-bienvenida/higgsfield-expert` para que no se presente otra vez.
 ```
 
-## O desde la terminal
+## Instálala en Codex: copia esto y pégalo en un chat
+
+```
+$skill-installer Instala la skill de https://github.com/DevAI-MX/nbl-skills/tree/main/plugins/higgsfield-expert/skills/higgsfield-expert con el nombre `higgsfield-expert`. Cuando quede, lee su `ONBOARDING.md` (si no trae, su `SKILL.md`) en la carpeta donde se instaló y preséntamela: qué hace, tres cosas que te puedo pedir y qué programas necesita. Revisa cuáles me faltan y no instales nada más sin mi sí. Al final crea el archivo vacío `~/.skills-bienvenida/higgsfield-expert` para que no se presente otra vez.
+```
+
+Son las mismas frases en Mac y en Windows. Al terminar, la skill se presenta sola.
+
+## O desde la terminal (Mac o PowerShell)
+
+Claude Code:
 
 ```bash
 claude plugin marketplace add DevAI-MX/nbl-skills; claude plugin install higgsfield-expert@nbl-skills
 ```
 
+Codex (si ya usaste la frase, sáltate esto):
+
+```bash
+codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add higgsfield-expert@nbl-skills
+```
+
+## Qué necesita
+
+No necesita instalar nada.
+
+Para generar necesitas tu cuenta de Higgsfield, conectada por su MCP oficial o en su página. Generar cuesta créditos: siempre te dice el costo y espera tu sí.
+
+## Dónde funciona
+
+| Dónde | Estado |
+|---|---|
+| Claude Code en Mac | Sí. |
+| Windows | Debería funcionar: no usa programas de tu computadora. |
+| Codex | Sí como guía, probado en Mac. Para generar, conecta Higgsfield con `codex mcp add higgsfield --url https://mcp.higgsfield.ai/mcp`; esa conexión está sin probar. |
+| claude.ai | Sí, como guía; para generar, conecta Higgsfield o usa su página. |
+
 ## ¿Usas claude.ai (web o app)?
 
 Baja el ZIP y súbelo en Configuración → Capacidades → Skills: https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/higgsfield-expert.zip
 
-Versión 2.0.0.
+Versión 2.1.0.

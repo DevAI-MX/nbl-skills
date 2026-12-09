@@ -4,26 +4,59 @@
 
 ## Qué hace
 
-Voz con IA en ElevenLabs que suena humana: qué modelo, voz y ajustes usar en español mexicano, cómo clonar tu voz y qué plan necesitas para anuncios.
+Te ayuda a sacar locuciones en español que suenen humanas con ElevenLabs: qué voz, qué modelo, cómo escribir el guion y qué licencia necesitas, sin gastar créditos de más.
 
-## Cuándo la usa Claude
+## Pídele así
 
-Úsala cuando se genere voz, locución, voiceover o TTS con IA; se elija una voz; se ajusten settings de voz (stability, similarity, style, speed); se clone una voz; se use Voice Changer o Dubbing; se necesite voz en español mexicano o…
+- «Necesito una voz mexicana para este anuncio»
+- «Esta voz suena robótica, arréglala»
+- «¿Puedo usar esto en un anuncio pagado?»
 
-## Instálala: copia esto y pégalo en Claude Code
+## Instálala en Claude Code: copia esto y pégalo en un chat
 
 ```
-Instala la skill `elevenlabs-expert` de Nomad Business Lab en mi Claude Code. Corre en la terminal `claude plugin marketplace add DevAI-MX/nbl-skills` (si ya está dado de alta, sigue) y luego `claude plugin install elevenlabs-expert@nbl-skills`. Después prende la actualización automática del marketplace `nbl-skills` (en /plugin → Marketplaces) para que me lleguen las mejoras, y dime cuando quede lista.
+Instala la skill `elevenlabs-expert` de Nomad Business Lab en mi Claude Code. Corre en la terminal `claude plugin marketplace add DevAI-MX/nbl-skills` (si ya está dado de alta, sigue) y luego `claude plugin install elevenlabs-expert@nbl-skills`. Dime cómo prender la actualización automática de `nbl-skills` (en /plugin → Marketplaces). Cuando quede, lee su `ONBOARDING.md` (si no trae, su `SKILL.md`) en la carpeta donde se instaló y preséntamela: qué hace, tres cosas que te puedo pedir y qué programas necesita. Revisa cuáles me faltan y no instales nada más sin mi sí. Al final crea el archivo vacío `~/.skills-bienvenida/elevenlabs-expert` para que no se presente otra vez.
 ```
 
-## O desde la terminal
+## Instálala en Codex: copia esto y pégalo en un chat
+
+```
+$skill-installer Instala la skill de https://github.com/DevAI-MX/nbl-skills/tree/main/plugins/elevenlabs-expert/skills/elevenlabs-expert con el nombre `elevenlabs-expert`. Cuando quede, lee su `ONBOARDING.md` (si no trae, su `SKILL.md`) en la carpeta donde se instaló y preséntamela: qué hace, tres cosas que te puedo pedir y qué programas necesita. Revisa cuáles me faltan y no instales nada más sin mi sí. Al final crea el archivo vacío `~/.skills-bienvenida/elevenlabs-expert` para que no se presente otra vez.
+```
+
+Son las mismas frases en Mac y en Windows. Al terminar, la skill se presenta sola.
+
+## O desde la terminal (Mac o PowerShell)
+
+Claude Code:
 
 ```bash
 claude plugin marketplace add DevAI-MX/nbl-skills; claude plugin install elevenlabs-expert@nbl-skills
 ```
 
+Codex (si ya usaste la frase, sáltate esto):
+
+```bash
+codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add elevenlabs-expert@nbl-skills
+```
+
+## Qué necesita
+
+No necesita instalar nada.
+
+Para generar audio necesitas tu cuenta de ElevenLabs. Se puede conectar por su MCP oficial o usar su página. Generar cuesta créditos: siempre te pregunta antes.
+
+## Dónde funciona
+
+| Dónde | Estado |
+|---|---|
+| Claude Code en Mac | Sí. |
+| Windows | Debería funcionar: no usa programas de tu computadora. |
+| Codex | Sí como guía, probado en Mac. Para generar, conecta ElevenLabs con `codex mcp add elevenlabs --url https://api.elevenlabs.io/v1/mcp`; esa conexión está sin probar. |
+| claude.ai | Sí, como guía; para generar, conecta ElevenLabs o usa su página. |
+
 ## ¿Usas claude.ai (web o app)?
 
 Baja el ZIP y súbelo en Configuración → Capacidades → Skills: https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/elevenlabs-expert.zip
 
-Versión 1.1.0.
+Versión 1.2.0.

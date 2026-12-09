@@ -12,6 +12,18 @@ description: >
 
 # Constructor de carruseles
 
+<!-- primer-uso -->
+## Primer uso (obligatorio la primera vez)
+1. Revisa si existe `~/.skills-bienvenida/constructor-carruseles` (Windows: `%USERPROFILE%\.skills-bienvenida\constructor-carruseles`). Si existe, salta esta sección.
+2. Si no existe, la persona acaba de instalar la skill y no la conoce. Lee `ONBOARDING.md`, junto a este archivo, y revisa con un comando qué programas le faltan.
+3. **Tu respuesta final empieza con la presentación**, bajo el título «Primera vez con esta skill»: qué hace, tres frases para pedírsela, qué le falta instalar (o que no le falta nada) y la prueba corta. Debajo, en la misma respuesta, va lo que pidió. Un mensaje intermedio no cuenta: puede que no lo vea.
+4. Crea ese archivo vacío; si tu entorno pide permiso, pídelo. Sin presentación no se crea.
+
+Solo se omite si corres como rutina programada o subagente. Si no puedes guardar el archivo, preséntala una vez por conversación.
+
+En Windows, donde este documento diga `python3` usa `py -3` (o `python`).
+<!-- /primer-uso -->
+
 ## Overview
 Carruseles de Instagram de principio a fin: se entiende a la persona y su marca, se elige el formato, se
 escribe el texto con reglas de retención, se genera el HTML con `scripts/build.py` desde plantillas propias
@@ -21,7 +33,7 @@ persona con el gancho tal cual. Un carrusel funciona cuando la portada detiene e
 siguiente y el último dice qué hacer.
 
 En este documento, «la carpeta de la skill» es donde está este SKILL.md y «la carpeta de trabajo» es donde
-la persona abrió Claude Code.
+la persona abrió Claude Code o Codex.
 
 ## When to Use
 - Carrusel nuevo desde un tema, una idea, un transcript o un video.
@@ -127,6 +139,10 @@ La primera vez, en la carpeta de trabajo: `npm init -y && npm install playwright
 Si prefiere usar un navegador instalado, sáltate la última línea y pon su ruta en `BRAVE_PATH` (Brave) o
 `BROWSER_PATH` (Chrome u otro).
 Corre el render desde la carpeta donde quedó `node_modules/playwright`.
+
+**En Codex** el navegador no abre dentro de su sandbox (truena con «Target page, context or browser has been closed»).
+Pide permiso para correr este comando fuera del sandbox. Si lo rechazan, no dibujes las láminas con Pillow ni con otra
+herramienta: entrega los HTML de `slides/`, di que faltan los PNG y pasa este comando listo para pegar en la terminal.
 
 ```bash
 node "<carpeta de la skill>/scripts/render.mjs" --slides "carruseles/AAAA-MM-DD_tema/slides" --out "carruseles/AAAA-MM-DD_tema/png" --preview "carruseles/AAAA-MM-DD_tema/preview.html"

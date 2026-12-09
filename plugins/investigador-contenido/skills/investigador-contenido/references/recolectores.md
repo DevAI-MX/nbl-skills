@@ -8,16 +8,16 @@ Todo está en `scripts/`. Las rutas de abajo son relativas a esa carpeta. Prueba
 - Node 22 o más reciente (los recolectores de `ig/` usan el WebSocket nativo; no necesitan Playwright).
 - Playwright para los de `web/`: `npm i playwright` en la carpeta desde donde los corres (se busca ahí).
 - Python 3.9 o más reciente para `virales/`, `anuncios/`, `guiones/` y `negocios/`. Para guiones: `ffmpeg`, `yt-dlp`
-  (por ejemplo con `uvx yt-dlp`) y, en Mac con Apple Silicon, la librería `mlx_whisper`.
+  (por ejemplo con `uvx yt-dlp`) y un Whisper local: `mlx_whisper` en Mac con Apple Silicon, `faster-whisper` en Windows, Linux o Mac Intel.
 
 Variables de entorno (cada quien guarda las suyas en su `*.local.md`; ningún valor viene fijo en los scripts):
 
 | Variable | Para qué | Obligatoria |
 |---|---|---|
-| `CDP_PUERTO` | Puerto de depuración del navegador de investigación | Sí, para `ig/`, `web/adlib.mjs`, `web/pagefb.mjs` y `research-browser.sh` |
+| `CDP_PUERTO` | Puerto de depuración del navegador de investigación | Sí, para `ig/`, `web/adlib.mjs`, `web/pagefb.mjs` y `research-browser.mjs` |
 | `CDP_PUERTO_PERSONAL` | Puerto del navegador personal: si coincide con `CDP_PUERTO`, los scripts se niegan a conectar | No (protección extra) |
-| `NAVEGADOR` | Ruta del ejecutable de Chrome, Chromium o Brave | Sí para `research-browser.sh`; en `web/` sin ella usa el Chromium de Playwright |
-| `PERFIL_INVESTIGACION` | Carpeta del perfil aislado (por omisión `~/.perfil-investigacion`). Debe ser la misma para `research-browser.sh` y para los recolectores: antes de conectar, verifican en la lista de procesos que el navegador de `CDP_PUERTO` se lanzó con ese perfil y, si no, se niegan aunque no exista `CDP_PUERTO_PERSONAL` | No |
+| `NAVEGADOR` | Ruta del ejecutable de Chrome, Chromium o Brave | Sí para `research-browser.mjs`; en `web/` sin ella usa el Chromium de Playwright |
+| `PERFIL_INVESTIGACION` | Carpeta del perfil aislado (por omisión `~/.perfil-investigacion`). Debe ser la misma para `research-browser.mjs` y para los recolectores: antes de conectar, verifican en la lista de procesos que el navegador de `CDP_PUERTO` se lanzó con ese perfil y, si no, se niegan aunque no exista `CDP_PUERTO_PERSONAL` | No |
 | `ESCANEOS_DIR` | Carpeta de escaneos por cuenta. Absoluta, o relativa a la carpeta de la corrida; sin ella, `<carpeta de la corrida>/escaneos`. La misma regla en `batchscan.mjs` (la carpeta de la corrida es la de su lista de cuentas), `pasos.py`, `carruseles.py` y `auditoria.py`; `reelscan.mjs` toma la carpeta desde donde lo corres | No; fíjala absoluta para reutilizar escaneos entre corridas |
 | `TARGET` | Id de la pestaña CDP que usa ese proceso | Una por proceso en paralelo |
 | `FORCE=1` | Rehace lo ya guardado (escaneos viejos, consultas de la Biblioteca) | No |
@@ -25,10 +25,10 @@ Variables de entorno (cada quien guarda las suyas en su `*.local.md`; ningún va
 ## Navegador de investigación
 
 ```
-scripts/research-browser.sh status      # ¿responde?
-scripts/research-browser.sh start       # headless: sin ventana, sin robar foco
-scripts/research-browser.sh stop        # apaga solo este perfil
-scripts/research-browser.sh login       # ventana visible: SOLO con permiso; la persona escribe su contraseña
+node scripts/research-browser.mjs status      # ¿responde?
+node scripts/research-browser.mjs start       # headless: sin ventana, sin robar foco
+node scripts/research-browser.mjs stop        # apaga solo este perfil
+node scripts/research-browser.mjs login       # ventana visible: SOLO con permiso; la persona escribe su contraseña
 ```
 
 Crear una pestaña: `curl -s -X PUT "http://127.0.0.1:$CDP_PUERTO/json/new?https://www.instagram.com/"` (con `GET`

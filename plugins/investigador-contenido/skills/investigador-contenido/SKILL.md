@@ -13,6 +13,16 @@ description: >
 
 # Investigador de contenido y de mercado
 
+<!-- primer-uso -->
+## Primer uso (obligatorio la primera vez)
+1. Revisa si existe `~/.skills-bienvenida/investigador-contenido` (Windows: `%USERPROFILE%\.skills-bienvenida\investigador-contenido`). Si existe, salta esta sección.
+2. Si no existe, la persona acaba de instalar la skill y no la conoce. Lee `ONBOARDING.md`, junto a este archivo, y revisa con un comando qué programas le faltan.
+3. **Tu respuesta final empieza con la presentación**, bajo el título «Primera vez con esta skill»: qué hace, tres frases para pedírsela, qué le falta instalar (o que no le falta nada) y la prueba corta. Debajo, en la misma respuesta, va lo que pidió. Un mensaje intermedio no cuenta: puede que no lo vea.
+4. Crea ese archivo vacío; si tu entorno pide permiso, pídelo. Sin presentación no se crea.
+
+Solo se omite si corres como rutina programada o subagente. Si no puedes guardar el archivo, preséntala una vez por conversación.
+<!-- /primer-uso -->
+
 ## Overview
 Investiga Instagram y la Biblioteca de anuncios de Meta navegando de verdad y entrega evidencia, no
 opiniones. Todo dato (seguidores, vistas, likes, comentarios, fechas, enlaces, textos, días activos) sale
@@ -48,11 +58,11 @@ Es solo tuyo: no se comparte con la skill. Sin esos valores, pregúntalos antes 
 
 ## Requisitos
 - Un navegador Chrome, Chromium o Brave para el perfil de investigación aislado, con sesión de una **cuenta
-  secundaria** de Instagram (nunca la cuenta principal de la persona). `scripts/research-browser.sh` lo arranca
+  secundaria** de Instagram (nunca la cuenta principal de la persona). `scripts/research-browser.mjs` lo arranca
   headless en su propio puerto y perfil; los recolectores verifican por el perfil que el puerto sea ese navegador y,
   si no, no se conectan.
 - Node 22 o más reciente; Playwright (`npm i playwright` donde corras) solo para los scripts de `web/`.
-- Python 3.9 o más reciente. Para guiones: `yt-dlp`, `ffmpeg` y un Whisper local (`mlx_whisper` en Mac).
+- Python 3.9 o más reciente. Para guiones: `yt-dlp`, `ffmpeg` y un Whisper local (`mlx_whisper` en Mac con Apple Silicon; `faster-whisper` en lo demás).
 - Una skill de automatización de navegador, si está disponible, pone la disciplina general de navegador;
   esta pone la lógica de investigación.
 
@@ -67,8 +77,10 @@ la carpeta de investigaciones y reutilízala; si se pide «que no se repita», e
 corridas anteriores eligieron aunque el documento no lo enlace (`excluidas_a_mano` en `config.json`).
 
 ### 2. Navegador aislado
+**En Codex** el navegador no abre dentro de su sandbox: pide permiso para correr `start`, `login` y los recolectores fuera de él.
+
 Nunca navegues en el navegador personal de la persona ni le robes la pantalla: corre en el navegador de
-investigación (`research-browser.sh status`, y si está apagado, `start`), con la cuenta secundaria; nunca con la
+investigación (`research-browser.mjs status`, y si está apagado, `start`), con la cuenta secundaria; nunca con la
 cuenta principal de la persona. Si la sesión de Instagram venció
 (los recolectores salen con código 3), **pide permiso antes** de `login`, que abre una ventana visible, y
 que la persona escriba su contraseña ella misma. Nunca pidas ni veas contraseñas. Un solo proceso por
@@ -161,5 +173,5 @@ Abre el documento (Finder o el editor que tenga abierto), salvo que la persona e
 - `references/embudos-y-guiones.md`: embudos sin registrarse; bajar, transcribir y partir guiones; negocios locales.
 - `references/entregables.md`: estructura del documento por modo y cierre.
 - `references/carruseles-referencia.md`: flujo de carruseles por comentarios con sus láminas y los moldes de ficha.
-- `scripts/`: `research-browser.sh`, `ig/` (Instagram), `web/` (Biblioteca, landings y lector público de carruseles),
+- `scripts/`: `research-browser.mjs`, `ig/` (Instagram), `web/` (Biblioteca, landings y lector público de carruseles),
   `virales/` (pipeline, carruseles, auditoría unificada), `anuncios/`, `guiones/`, `negocios/`, `adn/` (paletas). Pruebas de todo: `bash scripts/probar.sh`.

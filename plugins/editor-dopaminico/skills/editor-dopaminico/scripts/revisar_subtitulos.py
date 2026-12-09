@@ -24,6 +24,9 @@ from pathlib import Path
 
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from audio_io import leer_texto  # noqa: E402
+
 TOLERANCIA_TOQUE = 0.06      # tocarse en el borde no es solaparse con un grafico
 TOLERANCIA_SOLAPE = 0.001
 VENTANA_REPETICION = 4.0     # solo cuenta como repeticion si ocurre a menos de 4 s
@@ -51,7 +54,7 @@ def norm(t):
 # ---------------------------------------------------------------- lectura
 
 def leer_cues(ruta):
-    texto = Path(ruta).read_text(encoding="utf-8")
+    texto = leer_texto(ruta)
     cues = _parse_srt(texto) if str(ruta).lower().endswith(".srt") else json.loads(texto)
     for c in cues:
         if not {"text", "start", "end"} <= set(c):
@@ -80,7 +83,7 @@ def _parse_srt(texto):
 
 
 def leer_transcripcion(ruta):
-    datos = json.loads(Path(ruta).read_text(encoding="utf-8"))
+    datos = json.loads(leer_texto(ruta))
     if isinstance(datos, dict):
         crudas = [(w["word"], w["start"], w["end"]) for s in datos.get("segments", []) for w in s.get("words", [])]
     else:
@@ -236,4 +239,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):  # en Windows la consola no es UTF-8: acentos y emojis tronaban
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

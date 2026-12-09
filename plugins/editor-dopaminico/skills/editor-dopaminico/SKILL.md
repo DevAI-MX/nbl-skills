@@ -13,6 +13,20 @@ description: >
 
 # Editor dopamínico de video vertical
 
+<!-- primer-uso -->
+## Primer uso (obligatorio la primera vez)
+1. Revisa si existe `~/.skills-bienvenida/editor-dopaminico` (Windows: `%USERPROFILE%\.skills-bienvenida\editor-dopaminico`). Si existe, salta esta sección.
+2. Si no existe, la persona acaba de instalar la skill y no la conoce. Lee `ONBOARDING.md`, junto a este archivo, y revisa con un comando qué programas le faltan.
+3. **Tu respuesta final empieza con la presentación**, bajo el título «Primera vez con esta skill»: qué hace, tres frases para pedírsela, qué le falta instalar (o que no le falta nada) y la prueba corta. Debajo, en la misma respuesta, va lo que pidió. Un mensaje intermedio no cuenta: puede que no lo vea.
+4. Crea ese archivo vacío; si tu entorno pide permiso, pídelo. Sin presentación no se crea.
+
+Solo se omite si corres como rutina programada o subagente. Si no puedes guardar el archivo, preséntala una vez por conversación.
+
+En Windows, donde este documento diga `python3` usa `py -3` (o `python`).
+<!-- /primer-uso -->
+
+**En Windows, lee `references/windows.md` antes del primer comando**: cada comando va en una sola línea.
+
 ## Overview
 Edición de video vertical 9:16 que pelea por la atención sin verse barata: voz limpia y continua, cortes que no se
 ven ni se oyen, subtítulos exactos a lo que se dice, música que lleva el ritmo y un estímulo cada pocos segundos. Es un
@@ -91,6 +105,8 @@ negocio local; 20 dB marca de cliente; 22 dB ilustrado). Master: -16 LUFS marca 
 clientes con kit. La voz manda.
 
 ### 4. Montaje
+Lee `references/ritmo-y-gusto.md` y arma primero el storyboard de una línea por acto: cada recurso se justifica por lo que
+se dice en ese momento. Meter muchos efectos juntos no es ritmo.
 - **Primer cuadro llamativo** (es la miniatura en el feed) y **gancho triple en los primeros 3 s**: visual, sonoro y de
   texto a la vez. La mayor retención tiene que estar en el gancho.
 - **Un estímulo cada ~3 s.** Cuentan el corte, la palabra que entra, el golpe de sonido, el zoom, el b-roll o un
@@ -154,6 +170,8 @@ no pises la entregada.
 - Entregar el `render.mp4` viejo de un render fallido. Mira fecha y duración.
 
 ## Recursos
+- `references/ritmo-y-gusto.md`: storyboard, cuántos recursos usar, descansos y tres montajes para empezar.
+- `references/windows.md`: instalación y comandos en PowerShell.
 - `references/formatos.md`: los 18 formatos con su versión vigente (dopamínico, talkinghead de marca, dos líneas,
   salud, top 10 y reflexivo, POV, tarjeta, narrador halftone, TV vieja, crudo, anuncio de negocio local, yapping,
   pantalla partida, lista, ilustrado, backmusic, tablero, marca de un cliente).

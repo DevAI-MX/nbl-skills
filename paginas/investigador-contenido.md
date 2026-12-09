@@ -4,26 +4,65 @@
 
 ## Qué hace
 
-Investiga con datos reales qué funciona en Instagram y en la Biblioteca de anuncios de Meta: virales, cuentas, competencia, comentarios y anuncios, sin inventar un solo número.
+Investiga con datos reales qué funciona en Instagram y en la Biblioteca de anuncios de Meta: los reels más virales de tu tema, qué publica tu competencia, qué dice la gente en los comentarios y qué anuncios llevan más tiempo activos. Nunca inventa cifras.
 
-## Cuándo la usa Claude
+## Pídele así
 
-Úsala cuando alguien pida investigar con datos reales qué funciona en Instagram o en la Biblioteca de anuncios de Meta: «investígame contenido viral de [nicho]», «los 50 más virales de [tema]», «ya sabes los parámetros», «los carruseles…
+- «Investígame los 20 reels más virales de nutrición»
+- «Audita la cuenta de @ejemplo»
+- «Busca anuncios ganadores de clínicas dentales»
 
-## Instálala: copia esto y pégalo en Claude Code
+## Instálala en Claude Code: copia esto y pégalo en un chat
 
 ```
-Instala la skill `investigador-contenido` de Nomad Business Lab en mi Claude Code. Corre en la terminal `claude plugin marketplace add DevAI-MX/nbl-skills` (si ya está dado de alta, sigue) y luego `claude plugin install investigador-contenido@nbl-skills`. Después prende la actualización automática del marketplace `nbl-skills` (en /plugin → Marketplaces) para que me lleguen las mejoras, y dime cuando quede lista.
+Instala la skill `investigador-contenido` de Nomad Business Lab en mi Claude Code. Corre en la terminal `claude plugin marketplace add DevAI-MX/nbl-skills` (si ya está dado de alta, sigue) y luego `claude plugin install investigador-contenido@nbl-skills`. Dime cómo prender la actualización automática de `nbl-skills` (en /plugin → Marketplaces). Cuando quede, lee su `ONBOARDING.md` (si no trae, su `SKILL.md`) en la carpeta donde se instaló y preséntamela: qué hace, tres cosas que te puedo pedir y qué programas necesita. Revisa cuáles me faltan y no instales nada más sin mi sí. Al final crea el archivo vacío `~/.skills-bienvenida/investigador-contenido` para que no se presente otra vez.
 ```
 
-## O desde la terminal
+## Instálala en Codex: copia esto y pégalo en un chat
+
+```
+$skill-installer Instala la skill de https://github.com/DevAI-MX/nbl-skills/tree/main/plugins/investigador-contenido/skills/investigador-contenido con el nombre `investigador-contenido`. Cuando quede, lee su `ONBOARDING.md` (si no trae, su `SKILL.md`) en la carpeta donde se instaló y preséntamela: qué hace, tres cosas que te puedo pedir y qué programas necesita. Revisa cuáles me faltan y no instales nada más sin mi sí. Al final crea el archivo vacío `~/.skills-bienvenida/investigador-contenido` para que no se presente otra vez.
+```
+
+Son las mismas frases en Mac y en Windows. Al terminar, la skill se presenta sola.
+
+## O desde la terminal (Mac o PowerShell)
+
+Claude Code:
 
 ```bash
 claude plugin marketplace add DevAI-MX/nbl-skills; claude plugin install investigador-contenido@nbl-skills
 ```
 
+Codex (si ya usaste la frase, sáltate esto):
+
+```bash
+codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add investigador-contenido@nbl-skills
+```
+
+## Qué necesita
+
+| Programa | Cómo revisar si ya está | Mac | Windows |
+|---|---|---|---|
+| Chrome o Brave | Que esté instalado | `brew install --cask google-chrome` | `winget install -e --id Google.Chrome` |
+| Node 22 o más | `node --version` | `brew install node` | `winget install -e --id OpenJS.NodeJS.LTS` |
+| Python 3.9 o más | `python3 --version` (Windows: `py -3 --version`) | `brew install python` | `winget install -e --id Python.Python.3.12` |
+| ffmpeg | `ffmpeg -version` | `brew install ffmpeg` | `winget install -e --id Gyan.FFmpeg` |
+| Whisper (solo para sacar guiones de videos) | `python3 -c "import mlx_whisper"` (Windows: `py -3 -c "import faster_whisper"`) | `python3 -m pip install --user mlx-whisper` | `py -3 -m pip install faster-whisper` |
+
+Para Instagram necesitas una **cuenta secundaria**, nunca la principal: la abres tú una vez en un navegador aparte y tú escribes la contraseña. ffmpeg y Whisper solo hacen falta para los guiones.
+
+## Dónde funciona
+
+| Dónde | Estado |
+|---|---|
+| Claude Code en Mac | El navegador aislado y los scripts sí, probados. Falta una investigación completa instalada desde cero. |
+| Windows | Debería funcionar; todavía no se ha probado en una Windows real. |
+| Codex | En Mac se probaron la revisión de programas y el plan de búsqueda; falta una investigación completa. Te va a pedir permiso para usar internet y abrir el navegador. |
+| claude.ai | No: necesita un navegador en tu computadora. |
+
 ## ¿Usas claude.ai (web o app)?
 
 Baja el ZIP y súbelo en Configuración → Capacidades → Skills: https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/investigador-contenido.zip
 
-Versión 0.1.0.
+Versión 0.2.0.

@@ -204,7 +204,7 @@ def main(argv=None):
         dejar_capas(a.salida, musica, efectos)
         lineas.append(f"- Capas por separado en {a.salida}/ (solo-musica.wav, solo-efectos.wav)")
     if a.compas:
-        compas = json.loads(Path(a.compas).read_text(encoding="utf-8"))
+        compas = json.loads(audio_io.leer_texto(a.compas))
         escribir_wav(Path(a.salida) / "compas.wav", pista_de_compas(musica, compas))
         bpm = compas.get("bpm", "?")
         lineas.append(f"- compas.wav: clic en cada tiempo ({bpm} BPM); 10 s bastan para oir si camina")
@@ -217,4 +217,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):  # en Windows la consola no es UTF-8: acentos y emojis tronaban
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

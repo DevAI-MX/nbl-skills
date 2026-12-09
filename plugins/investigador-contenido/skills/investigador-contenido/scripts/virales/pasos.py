@@ -370,4 +370,7 @@ def main():
 
 
 if __name__ == '__main__':
+    for _s in (sys.stdout, sys.stderr):  # en Windows la consola no es UTF-8: acentos y emojis tronaban
+        if hasattr(_s, 'reconfigure'):
+            _s.reconfigure(encoding='utf-8', errors='replace')
     main()

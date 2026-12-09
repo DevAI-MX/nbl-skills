@@ -4,26 +4,61 @@
 
 ## Qué hace
 
-Revisa tu perfil de Instagram como página de ventas, califica los 6 elementos que deciden si te escriben y te reescribe la bio lista para pegar, sin seguidores como prueba ni promesas infladas.
+Revisa tu perfil de Instagram como lo ve un cliente nuevo: califica foto, nombre, bio, enlace, destacadas y publicaciones, y te escribe una bio nueva lista para pegar.
 
-## Cuándo la usa Claude
+## Pídele así
 
-Úsala cuando alguien quiera revisar, auditar u optimizar un perfil de Instagram propio o de un cliente, o reescribir su bio: «revisa mi perfil», «audita mi Instagram», «qué está mal en mi cuenta», «optimiza mi bio», «reescribe mi bio»,…
+- «Revisa mi perfil (con una captura)»
+- «Reescribe mi bio»
+- «¿Por qué tengo vistas y nadie me escribe?»
 
-## Instálala: copia esto y pégalo en Claude Code
+## Instálala en Claude Code: copia esto y pégalo en un chat
 
 ```
-Instala la skill `optimizador-bio-ig` de Nomad Business Lab en mi Claude Code. Corre en la terminal `claude plugin marketplace add DevAI-MX/nbl-skills` (si ya está dado de alta, sigue) y luego `claude plugin install optimizador-bio-ig@nbl-skills`. Después prende la actualización automática del marketplace `nbl-skills` (en /plugin → Marketplaces) para que me lleguen las mejoras, y dime cuando quede lista.
+Instala la skill `optimizador-bio-ig` de Nomad Business Lab en mi Claude Code. Corre en la terminal `claude plugin marketplace add DevAI-MX/nbl-skills` (si ya está dado de alta, sigue) y luego `claude plugin install optimizador-bio-ig@nbl-skills`. Dime cómo prender la actualización automática de `nbl-skills` (en /plugin → Marketplaces). Cuando quede, lee su `ONBOARDING.md` (si no trae, su `SKILL.md`) en la carpeta donde se instaló y preséntamela: qué hace, tres cosas que te puedo pedir y qué programas necesita. Revisa cuáles me faltan y no instales nada más sin mi sí. Al final crea el archivo vacío `~/.skills-bienvenida/optimizador-bio-ig` para que no se presente otra vez.
 ```
 
-## O desde la terminal
+## Instálala en Codex: copia esto y pégalo en un chat
+
+```
+$skill-installer Instala la skill de https://github.com/DevAI-MX/nbl-skills/tree/main/plugins/optimizador-bio-ig/skills/optimizador-bio-ig con el nombre `optimizador-bio-ig`. Cuando quede, lee su `ONBOARDING.md` (si no trae, su `SKILL.md`) en la carpeta donde se instaló y preséntamela: qué hace, tres cosas que te puedo pedir y qué programas necesita. Revisa cuáles me faltan y no instales nada más sin mi sí. Al final crea el archivo vacío `~/.skills-bienvenida/optimizador-bio-ig` para que no se presente otra vez.
+```
+
+Son las mismas frases en Mac y en Windows. Al terminar, la skill se presenta sola.
+
+## O desde la terminal (Mac o PowerShell)
+
+Claude Code:
 
 ```bash
 claude plugin marketplace add DevAI-MX/nbl-skills; claude plugin install optimizador-bio-ig@nbl-skills
 ```
 
+Codex (si ya usaste la frase, sáltate esto):
+
+```bash
+codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add optimizador-bio-ig@nbl-skills
+```
+
+## Qué necesita
+
+| Programa | Cómo revisar si ya está | Mac | Windows |
+|---|---|---|---|
+| Python 3.9 o más | `python3 --version` (Windows: `py -3 --version`) | `brew install python` | `winget install -e --id Python.Python.3.12` |
+
+Python solo se usa para el revisor automático de la bio. Sin él, las reglas se revisan a mano.
+
+## Dónde funciona
+
+| Dónde | Estado |
+|---|---|
+| Claude Code en Mac | Sí. |
+| Windows | Debería funcionar; todavía no se ha probado en una Windows real. |
+| Codex | Sí, probado en Mac. |
+| claude.ai | Sí; si no puede correr el revisor, lo hace a mano y te lo dice. |
+
 ## ¿Usas claude.ai (web o app)?
 
 Baja el ZIP y súbelo en Configuración → Capacidades → Skills: https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/optimizador-bio-ig.zip
 
-Versión 0.1.0.
+Versión 0.2.0.

@@ -12,6 +12,18 @@ description: >
 
 # Optimizador de bio y perfil de Instagram
 
+<!-- primer-uso -->
+## Primer uso (obligatorio la primera vez)
+1. Revisa si existe `~/.skills-bienvenida/optimizador-bio-ig` (Windows: `%USERPROFILE%\.skills-bienvenida\optimizador-bio-ig`). Si existe, salta esta sección.
+2. Si no existe, la persona acaba de instalar la skill y no la conoce. Lee `ONBOARDING.md`, junto a este archivo, y revisa con un comando qué programas le faltan.
+3. **Tu respuesta final empieza con la presentación**, bajo el título «Primera vez con esta skill»: qué hace, tres frases para pedírsela, qué le falta instalar (o que no le falta nada) y la prueba corta. Debajo, en la misma respuesta, va lo que pidió. Un mensaje intermedio no cuenta: puede que no lo vea.
+4. Crea ese archivo vacío; si tu entorno pide permiso, pídelo. Sin presentación no se crea.
+
+Solo se omite si corres como rutina programada o subagente. Si no puedes guardar el archivo, preséntala una vez por conversación.
+
+En Windows, donde este documento diga `python3` usa `py -3` (o `python`).
+<!-- /primer-uso -->
+
 ## Overview
 El perfil es la página de ventas de la cuenta: quien llega desde un reel decide en segundos si sigue,
 escribe o se va. Esta skill lo revisa con criterio de negocio, no de diseño, califica los 6 elementos que
