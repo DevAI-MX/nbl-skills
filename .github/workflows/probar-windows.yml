@@ -16,6 +16,15 @@ jobs:
           python -m pip install -q numpy pytest pillow
           choco install ffmpeg -y --no-progress | Out-Null
           python .github\pruebas\probar.py
+      - name: Detalle de las pruebas
+        if: failure()
+        shell: bash
+        run: |
+          export PYTHONIOENCODING=utf-8
+          (cd plugins/constructor-carruseles/skills/constructor-carruseles && node --test 'scripts/tests/*.test.mjs' 2>&1 | grep -v '^✔' | head -150)
+          cd plugins/investigador-contenido/skills/investigador-contenido/scripts
+          (cd virales && python -m unittest discover -p 'test_*.py' 2>&1 | tail -80)
+          node --test ig/test/*.test.mjs web/test/*.test.mjs 2>&1 | grep -v '^✔' | head -200
       - name: Instalar en Claude Code y en Codex
         if: always()
         shell: powershell
