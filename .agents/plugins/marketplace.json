@@ -75,6 +75,18 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Marketing"
+    },
+    {
+      "name": "ugc-ad-pipeline",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ugc-ad-pipeline"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Video y anuncios con IA"
     }
   ]
 }

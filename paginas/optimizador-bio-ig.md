@@ -53,7 +53,7 @@ Python solo se usa para el revisor automático de la bio. Sin él, las reglas se
 | Dónde | Estado |
 |---|---|
 | Claude Code en Mac | Sí. |
-| Windows | Debería funcionar; todavía no se ha probado en una Windows real. |
+| Windows | La instalación y el revisor de la bio pasaron en una Windows real. Falta usarla en un chat. |
 | Codex | Sí, probado en Mac. |
 | claude.ai | Sí; si no puede correr el revisor, lo hace a mano y te lo dice. |
 
@@ -61,4 +61,4 @@ Python solo se usa para el revisor automático de la bio. Sin él, las reglas se
 
 Baja el ZIP y súbelo en Configuración → Capacidades → Skills: https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/optimizador-bio-ig.zip
 
-Versión 0.2.0.
+Versión 0.2.1.

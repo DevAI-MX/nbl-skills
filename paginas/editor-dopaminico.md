@@ -56,7 +56,7 @@ La música y los efectos los pones tú, con licencia. Los gráficos animados nec
 | Dónde | Estado |
 |---|---|
 | Claude Code en Mac | Cortes y revisión sí, probados con un video real. Falta probar una edición completa con música y subtítulos. |
-| Windows | Debería funcionar; todavía no se ha probado en una Windows real. Transcribir tarda más sin tarjeta de video. |
+| Windows | La instalación, los scripts y cortar un video de muestra pasaron en una Windows real. Falta una edición completa pedida en un chat. Transcribir tarda más sin tarjeta de video. |
 | Codex | Sí, probado en Mac con un corte de silencios y su revisión. |
 | claude.ai | No: necesita tus videos y ffmpeg en tu computadora. |
 
@@ -64,4 +64,4 @@ La música y los efectos los pones tú, con licencia. Los gráficos animados nec
 
 Baja el ZIP y súbelo en Configuración → Capacidades → Skills: https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/editor-dopaminico.zip
 
-Versión 0.2.0.
+Versión 0.2.1.

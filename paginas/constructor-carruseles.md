@@ -55,7 +55,7 @@ La primera vez también te pregunta por tu marca (colores, tipografías, a quié
 | Dónde | Estado |
 |---|---|
 | Claude Code en Mac | Sí. |
-| Windows | Debería funcionar; todavía no se ha probado en una Windows real. |
+| Windows | La instalación, los scripts y sacar un PNG pasaron en una Windows real. Falta un carrusel completo pedido en un chat. |
 | Codex | En Mac se probaron el texto y las láminas. Para sacar los PNG te pide permiso de abrir el navegador: acéptalo. Falta ver ese paso aceptado dentro de Codex. |
 | claude.ai | Solo el texto y los prompts de imagen; para sacar los PNG usa Claude Code o Codex. |
 
@@ -63,4 +63,4 @@ La primera vez también te pregunta por tu marca (colores, tipografías, a quié
 
 Baja el ZIP y súbelo en Configuración → Capacidades → Skills: https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/constructor-carruseles.zip
 
-Versión 0.2.0.
+Versión 0.2.1.

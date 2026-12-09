@@ -57,7 +57,7 @@ Para Instagram necesitas una **cuenta secundaria**, nunca la principal: la abres
 | Dónde | Estado |
 |---|---|
 | Claude Code en Mac | El navegador aislado y los scripts sí, probados. Falta una investigación completa instalada desde cero. |
-| Windows | Debería funcionar; todavía no se ha probado en una Windows real. |
+| Windows | La instalación, los scripts y el navegador aislado pasaron en una Windows real. Falta una investigación completa pedida en un chat. |
 | Codex | En Mac se probaron la revisión de programas y el plan de búsqueda; falta una investigación completa. Te va a pedir permiso para usar internet y abrir el navegador. |
 | claude.ai | No: necesita un navegador en tu computadora. |
 
@@ -65,4 +65,4 @@ Para Instagram necesitas una **cuenta secundaria**, nunca la principal: la abres
 
 Baja el ZIP y súbelo en Configuración → Capacidades → Skills: https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/investigador-contenido.zip
 
-Versión 0.2.0.
+Versión 0.2.1.

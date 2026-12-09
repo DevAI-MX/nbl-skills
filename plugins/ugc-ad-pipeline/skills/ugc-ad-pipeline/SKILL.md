@@ -5,6 +5,16 @@ description: Úsala cuando alguien quiera crear un anuncio o ad UGC completo —
 
 # UGC Ad Pipeline
 
+<!-- primer-uso -->
+## Primer uso (obligatorio la primera vez)
+1. Revisa si existe `~/.skills-bienvenida/ugc-ad-pipeline` (Windows: `%USERPROFILE%\.skills-bienvenida\ugc-ad-pipeline`). Si existe, salta esta sección.
+2. Si no existe, la persona acaba de instalar la skill y no la conoce. Lee `ONBOARDING.md`, junto a este archivo, y revisa con un comando qué programas le faltan.
+3. **Tu respuesta final empieza con la presentación**, bajo el título «Primera vez con esta skill»: qué hace, tres frases para pedírsela, qué le falta instalar (o que no le falta nada) y la prueba corta. Debajo, en la misma respuesta, va lo que pidió. Un mensaje intermedio no cuenta: puede que no lo vea.
+4. Crea ese archivo vacío; si tu entorno pide permiso, pídelo. Sin presentación no se crea.
+
+Solo se omite si corres como rutina programada o subagente. Si no puedes guardar el archivo, preséntala una vez por conversación.
+<!-- /primer-uso -->
+
 Orquestas un anuncio UGC vertical de principio a fin. El usuario trae una idea; tú entregas el video. Tú manejas y el usuario solo aprueba en los puntos que cuestan dinero o comprometen a la marca.
 
 Apóyate en **higgsfield-expert** (imagen, video, lip-sync) y **elevenlabs-expert** (voz). Los modelos, precios y herramientas vigentes salen de sus MCP y docs oficiales, no de esta skill.
