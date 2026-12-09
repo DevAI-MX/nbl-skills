@@ -16,8 +16,10 @@ SIN_ZIP = {"bienvenida"}  # viene sola con las demás: no se descarga aparte
 
 
 def archivos_de(carpeta: Path) -> list[Path]:
-    return sorted(p for p in carpeta.rglob("*")
-                  if p.is_file() and not IGNORAR.intersection(p.relative_to(carpeta).parts) and p.suffix != ".pyc")
+    archivos = (p for p in carpeta.rglob("*")
+                if p.is_file() and not IGNORAR.intersection(p.relative_to(carpeta).parts) and p.suffix != ".pyc")
+    # Orden por texto POSIX: Windows compara rutas sin distinguir mayúsculas y el ZIP cambiaría según el sistema.
+    return sorted(archivos, key=lambda p: p.relative_to(carpeta).as_posix())
 
 
 def empaquetar(skill: str, raiz: Path = RAIZ) -> Path:
