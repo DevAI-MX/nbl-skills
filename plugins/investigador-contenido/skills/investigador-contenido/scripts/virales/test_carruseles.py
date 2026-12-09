@@ -79,7 +79,7 @@ class PruebasCarpetas(unittest.TestCase):
             datos = json.load(archivo)
         self.assertEqual(datos['posicion'], 1)
         self.assertEqual(datos['partes'][1], {'lamina': 2, 'tipo': 'video', 'archivo': 'referencia/02.jpg'})
-        self.assertEqual(plan[0], ['https://example.invalid/1.jpg', os.path.join(carpeta, 'referencia', '01.jpg')])
+        self.assertEqual([plan[0][0], os.path.normpath(plan[0][1])], ['https://example.invalid/1.jpg', os.path.join(carpeta, 'referencia', '01.jpg')])
 
     def test_sin_ficha_queda_en_la_lista_de_faltantes(self):
         d = tempfile.mkdtemp()
