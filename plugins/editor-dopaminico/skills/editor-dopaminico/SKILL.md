@@ -127,7 +127,7 @@ música y SFX, carpeta de entrega, fuentes, paleta, formatos aprobados), léelo 
 
 ### El orden del arranque
 1. Revisión del entorno (arriba).
-2. Lee `perfil.md`, `marca.md`, `editor-dopaminico.md` y el `*.local.md` que existan. No los inventes si no existen.
+2. Lee `perfil.md`, `marca.md`, `avances.md`, `editor-dopaminico.md` y el `*.local.md` que existan. No los inventes si no existen.
 3. Compáralos con «Datos que necesito».
 4. **Si ya está todo:** di en una línea con qué vas a trabajar («Trabajo con tu nicho: …, formato: …, música de: …,
    entrego en: …») y sigue. No vuelvas a preguntar lo que ya está guardado.
@@ -190,6 +190,15 @@ Si tu `python3` no trae numpy: `uvx --with numpy python3 scripts/escuchar.py ...
 leen directo. Sin uv: `python3 -m pip install --user numpy` (Windows: `py -3 -m pip install --user numpy`) y corre el
 script con `python3` (o `py -3`). Pruebas: `uvx --with numpy pytest -q scripts/pruebas` (sin uv: instala `numpy` y
 `pytest` con pip y corre `python3 -m pytest -q scripts/pruebas`).
+
+## Lo que aprovecho de las otras skills
+Al arrancar, además de `perfil.md`, `marca.md` y tu archivo, lee `~/.nbl-skills/avances.md` si existe: ahí
+cada skill anota lo que entregó. Úsalo así:
+- Entregas de `investigador-contenido`: los ganchos y formatos que ganaron, para proponer el gancho y la referencia.
+- Entregas de `elevenlabs-expert`: la voz y los ajustes aprobados, si el video lleva voz generada.
+- Entregas anteriores de esta skill: música y formatos ya usados, para no repetirlos seguido.
+Lo que tomes de ahí dilo en una línea («Uso el tema 1 de tu investigación del 3-dic»). Si una entrada no
+cuadra con lo que la persona dice hoy, manda lo que dice hoy. No inventes entregas que no estén anotadas.
 
 ## Cómo trabajo (algoritmo)
 El orden es fijo y no se salta ningún paso. Cada paso depende del anterior: la música se elige sobre la voz ya cortada
@@ -302,6 +311,8 @@ del reporte dice «Incompleto: falta …».
 - [ ] El cierre de su formato, sin audio sobrante (5).
 - [ ] Archivo nuevo, con nombre legible, en la carpeta de entrega; si es corrección, en versión nueva (6 y 8).
 - [ ] Lo que solo se juzga de oído quedó como pendiente de escucha de la persona, no como revisado (7).
+- [ ] Anotaste la entrega en `~/.nbl-skills/avances.md` (o dijiste por qué no se pudo).
+- [ ] La respuesta cierra con «Lo que sigue:» y la frase exacta para pedirlo.
 
 ## Reglas duras
 - **Todo texto en pantalla es algo que realmente se dice.** Única excepción: un gancho fijo de cabecera. Nada de cifras,
@@ -347,6 +358,47 @@ del reporte dice «Incompleto: falta …».
 - `references/subtitulos.md`: reglas, triple revisión y recetas por estilo con medidas.
 - `references/trampas-y-material.md`: trampas de render, motor por HTML y ffmpeg; de dónde sacar imágenes y logos.
 - `references/qa-entrega.md`: lista de QA con los comandos y el reporte de entrega.
+
+## Al entregar: lo que sigue
+### Anota la entrega
+`~/.nbl-skills/avances.md` (Windows: `%USERPROFILE%\.nbl-skills\avances.md`) es la bitácora que comparten
+todas las skills. Al entregar, **agrega** una entrada al final; nunca borres ni reescribas las anteriores:
+
+```
+## AAAA-MM-DD · <nombre-de-la-skill> · <qué se entregó, en pocas palabras>
+- archivo: <ruta completa de lo entregado, o «en el chat»>
+- para las demás: <lo que otra skill puede reusar, en 1 a 5 líneas>
+```
+
+Si el trabajo es para un cliente, el título lleva «(cliente @usuario)» y las demás skills solo usan esa entrada
+cuando trabajen para ese cliente. Si no puedes escribir ahí (claude.ai, o Codex sin permiso), pide permiso una
+vez; si no hay, dilo en una línea. Una corrida sin persona también anota su entrada.
+
+Qué anota esta skill: el formato, el gancho de los primeros 3 segundos, la música, la duración y la ruta del video final.
+
+### La ruta del catálogo
+Las skills se instalan por separado y no pueden leerse entre sí: esta tabla se copia igual en cada una.
+
+| Paso | Para qué | Skill | Está hecho cuando | Pídelo así |
+|---|---|---|---|---|
+| 1 | Saber quién eres, a quién ayudas y cómo hablas | `narrativa-de-marca` | existe `marca.md` | «Ayúdame a armar mi narrativa de marca» |
+| 2 | Que tu perfil diga qué vendes y a quién | `optimizador-bio-ig` | `avances.md` tiene una entrega de `optimizador-bio-ig` | «Revisa mi perfil de Instagram» (con una captura) |
+| 3 | Saber con datos qué funciona en tu nicho | `investigador-contenido` | `avances.md` tiene una entrega de `investigador-contenido` | «Investígame el contenido más viral de mi nicho» |
+| 4 | Publicar carruseles cada semana | `constructor-carruseles` | se repite | «Hazme un carrusel con el tema 1 de mi investigación» |
+| 5 | Publicar reels cada semana | `editor-dopaminico` | se repite | «Edítame este video» (con el archivo) |
+| Extra | Anuncios con IA, de la idea al video | `ugc-ad-pipeline` (usa `elevenlabs-expert` y `higgsfield-expert`) | se repite | «Hazme un anuncio UGC de mi oferta» |
+
+Para elegir lo que sigue: el primer paso del 1 al 3 que no esté hecho. Si los tres están hechos, lo que dice
+«Después de esta skill» abajo. Si la skill que toca no está instalada, di que existe en el catálogo de Nomad y
+cómo instalarla (`/plugin` en Claude Code, `codex plugin` en Codex). No obligues a nadie a seguir la ruta: si
+pide otra cosa, se hace lo que pidió.
+
+### Cierra con lo que sigue
+Cuando termines una entrega, su última línea es: «Lo que sigue: <qué> con la skill <nombre>. Pídelo así: «<frase>»».
+Mientras todavía estás preguntando o falta algo para entregar, no uses «Lo que sigue:»: termina con tu pregunta.
+Una sola recomendación, no una lista.
+
+Después de esta skill: «Convierte este reel en un carrusel» (`constructor-carruseles`) o «Edítame el siguiente video».
 
 ## Mapa del catálogo
 

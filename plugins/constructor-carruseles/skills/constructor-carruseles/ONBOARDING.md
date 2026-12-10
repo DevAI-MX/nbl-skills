@@ -26,6 +26,10 @@ Antes de escribir te pregunta, una cosa a la vez y con un ejemplo, solo lo que f
 
 Lo que contestas se guarda en `~/.nbl-skills/` (Windows: `%USERPROFILE%\.nbl-skills\`): `perfil.md` lo comparten todas las skills de Nomad y `constructor-carruseles.md` es solo de esta. La próxima vez no te lo vuelve a preguntar. En tu carpeta de trabajo deja `marca/marca.css` y `marca/palabras-activas.txt`, que usan los scripts. Si ya hiciste tu narrativa de marca con `narrativa-de-marca`, también lee `marca.md` para respetar tu voz y tu historia.
 
+## Al terminar
+
+Lo que te entrega lo anota en `~/.nbl-skills/avances.md` (Windows: `%USERPROFILE%\.nbl-skills\avances.md`) para que las otras skills de Nomad lo aprovechen sin que se lo vuelvas a explicar. Al final de cada entrega te dice qué sigue y con qué frase pedirlo. Después de esta skill normalmente toca: «Edítame un reel sobre el mismo tema» (`editor-dopaminico`) o «Hazme el siguiente carrusel con el tema 2 de mi investigación».
+
 ## Dónde funciona
 
 | Dónde | Estado |

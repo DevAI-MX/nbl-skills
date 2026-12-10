@@ -22,6 +22,10 @@ Para generar necesitas tu cuenta de Higgsfield, conectada por su MCP oficial o e
 
 Antes de trabajar te hace unas preguntas, una a la vez y con un ejemplo de respuesta: qué quieres generar (imagen, video o una persona que habla a cámara), en qué formato, cuántos créditos o qué plan tienes (si Higgsfield está conectado lo revisa solo, sin cobrar) y si tienes fotos o referencias propias. Lo que contestas se guarda en `~/.nbl-skills/higgsfield-expert.md` (Windows: `%USERPROFILE%\.nbl-skills\`) para no volver a preguntártelo; si algo cambia, dile y lo actualiza. También revisa si tienes conectado Higgsfield y, si no, te dice cómo conectarlo en Claude Code o en Codex.
 
+## Al terminar
+
+Lo que te entrega lo anota en `~/.nbl-skills/avances.md` (Windows: `%USERPROFILE%\.nbl-skills\avances.md`) para que las otras skills de Nomad lo aprovechen sin que se lo vuelvas a explicar. Al final de cada entrega te dice qué sigue y con qué frase pedirlo. Después de esta skill normalmente toca: «Hazme un anuncio UGC de mi oferta con este personaje» (`ugc-ad-pipeline`) o «Edítame el video con estas tomas» (`editor-dopaminico`).
+
 ## Dónde funciona
 
 | Dónde | Estado |

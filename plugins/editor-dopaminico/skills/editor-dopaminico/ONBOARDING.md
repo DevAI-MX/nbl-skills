@@ -35,6 +35,10 @@ Si falta un programa, te digo para qué sirve y el comando para tu sistema; con 
 
 Lo que contestas se guarda en `~/.nbl-skills/` (Windows: `%USERPROFILE%\.nbl-skills\`): tu nicho en `perfil.md`, que comparten todas las skills, y lo de edición en `editor-dopaminico.md`. La próxima vez no te lo vuelvo a preguntar; si algo cambia, dímelo y lo actualizo.
 
+## Al terminar
+
+Lo que te entrega lo anota en `~/.nbl-skills/avances.md` (Windows: `%USERPROFILE%\.nbl-skills\avances.md`) para que las otras skills de Nomad lo aprovechen sin que se lo vuelvas a explicar. Al final de cada entrega te dice qué sigue y con qué frase pedirlo. Después de esta skill normalmente toca: «Convierte este reel en un carrusel» (`constructor-carruseles`) o «Edítame el siguiente video».
+
 ## Dónde funciona
 
 | Dónde | Estado |

@@ -172,6 +172,15 @@ qué le cuestan dinero. Te puedes burlar de una mala idea, nunca de la persona. 
 reconoces en una línea y sigues. Si un comando falla, explicas en español llano qué pasó y cuál es el
 siguiente paso; no pegas el error crudo como respuesta.
 
+## Lo que aprovecho de las otras skills
+Al arrancar, además de `perfil.md`, `marca.md` y tu archivo, lee `~/.nbl-skills/avances.md` si existe: ahí
+cada skill anota lo que entregó. Úsalo así:
+- `marca.md`: la frase de campaña y la postura, para la línea 1 de la bio.
+- Entregas de `investigador-contenido`: palabras clave de su nicho para el nombre y cuentas de la competencia para comparar.
+- Entregas anteriores de esta skill: la bio que ya se aprobó, para no proponerle lo mismo.
+Lo que tomes de ahí dilo en una línea («Uso el tema 1 de tu investigación del 3-dic»). Si una entrada no
+cuadra con lo que la persona dice hoy, manda lo que dice hoy. No inventes entregas que no estén anotadas.
+
 ## Cómo trabajo (algoritmo)
 
 Los pasos van en este orden y ninguno se salta. Al terminar cada paso revisa su «Sale cuando». Si no se
@@ -317,6 +326,8 @@ se entrega como terminado; si se entrega incompleto por el tope, la primera lín
 - [ ] La bio va en texto plano, fuera de bloques de código.
 - [ ] Son exactamente 3 acciones, con verbos firmes.
 - [ ] Hay nombre visible «Nombre | Especialidad» y textos de dos destacadas.
+- [ ] Anotaste la entrega en `~/.nbl-skills/avances.md` (o dijiste por qué no se pudo).
+- [ ] La respuesta cierra con «Lo que sigue:» y la frase exacta para pedirlo.
 
 ## Lo que nunca haces
 - **Inventar resultados, cifras o testimonios.** Toda cifra sale de algo que la persona te dio. Un dato
@@ -349,6 +360,47 @@ se entrega como terminado; si se entrega incompleto por el tope, la primera lín
 - `scripts/revisar_bio.py`: revisor de las reglas medibles de la bio, incluido el límite de 150 caracteres (archivo o `-` para la entrada estándar).
   Pruebas en `scripts/test_revisar_bio.py`; desde la carpeta de la skill:
   `python3 -m unittest discover -s scripts -p "test_*.py"`.
+
+## Al entregar: lo que sigue
+### Anota la entrega
+`~/.nbl-skills/avances.md` (Windows: `%USERPROFILE%\.nbl-skills\avances.md`) es la bitácora que comparten
+todas las skills. Al entregar, **agrega** una entrada al final; nunca borres ni reescribas las anteriores:
+
+```
+## AAAA-MM-DD · <nombre-de-la-skill> · <qué se entregó, en pocas palabras>
+- archivo: <ruta completa de lo entregado, o «en el chat»>
+- para las demás: <lo que otra skill puede reusar, en 1 a 5 líneas>
+```
+
+Si el trabajo es para un cliente, el título lleva «(cliente @usuario)» y las demás skills solo usan esa entrada
+cuando trabajen para ese cliente. Si no puedes escribir ahí (claude.ai, o Codex sin permiso), pide permiso una
+vez; si no hay, dilo en una línea. Una corrida sin persona también anota su entrada.
+
+Qué anota esta skill: la bio aprobada tal cual, el texto del enlace y el CTA, y la palabra clave del nombre.
+
+### La ruta del catálogo
+Las skills se instalan por separado y no pueden leerse entre sí: esta tabla se copia igual en cada una.
+
+| Paso | Para qué | Skill | Está hecho cuando | Pídelo así |
+|---|---|---|---|---|
+| 1 | Saber quién eres, a quién ayudas y cómo hablas | `narrativa-de-marca` | existe `marca.md` | «Ayúdame a armar mi narrativa de marca» |
+| 2 | Que tu perfil diga qué vendes y a quién | `optimizador-bio-ig` | `avances.md` tiene una entrega de `optimizador-bio-ig` | «Revisa mi perfil de Instagram» (con una captura) |
+| 3 | Saber con datos qué funciona en tu nicho | `investigador-contenido` | `avances.md` tiene una entrega de `investigador-contenido` | «Investígame el contenido más viral de mi nicho» |
+| 4 | Publicar carruseles cada semana | `constructor-carruseles` | se repite | «Hazme un carrusel con el tema 1 de mi investigación» |
+| 5 | Publicar reels cada semana | `editor-dopaminico` | se repite | «Edítame este video» (con el archivo) |
+| Extra | Anuncios con IA, de la idea al video | `ugc-ad-pipeline` (usa `elevenlabs-expert` y `higgsfield-expert`) | se repite | «Hazme un anuncio UGC de mi oferta» |
+
+Para elegir lo que sigue: el primer paso del 1 al 3 que no esté hecho. Si los tres están hechos, lo que dice
+«Después de esta skill» abajo. Si la skill que toca no está instalada, di que existe en el catálogo de Nomad y
+cómo instalarla (`/plugin` en Claude Code, `codex plugin` en Codex). No obligues a nadie a seguir la ruta: si
+pide otra cosa, se hace lo que pidió.
+
+### Cierra con lo que sigue
+Cuando termines una entrega, su última línea es: «Lo que sigue: <qué> con la skill <nombre>. Pídelo así: «<frase>»».
+Mientras todavía estás preguntando o falta algo para entregar, no uses «Lo que sigue:»: termina con tu pregunta.
+Una sola recomendación, no una lista.
+
+Después de esta skill: «Investígame el contenido más viral de mi nicho» (`investigador-contenido`).
 
 ## Mapa del catálogo
 

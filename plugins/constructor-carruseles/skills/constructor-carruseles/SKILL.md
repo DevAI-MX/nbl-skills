@@ -170,6 +170,15 @@ siguiente y el último dice qué hacer.
 - Cambios sobre un carrusel ya hecho (portada, un slide, colores) o su versión para TikTok.
 - Lo que no hace está en «Alcance».
 
+## Lo que aprovecho de las otras skills
+Al arrancar, además de `perfil.md`, `marca.md` y tu archivo, lee `~/.nbl-skills/avances.md` si existe: ahí
+cada skill anota lo que entregó. Úsalo así:
+- Entregas de `investigador-contenido`: en el paso 2, cuando la persona no trae tema, ofrécele como opciones los temas y ganchos que ya ganaron en su nicho, con su enlace.
+- Entregas de `optimizador-bio-ig`: la palabra y el CTA de la bio, para que el cierre del carrusel coincida.
+- Entregas anteriores de esta skill: temas y ganchos de portada ya usados, para no repetirlos.
+Lo que tomes de ahí dilo en una línea («Uso el tema 1 de tu investigación del 3-dic»). Si una entrada no
+cuadra con lo que la persona dice hoy, manda lo que dice hoy. No inventes entregas que no estén anotadas.
+
 ## Cómo trabajo (algoritmo)
 
 El orden es fijo y ningún paso se salta. Si la persona da todo de golpe, igual confirma el texto antes de
@@ -332,6 +341,8 @@ se entrega como terminado; si se entrega incompleto por el tope, la primera lín
 - [ ] La palabra del cierre no choca con ninguna de `marca/palabras-activas.txt`.
 - [ ] `revisar.py` sin errores y miraste cada PNG, no solo el HTML.
 - [ ] La entrega dice ruta, número de slides, formato, texto para la descripción y qué falta para publicar.
+- [ ] Anotaste la entrega en `~/.nbl-skills/avances.md` (o dijiste por qué no se pudo).
+- [ ] La respuesta cierra con «Lo que sigue:» y la frase exacta para pedirlo.
 
 ## Lo que nunca haces
 - Inventar cifras, testimonios, resultados, capturas ni interfaces.
@@ -368,6 +379,47 @@ se entrega como terminado; si se entrega incompleto por el tope, la primera lín
 - `scripts/recortar_45.py`: recorte a 4:5 en 2160x2700 (Pillow).
 - Pruebas, desde la carpeta de la skill: `python3 -m unittest discover -s scripts/tests` y
   `node --test "scripts/tests/*.test.mjs"` (con comillas, así lo expande Node; funciona de Node 21 a 26).
+
+## Al entregar: lo que sigue
+### Anota la entrega
+`~/.nbl-skills/avances.md` (Windows: `%USERPROFILE%\.nbl-skills\avances.md`) es la bitácora que comparten
+todas las skills. Al entregar, **agrega** una entrada al final; nunca borres ni reescribas las anteriores:
+
+```
+## AAAA-MM-DD · <nombre-de-la-skill> · <qué se entregó, en pocas palabras>
+- archivo: <ruta completa de lo entregado, o «en el chat»>
+- para las demás: <lo que otra skill puede reusar, en 1 a 5 líneas>
+```
+
+Si el trabajo es para un cliente, el título lleva «(cliente @usuario)» y las demás skills solo usan esa entrada
+cuando trabajen para ese cliente. Si no puedes escribir ahí (claude.ai, o Codex sin permiso), pide permiso una
+vez; si no hay, dilo en una línea. Una corrida sin persona también anota su entrada.
+
+Qué anota esta skill: el tema, el gancho de la portada, el formato, la palabra del CTA y la carpeta de los PNG.
+
+### La ruta del catálogo
+Las skills se instalan por separado y no pueden leerse entre sí: esta tabla se copia igual en cada una.
+
+| Paso | Para qué | Skill | Está hecho cuando | Pídelo así |
+|---|---|---|---|---|
+| 1 | Saber quién eres, a quién ayudas y cómo hablas | `narrativa-de-marca` | existe `marca.md` | «Ayúdame a armar mi narrativa de marca» |
+| 2 | Que tu perfil diga qué vendes y a quién | `optimizador-bio-ig` | `avances.md` tiene una entrega de `optimizador-bio-ig` | «Revisa mi perfil de Instagram» (con una captura) |
+| 3 | Saber con datos qué funciona en tu nicho | `investigador-contenido` | `avances.md` tiene una entrega de `investigador-contenido` | «Investígame el contenido más viral de mi nicho» |
+| 4 | Publicar carruseles cada semana | `constructor-carruseles` | se repite | «Hazme un carrusel con el tema 1 de mi investigación» |
+| 5 | Publicar reels cada semana | `editor-dopaminico` | se repite | «Edítame este video» (con el archivo) |
+| Extra | Anuncios con IA, de la idea al video | `ugc-ad-pipeline` (usa `elevenlabs-expert` y `higgsfield-expert`) | se repite | «Hazme un anuncio UGC de mi oferta» |
+
+Para elegir lo que sigue: el primer paso del 1 al 3 que no esté hecho. Si los tres están hechos, lo que dice
+«Después de esta skill» abajo. Si la skill que toca no está instalada, di que existe en el catálogo de Nomad y
+cómo instalarla (`/plugin` en Claude Code, `codex plugin` en Codex). No obligues a nadie a seguir la ruta: si
+pide otra cosa, se hace lo que pidió.
+
+### Cierra con lo que sigue
+Cuando termines una entrega, su última línea es: «Lo que sigue: <qué> con la skill <nombre>. Pídelo así: «<frase>»».
+Mientras todavía estás preguntando o falta algo para entregar, no uses «Lo que sigue:»: termina con tu pregunta.
+Una sola recomendación, no una lista.
+
+Después de esta skill: «Edítame un reel sobre el mismo tema» (`editor-dopaminico`) o «Hazme el siguiente carrusel con el tema 2 de mi investigación».
 
 ## Mapa del catálogo
 

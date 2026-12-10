@@ -41,6 +41,26 @@ PASA = cumplió la condición. FALLA = no la cumplió. SIN PROBAR = no se corri�
   - La lectura sí se probó: con un `perfil.md` de prueba, Codex no volvió a preguntar el nicho.
   - Falta ver la escritura aprobada en un chat normal.
 
+## Ronda del 9-dic-2026: la ruta, la bitácora y «lo que sigue»
+
+Mismas reglas: corridas reales sin interacción, con un perfil de prueba en `~/.nbl-skills/` que después se
+archivó. Condición de éxito: la skill lee la bitácora `avances.md`, aprovecha lo que entregaron las otras, anota su
+entrega y cierra con «Lo que sigue:» y la frase exacta solo cuando termina.
+
+| Prueba | Mac + Claude Code | Mac + Codex |
+|---|---|---|
+| `bienvenida`, «¿por dónde empiezo?» con `marca.md` y sin bitácora | PASA: marca el paso 1 como hecho y manda a `optimizador-bio-ig` con su frase | SIN PROBAR |
+| `bienvenida`, «¿qué sigue?» con narrativa, bio e investigación anotadas | SIN PROBAR | PASA: manda a `constructor-carruseles` con «Hazme un carrusel con el tema 1 de mi investigación». Observación: dijo que faltaba instalarla, pero no dio el comando |
+| `optimizador-bio-ig`, entrega completa en dos turnos | PASA: pregunta la prueba de a una, entrega, anota en `avances.md` la bio con su pendiente y cierra con «Lo que sigue:» hacia `investigador-contenido` | SIN PROBAR (en `exec` Codex no puede escribir en `~/.nbl-skills/` sin dar confianza permanente a la carpeta) |
+| `constructor-carruseles`, «Hazme un carrusel, no sé de qué tema» con una investigación anotada | PASA: ofrece los temas de la investigación y pregunta los colores | PASA: propone el tema 1 de la investigación y pregunta los colores |
+
+- **Corregido en esta ronda:** en la primera corrida, `constructor-carruseles` cerró con «Lo que sigue: tu
+  respuesta con los colores» a media conversación. Ahora las 9 skills usan esa línea solo al terminar una entrega, y
+  Codex ya no la usó mientras preguntaba.
+- **Prueba que no contó:** a `editor-dopaminico` en Codex se le pidió un gancho sin video. Codex usó otra skill
+  personal instalada en la Mac de Abrahán (`syk-content-scripter`), así que no mide esta skill. Falta repetirla con
+  un video real.
+
 ## Windows
 
 No hay una máquina con Windows a la mano. Estado de esas dos columnas:

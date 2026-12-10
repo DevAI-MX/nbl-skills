@@ -55,6 +55,7 @@ propósito: la carpeta de la skill se reemplaza en cada actualización y se perd
 |---|---|---|
 | `perfil.md` | Lo que sirve a todas las skills: nombre o marca, @ de Instagram, nicho (a quién ayudas, con qué problema, qué resultado), avatar, país, oferta y a dónde lleva el CTA | Cualquier skill, la primera que lo pregunte |
 | `marca.md` | Narrativa de marca: personaje, historia, quiénes somos, cómo pensamos, a dónde vamos | Solo `narrativa-de-marca` |
+| `avances.md` | La bitácora de entregas: qué entregó cada skill, dónde quedó y qué pueden reusar las demás (sección 10) | Cada skill al entregar, agregando al final |
 | `<skill>.md` | Lo que solo esa skill usa (por ejemplo, idiomas y cuota de investigación, colores del carrusel) | Esa skill |
 
 Formato: Markdown con una línea por dato, `- clave: valor (confirmado AAAA-MM-DD)`. Claves comunes de
@@ -65,7 +66,7 @@ pasarlo a `~/.nbl-skills/`.
 
 ### El orden del arranque
 
-1. Lee los tres archivos que existan. No los inventes si no existen.
+1. Lee los archivos que existan: `perfil.md`, `marca.md`, `avances.md` y el de la skill. No los inventes si no existen.
 2. Compara con «Datos que necesito».
 3. **Si ya está todo:** di en una línea con qué vas a trabajar («Trabajo con tu nicho: … y tu avatar: …») y
    sigue. No vuelvas a preguntar lo que ya está guardado.
@@ -162,6 +163,25 @@ Fuentes revisadas el 8-dic-2026: buenas prácticas de skills de Anthropic
 (code.claude.com/docs/en/skills y /memory), la especificación abierta (agentskills.io/specification), skills,
 plugins, AGENTS.md y aprobaciones de Codex (learn.chatgpt.com/docs) y el uso de Python en Windows
 (docs.python.org/3/using/windows.html).
+
+## 10. La ruta, lo que se aprovecha y lo que sigue
+
+Para que hasta quien no sabe nada sepa qué hacer después, cada `SKILL.md` lleva dos secciones más:
+
+- **`## Lo que aprovecho de las otras skills`** (antes del algoritmo): al arrancar lee `~/.nbl-skills/avances.md` y
+  dice qué entregas de otras skills usa y para qué (por ejemplo, el carrusel ofrece como tema los ganchos que ya
+  ganaron en la investigación). Lo que toma lo dice en una línea; si choca con lo que la persona dice hoy, manda lo
+  de hoy.
+- **`## Al entregar: lo que sigue`** (antes del mapa): agrega una entrada a `avances.md` con fecha, skill, qué se
+  entregó, ruta del archivo y lo que otras pueden reusar (nunca borra entradas anteriores), copia la tabla
+  «La ruta del catálogo» y cierra cada entrega con una sola línea «Lo que sigue: … Pídelo así: «…»». Esa línea va solo al terminar una entrega; mientras la skill pregunta, termina con su pregunta.
+- La lista de control lleva dos casillas: la entrega quedó anotada y la respuesta cierra con «Lo que sigue:».
+- `bienvenida` no anota entregas: lee la bitácora y responde «por dónde empiezo» y «qué sigue».
+
+La ruta: 1 `narrativa-de-marca`, 2 `optimizador-bio-ig`, 3 `investigador-contenido`, 4 `constructor-carruseles`,
+5 `editor-dopaminico` y, como extra, `ugc-ad-pipeline` con `elevenlabs-expert` y `higgsfield-expert`. Lo que sigue
+es el primer paso del 1 al 3 que falte; con esos hechos, lo que la skill dice en «Después de esta skill». La ruta
+recomienda, no obliga: si la persona pide otra cosa, se hace lo que pidió.
 
 ## 6. Mapa del catálogo
 

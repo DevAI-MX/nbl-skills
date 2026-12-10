@@ -22,6 +22,10 @@ Para generar audio necesitas tu cuenta de ElevenLabs. Se puede conectar por su M
 
 Antes de trabajar te hace unas preguntas, una a la vez y con un ejemplo de respuesta: para qué es la voz (anuncio, reel o curso), en qué idioma y acento, si clonas tu voz o usas una de la biblioteca, y qué plan de ElevenLabs tienes (el gratis no sirve para anuncios). Lo que contestas se guarda en `~/.nbl-skills/elevenlabs-expert.md` (Windows: `%USERPROFILE%\.nbl-skills\`) para no volver a preguntártelo; si algo cambia, dile y lo actualiza. También revisa si tienes conectado ElevenLabs y, si no, te dice cómo conectarlo en Claude Code o en Codex.
 
+## Al terminar
+
+Lo que te entrega lo anota en `~/.nbl-skills/avances.md` (Windows: `%USERPROFILE%\.nbl-skills\avances.md`) para que las otras skills de Nomad lo aprovechen sin que se lo vuelvas a explicar. Al final de cada entrega te dice qué sigue y con qué frase pedirlo. Después de esta skill normalmente toca: «Hazme un anuncio UGC de mi oferta con esta voz» (`ugc-ad-pipeline`) o «Edítame el video con esta voz» (`editor-dopaminico`).
+
 ## Dónde funciona
 
 | Dónde | Estado |

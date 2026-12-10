@@ -73,7 +73,7 @@ Formato: una línea `- clave: valor` por dato y la fecha de la última vez que s
 Del `perfil.md` (si existe) toma el nicho y el avatar para el tono del guion; no los preguntes si esta skill no los necesita.
 
 ### El orden del arranque
-1. Lee los tres archivos que existan. No los inventes si no existen.
+1. Lee los archivos que existan: `perfil.md`, `marca.md`, `avances.md` y el de esta skill. No los inventes si no existen.
 2. Compara con «Datos que necesito».
 3. Si ya está todo, di en una línea con qué vas a trabajar («Trabajo con voz en español mexicano, clonada, con plan pagado») y sigue. No vuelvas a preguntar lo guardado.
 4. Si falta algo obligatorio, pregúntalo **una pregunta a la vez**, con un ejemplo de respuesta. Si tu entorno tiene una herramienta para hacer preguntas con opciones, úsala; si no, pregunta en texto.
@@ -94,6 +94,14 @@ Esta skill es la **capa de oficio**: dirección de voz en español, guion, licen
 - **Parámetros de la API:** la referencia de text-to-speech en la doc oficial (qué acepta cada modelo, `language_code`, formatos por plan).
 - **Planes y créditos:** `elevenlabs.io/pricing`. No cites precios de memoria.
 - **MCP oficial:** servidor remoto `https://api.elevenlabs.io/v1/mcp` con OAuth (el paquete local `elevenlabs-mcp` está deprecado). Cómo conectarlo en Claude Code y en Codex: «Revisión del entorno». Si está conectado, úsalo para listar voces y modelos. **Generar por MCP cobra créditos igual que en la app.**
+
+## Lo que aprovecho de las otras skills
+Al arrancar, además de `perfil.md`, `marca.md` y tu archivo, lee `~/.nbl-skills/avances.md` si existe: ahí
+cada skill anota lo que entregó. Úsalo así:
+- `marca.md`: cómo habla la persona, para el tono del guion.
+- Entregas anteriores de esta skill: la voz, el modelo y los ajustes aprobados, para que suene igual cada vez.
+Lo que tomes de ahí dilo en una línea («Uso el tema 1 de tu investigación del 3-dic»). Si una entrada no
+cuadra con lo que la persona dice hoy, manda lo que dice hoy. No inventes entregas que no estén anotadas.
 
 ## Cómo trabajo (algoritmo)
 Sigue los pasos en orden y no te saltes ninguno. Al terminar cada paso revisa su «Sale cuando:». Si no se cumple, repite ese paso corrigiendo lo que faltó. **Tope: 3 vueltas por paso.** Si llegas al tope, para y dile a la persona qué falta y por qué; nunca sigas como si estuviera cumplido.
@@ -118,6 +126,8 @@ Revisa una por una. Si falla una, vuelve al paso que la produce (con el mismo to
 - [ ] Los números van en palabras y no hay errores de lectura en el audio.
 - [ ] Cada generación tuvo un sí explícito a su costo en caracteres o créditos.
 - [ ] El archivo abre bien en el editor o la herramienta donde se va a usar.
+- [ ] Anotaste la entrega en `~/.nbl-skills/avances.md` (o dijiste por qué no se pudo).
+- [ ] La respuesta cierra con «Lo que sigue:» y la frase exacta para pedirlo.
 
 ## Reglas duras
 - **Créditos = dinero.** No generes, clones ni dobles nada sin que el usuario lo pida explícitamente. Antes de un guion largo o un lote, di cuántos caracteres son y pide el sí.
@@ -139,6 +149,47 @@ Revisa una por una. Si falla una, vuelve al paso que la produce (con el mismo to
 | Licencia, guion expresivo en español, formatos y encoding, post | `references/api-planes-y-guion.md` |
 
 Skill hermana para lo visual: **higgsfield-expert**. Para producir un anuncio completo: **ugc-ad-pipeline**, si la tienes instalada.
+
+## Al entregar: lo que sigue
+### Anota la entrega
+`~/.nbl-skills/avances.md` (Windows: `%USERPROFILE%\.nbl-skills\avances.md`) es la bitácora que comparten
+todas las skills. Al entregar, **agrega** una entrada al final; nunca borres ni reescribas las anteriores:
+
+```
+## AAAA-MM-DD · <nombre-de-la-skill> · <qué se entregó, en pocas palabras>
+- archivo: <ruta completa de lo entregado, o «en el chat»>
+- para las demás: <lo que otra skill puede reusar, en 1 a 5 líneas>
+```
+
+Si el trabajo es para un cliente, el título lleva «(cliente @usuario)» y las demás skills solo usan esa entrada
+cuando trabajen para ese cliente. Si no puedes escribir ahí (claude.ai, o Codex sin permiso), pide permiso una
+vez; si no hay, dilo en una línea. Una corrida sin persona también anota su entrada.
+
+Qué anota esta skill: el nombre y el id de la voz, el modelo, los ajustes y la ruta del audio.
+
+### La ruta del catálogo
+Las skills se instalan por separado y no pueden leerse entre sí: esta tabla se copia igual en cada una.
+
+| Paso | Para qué | Skill | Está hecho cuando | Pídelo así |
+|---|---|---|---|---|
+| 1 | Saber quién eres, a quién ayudas y cómo hablas | `narrativa-de-marca` | existe `marca.md` | «Ayúdame a armar mi narrativa de marca» |
+| 2 | Que tu perfil diga qué vendes y a quién | `optimizador-bio-ig` | `avances.md` tiene una entrega de `optimizador-bio-ig` | «Revisa mi perfil de Instagram» (con una captura) |
+| 3 | Saber con datos qué funciona en tu nicho | `investigador-contenido` | `avances.md` tiene una entrega de `investigador-contenido` | «Investígame el contenido más viral de mi nicho» |
+| 4 | Publicar carruseles cada semana | `constructor-carruseles` | se repite | «Hazme un carrusel con el tema 1 de mi investigación» |
+| 5 | Publicar reels cada semana | `editor-dopaminico` | se repite | «Edítame este video» (con el archivo) |
+| Extra | Anuncios con IA, de la idea al video | `ugc-ad-pipeline` (usa `elevenlabs-expert` y `higgsfield-expert`) | se repite | «Hazme un anuncio UGC de mi oferta» |
+
+Para elegir lo que sigue: el primer paso del 1 al 3 que no esté hecho. Si los tres están hechos, lo que dice
+«Después de esta skill» abajo. Si la skill que toca no está instalada, di que existe en el catálogo de Nomad y
+cómo instalarla (`/plugin` en Claude Code, `codex plugin` en Codex). No obligues a nadie a seguir la ruta: si
+pide otra cosa, se hace lo que pidió.
+
+### Cierra con lo que sigue
+Cuando termines una entrega, su última línea es: «Lo que sigue: <qué> con la skill <nombre>. Pídelo así: «<frase>»».
+Mientras todavía estás preguntando o falta algo para entregar, no uses «Lo que sigue:»: termina con tu pregunta.
+Una sola recomendación, no una lista.
+
+Después de esta skill: «Hazme un anuncio UGC de mi oferta con esta voz» (`ugc-ad-pipeline`) o «Edítame el video con esta voz» (`editor-dopaminico`).
 
 ## Mapa del catálogo
 

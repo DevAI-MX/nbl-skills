@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import revisar_contrato as rc  # noqa: E402
 
 MAPA = "\n".join(f"| algo | `{s}` |" for s in rc.SKILLS_PROPIAS)
+RUTA = "\n".join(f"| paso | `{s}` |" for s in rc.RUTA)
 
 
 def skill_valida(nombre: str) -> str:
@@ -35,6 +36,9 @@ Sistema y agente.
 ### Datos que necesito
 - nicho
 
+## Lo que aprovecho de las otras skills
+Lee ~/.nbl-skills/avances.md.
+
 ## Cómo trabajo (algoritmo)
 1. Arranque. Sale cuando: hay datos.
 2. Trabajo. Sale cuando: hay entrega.
@@ -42,6 +46,16 @@ Sistema y agente.
 Tope: 3 vueltas por paso.
 ### Lista de control antes de entregar
 - [ ] todo
+- [ ] cierra con «Lo que sigue:»
+
+## Al entregar: lo que sigue
+Agrega una entrada a avances.md:
+```
+## AAAA-MM-DD · skill · qué
+```
+{RUTA}
+Cierra con «Lo que sigue: …».
+Después de esta skill: algo.
 
 ## Mapa del catálogo
 {MAPA}
@@ -114,6 +128,28 @@ class RevisarContrato(unittest.TestCase):
     def test_skill_demasiado_larga(self):
         texto = skill_valida("bienvenida") + "\nrelleno" * 600
         self.assertTrue(any("líneas (máximo 500)" in f for f in self.revisar({"bienvenida": texto})))
+
+    def test_falta_lo_que_aprovecho(self):
+        texto = skill_valida("constructor-carruseles").replace("## Lo que aprovecho de las otras skills", "## Otra")
+        fallas = self.revisar({"constructor-carruseles": texto})
+        self.assertIn("constructor-carruseles: falta la sección «## Lo que aprovecho de las otras skills»", fallas)
+        self.assertIn("constructor-carruseles: «Lo que aprovecho de las otras skills» no lee avances.md", fallas)
+
+    def test_entrega_sin_lo_que_sigue(self):
+        texto = skill_valida("editor-dopaminico").replace("Cierra con «Lo que sigue: …».", "Cierra.")
+        texto = texto.replace("- [ ] cierra con «Lo que sigue:»", "- [ ] cierra")
+        fallas = self.revisar({"editor-dopaminico": texto})
+        self.assertIn("editor-dopaminico: «Al entregar» no cierra con «Lo que sigue:» y «Después de esta skill:»", fallas)
+        self.assertIn("editor-dopaminico: la lista de control no revisa el cierre con «Lo que sigue:»", fallas)
+
+    def test_ruta_incompleta(self):
+        texto = skill_valida("ugc-ad-pipeline").replace("| paso | `investigador-contenido` |", "")
+        self.assertIn("ugc-ad-pipeline: la ruta del catálogo no nombra a `investigador-contenido`", self.revisar({"ugc-ad-pipeline": texto}))
+
+    def test_titulo_dentro_de_bloque_de_codigo_no_corta_la_seccion(self):
+        texto = "## A\nuno\n```\n## no es titulo\n```\ndos\n## B\ntres"
+        self.assertIn("dos", rc.seccion(texto, "## A"))
+        self.assertNotIn("tres", rc.seccion(texto, "## A"))
 
     def test_frontmatter_con_saltos_de_linea_de_windows(self):
         campos = rc.leer_frontmatter("---\r\nname: x\r\ndescription: y\r\n---\r\n")

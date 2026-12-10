@@ -26,6 +26,10 @@ Antes de revisar te pide una captura de tu perfil o tu bio pegada (si todavía n
 
 Lo que contestas se guarda en `~/.nbl-skills/` (Windows: `%USERPROFILE%\.nbl-skills\`): `perfil.md` lo comparten todas las skills de Nomad y `optimizador-bio-ig.md` es solo de esta. La próxima vez no te lo vuelve a preguntar. Si ya hiciste tu narrativa de marca con `narrativa-de-marca`, también lee `marca.md` para respetar tu voz.
 
+## Al terminar
+
+Lo que te entrega lo anota en `~/.nbl-skills/avances.md` (Windows: `%USERPROFILE%\.nbl-skills\avances.md`) para que las otras skills de Nomad lo aprovechen sin que se lo vuelvas a explicar. Al final de cada entrega te dice qué sigue y con qué frase pedirlo. Después de esta skill normalmente toca: «Investígame el contenido más viral de mi nicho» (`investigador-contenido`).
+
 ## Dónde funciona
 
 | Dónde | Estado |

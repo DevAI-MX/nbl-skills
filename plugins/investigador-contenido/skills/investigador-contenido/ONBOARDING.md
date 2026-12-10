@@ -32,6 +32,10 @@ Para buscar virales ya trae sus reglas: solo Instagram, últimos 3 meses, 50 ree
 
 Lo que contestas se guarda en tu computadora, en `~/.nbl-skills/` (Windows: `%USERPROFILE%\.nbl-skills\`), para no volver a preguntártelo. Si algo cambia, dile y lo actualiza.
 
+## Al terminar
+
+Lo que te entrega lo anota en `~/.nbl-skills/avances.md` (Windows: `%USERPROFILE%\.nbl-skills\avances.md`) para que las otras skills de Nomad lo aprovechen sin que se lo vuelvas a explicar. Al final de cada entrega te dice qué sigue y con qué frase pedirlo. Después de esta skill normalmente toca: «Hazme un carrusel con el tema 1 de mi investigación» (`constructor-carruseles`) o «Edítame este video con el gancho 2 de mi investigación» (`editor-dopaminico`).
+
 ## Dónde funciona
 
 | Dónde | Estado |

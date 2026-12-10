@@ -74,7 +74,7 @@ Formato: una línea `- clave: valor` por dato y la fecha de la última vez que s
 Del `perfil.md` y `marca.md` (si existen) toma marca, nicho y tono; no los preguntes si esta skill no los necesita.
 
 ### El orden del arranque
-1. Lee los tres archivos que existan. No los inventes si no existen.
+1. Lee los archivos que existan: `perfil.md`, `marca.md`, `avances.md` y el de esta skill. No los inventes si no existen.
 2. Compara con «Datos que necesito».
 3. Si ya está todo, di en una línea con qué vas a trabajar («Trabajo con tus 300 créditos, fotos de tu producto y colores negro y rojo») y sigue. No vuelvas a preguntar lo guardado.
 4. Si falta algo obligatorio, pregúntalo **una pregunta a la vez**, con un ejemplo de respuesta. Si tu entorno tiene una herramienta para hacer preguntas con opciones, úsala; si no, pregunta en texto.
@@ -96,6 +96,14 @@ Esta skill es la **capa de oficio** encima del MCP oficial de Higgsfield: criter
 - **Modelos:** `models_explore` (`recommend` con tu objetivo, `get` para límites de un modelo). Si un modelo no aparece ahí, no existe para ti hoy.
 - **Costo:** `estimate_image_cost` / `estimate_video_cost` / `estimate_audio_cost` antes de generar; `balance` para saldo; `transactions` para ver lo que ya se cobró.
 - **Planes:** `show_plans_and_credits`. Nunca cites precios: cambian con cada promoción.
+
+## Lo que aprovecho de las otras skills
+Al arrancar, además de `perfil.md`, `marca.md` y tu archivo, lee `~/.nbl-skills/avances.md` si existe: ahí
+cada skill anota lo que entregó. Úsalo así:
+- `marca.md`: el estilo y el tono de la marca.
+- Entregas anteriores de esta skill: el modelo, el personaje y el prompt que ya funcionaron, para mantener la misma cara y el mismo estilo.
+Lo que tomes de ahí dilo en una línea («Uso el tema 1 de tu investigación del 3-dic»). Si una entrada no
+cuadra con lo que la persona dice hoy, manda lo que dice hoy. No inventes entregas que no estén anotadas.
 
 ## Cómo trabajo (algoritmo)
 Sigue los pasos en orden y no te saltes ninguno. Al terminar cada paso revisa su «Sale cuando:». Si no se cumple, repite ese paso corrigiendo lo que faltó. **Tope: 3 vueltas por paso.** Si llegas al tope, para y dile a la persona qué falta y por qué; nunca sigas como si estuviera cumplido.
@@ -120,6 +128,8 @@ Revisa una por una. Si falla una, vuelve al paso que la produce (con el mismo to
 - [ ] No hay manos raras, texto roto ni labios fuera de sincronía en lo que se entrega.
 - [ ] No hay antes y después falsos, testimonios inventados ni personas reales sin consentimiento.
 - [ ] Le dijiste que etiquete el contenido como IA según la plataforma donde lo publique.
+- [ ] Anotaste la entrega en `~/.nbl-skills/avances.md` (o dijiste por qué no se pudo).
+- [ ] La respuesta cierra con «Lo que sigue:» y la frase exacta para pedirlo.
 
 ## Reglas duras
 - **Generar = dinero real.** Nada que cueste créditos sin un sí explícito del usuario a ese costo. Ver o explorar presets no es permiso para generar.
@@ -138,6 +148,47 @@ Revisa una por una. Si falla una, vuelve al paso que la produce (con el mismo to
 | Workflows oficiales, pipeline, anti-patrones | `references/workflows-mcp-y-fuentes.md` |
 
 Skill hermana para la voz: **elevenlabs-expert**. Para producir un anuncio completo: **ugc-ad-pipeline**, si la tienes instalada.
+
+## Al entregar: lo que sigue
+### Anota la entrega
+`~/.nbl-skills/avances.md` (Windows: `%USERPROFILE%\.nbl-skills\avances.md`) es la bitácora que comparten
+todas las skills. Al entregar, **agrega** una entrada al final; nunca borres ni reescribas las anteriores:
+
+```
+## AAAA-MM-DD · <nombre-de-la-skill> · <qué se entregó, en pocas palabras>
+- archivo: <ruta completa de lo entregado, o «en el chat»>
+- para las demás: <lo que otra skill puede reusar, en 1 a 5 líneas>
+```
+
+Si el trabajo es para un cliente, el título lleva «(cliente @usuario)» y las demás skills solo usan esa entrada
+cuando trabajen para ese cliente. Si no puedes escribir ahí (claude.ai, o Codex sin permiso), pide permiso una
+vez; si no hay, dilo en una línea. Una corrida sin persona también anota su entrada.
+
+Qué anota esta skill: el modelo, el prompt final, el personaje si lo hay, los créditos gastados y la ruta del archivo.
+
+### La ruta del catálogo
+Las skills se instalan por separado y no pueden leerse entre sí: esta tabla se copia igual en cada una.
+
+| Paso | Para qué | Skill | Está hecho cuando | Pídelo así |
+|---|---|---|---|---|
+| 1 | Saber quién eres, a quién ayudas y cómo hablas | `narrativa-de-marca` | existe `marca.md` | «Ayúdame a armar mi narrativa de marca» |
+| 2 | Que tu perfil diga qué vendes y a quién | `optimizador-bio-ig` | `avances.md` tiene una entrega de `optimizador-bio-ig` | «Revisa mi perfil de Instagram» (con una captura) |
+| 3 | Saber con datos qué funciona en tu nicho | `investigador-contenido` | `avances.md` tiene una entrega de `investigador-contenido` | «Investígame el contenido más viral de mi nicho» |
+| 4 | Publicar carruseles cada semana | `constructor-carruseles` | se repite | «Hazme un carrusel con el tema 1 de mi investigación» |
+| 5 | Publicar reels cada semana | `editor-dopaminico` | se repite | «Edítame este video» (con el archivo) |
+| Extra | Anuncios con IA, de la idea al video | `ugc-ad-pipeline` (usa `elevenlabs-expert` y `higgsfield-expert`) | se repite | «Hazme un anuncio UGC de mi oferta» |
+
+Para elegir lo que sigue: el primer paso del 1 al 3 que no esté hecho. Si los tres están hechos, lo que dice
+«Después de esta skill» abajo. Si la skill que toca no está instalada, di que existe en el catálogo de Nomad y
+cómo instalarla (`/plugin` en Claude Code, `codex plugin` en Codex). No obligues a nadie a seguir la ruta: si
+pide otra cosa, se hace lo que pidió.
+
+### Cierra con lo que sigue
+Cuando termines una entrega, su última línea es: «Lo que sigue: <qué> con la skill <nombre>. Pídelo así: «<frase>»».
+Mientras todavía estás preguntando o falta algo para entregar, no uses «Lo que sigue:»: termina con tu pregunta.
+Una sola recomendación, no una lista.
+
+Después de esta skill: «Hazme un anuncio UGC de mi oferta con este personaje» (`ugc-ad-pipeline`) o «Edítame el video con estas tomas» (`editor-dopaminico`).
 
 ## Mapa del catálogo
 

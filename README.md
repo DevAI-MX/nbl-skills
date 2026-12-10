@@ -12,6 +12,16 @@ Cada skill trae dos frases para copiar: una para **Claude Code** y otra para **C
 
 **La primera vez que la usas, cada skill te pregunta lo que necesita** (tu nicho, tu avatar y lo que pida su encargo), una pregunta a la vez, y lo guarda en `~/.nbl-skills/` (Windows: `%USERPROFILE%\.nbl-skills\`) para no volver a preguntarlo. Si le pides algo que no le toca, te dice qué skill sí lo hace.
 
+**¿Por dónde empiezo?** Sigue este orden. Cada skill, al terminar, te dice cuál sigue y con qué frase pedirla, y anota lo que hizo en `~/.nbl-skills/avances.md` para que la siguiente lo aproveche sin que se lo expliques otra vez:
+
+1. `narrativa-de-marca`: quién eres, a quién ayudas y cómo hablas. Pídele «Ayúdame a armar mi narrativa de marca».
+2. `optimizador-bio-ig`: que tu perfil diga qué vendes. Pídele «Revisa mi perfil de Instagram» con una captura.
+3. `investigador-contenido`: qué funciona en tu nicho, con datos. Pídele «Investígame el contenido más viral de mi nicho».
+4. `constructor-carruseles` y `editor-dopaminico`: tu contenido de cada semana, con los temas y ganchos de tu investigación.
+5. Extra: `ugc-ad-pipeline` (con `elevenlabs-expert` y `higgsfield-expert`) para anuncios con IA.
+
+Si te pierdes, pregúntale a la skill `bienvenida` «¿qué sigue?».
+
 **Para recibir las mejoras:** en Claude Code escribe `/plugin`, entra a *Marketplaces*, elige `nbl-skills` y prende la actualización automática. En Codex corre `codex plugin marketplace upgrade nbl-skills`; si la instalaste con la frase, pídele que la vuelva a instalar.
 
 **En claude.ai (web o app):** baja el ZIP de la skill y súbelo en *Configuración → Capacidades → Skills*. Cuando salga una versión nueva, bájalo otra vez.

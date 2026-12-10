@@ -18,8 +18,11 @@ SKILLS_PROPIAS = (
     "investigador-contenido", "narrativa-de-marca", "optimizador-bio-ig", "ugc-ad-pipeline",
 )
 SECCIONES_OBLIGATORIAS = (
-    "## Primer uso", "## Alcance", "## Arranque (antes de trabajar)", "## Cómo trabajo (algoritmo)", "## Mapa del catálogo",
+    "## Primer uso", "## Alcance", "## Arranque (antes de trabajar)", "## Lo que aprovecho de las otras skills",
+    "## Cómo trabajo (algoritmo)", "## Al entregar: lo que sigue", "## Mapa del catálogo",
 )
+RUTA = ("narrativa-de-marca", "optimizador-bio-ig", "investigador-contenido", "constructor-carruseles",
+        "editor-dopaminico", "ugc-ad-pipeline")
 MIN_PASOS_CON_SALIDA = 3
 PARTES_DEL_ALCANCE = ("Te ayudo con", "No hago", "Si me piden algo fuera", "te llaman por nombre")
 MAX_LINEAS_SKILL = 500
@@ -77,6 +80,7 @@ def revisar_secciones(skill: str, texto: str) -> list[Falla]:
     if "### Revisión del entorno" not in seccion(texto, "## Arranque (antes de trabajar)"):
         fallas.append(Falla(skill, "el Arranque no trae «### Revisión del entorno»"))
     fallas += revisar_algoritmo(skill, seccion(texto, "## Cómo trabajo (algoritmo)"))
+    fallas += revisar_ruta(skill, texto)
     if ".nbl-skills" not in texto:
         fallas.append(Falla(skill, "no dice dónde se guardan las respuestas (~/.nbl-skills/)"))
     return fallas
@@ -96,6 +100,24 @@ def revisar_algoritmo(skill: str, algoritmo: str) -> list[Falla]:
     return fallas
 
 
+def revisar_ruta(skill: str, texto: str) -> list[Falla]:
+    """Sección 10 del contrato: lee la bitácora, anota la entrega y cierra con lo que sigue."""
+    fallas = []
+    if "avances.md" not in seccion(texto, "## Lo que aprovecho de las otras skills"):
+        fallas.append(Falla(skill, "«Lo que aprovecho de las otras skills» no lee avances.md"))
+    entregar = seccion(texto, "## Al entregar: lo que sigue")
+    if entregar:
+        if "avances.md" not in entregar:
+            fallas.append(Falla(skill, "«Al entregar» no dice cómo se anota en avances.md"))
+        if "Lo que sigue:" not in entregar or "Después de esta skill:" not in entregar:
+            fallas.append(Falla(skill, "«Al entregar» no cierra con «Lo que sigue:» y «Después de esta skill:»"))
+        fallas += [Falla(skill, f"la ruta del catálogo no nombra a `{s}`") for s in RUTA if f"`{s}`" not in entregar]
+    lista = seccion(texto, "## Cómo trabajo (algoritmo)")
+    if "### Lista de control antes de entregar" in lista and "Lo que sigue:" not in lista:
+        fallas.append(Falla(skill, "la lista de control no revisa el cierre con «Lo que sigue:»"))
+    return fallas
+
+
 def revisar_mapa(skill: str, texto: str) -> list[Falla]:
     mapa = seccion(texto, "## Mapa del catálogo")
     return [Falla(skill, f"el mapa del catálogo no nombra a `{otra}`") for otra in SKILLS_PROPIAS if f"`{otra}`" not in mapa]
@@ -107,13 +129,18 @@ def revisar_largo(skill: str, texto: str) -> list[Falla]:
 
 
 def seccion(texto: str, titulo: str) -> str:
-    """Texto desde el título dado hasta el siguiente título del mismo nivel (##)."""
+    """Texto desde el título dado hasta el siguiente título del mismo nivel (##), sin contar los de bloques de código."""
     inicio = texto.find(titulo)
     if inicio < 0:
         return ""
-    resto = texto[inicio + len(titulo):]
-    fin = re.search(r"^## ", resto, re.M)
-    return resto[: fin.start()] if fin else resto
+    lineas = texto[inicio + len(titulo):].split("\n")
+    en_codigo = False
+    for i, linea in enumerate(lineas):
+        if linea.startswith("```"):
+            en_codigo = not en_codigo
+        elif not en_codigo and linea.startswith("## "):
+            return "\n".join(lineas[:i])
+    return "\n".join(lineas)
 
 
 def revisar_skill(raiz: Path, skill: str) -> list[Falla]:

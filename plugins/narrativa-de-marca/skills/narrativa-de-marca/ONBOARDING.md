@@ -22,6 +22,10 @@ Tu nombre o marca, a quién ayudas y qué resultado logran contigo. Luego te ent
 
 Lo que contestas se guarda en `~/.nbl-skills/` (Windows: `%USERPROFILE%\.nbl-skills\`): `perfil.md` lo comparten todas las skills de Nomad y `marca.md` es tu narrativa. Se guarda después de cada respuesta, así que si se corta el chat retomas donde te quedaste y no te vuelve a preguntar lo que ya confirmaste.
 
+## Al terminar
+
+Lo que te entrega lo anota en `~/.nbl-skills/avances.md` (Windows: `%USERPROFILE%\.nbl-skills\avances.md`) para que las otras skills de Nomad lo aprovechen sin que se lo vuelvas a explicar. Al final de cada entrega te dice qué sigue y con qué frase pedirlo. Después de esta skill normalmente toca: «Revisa mi perfil de Instagram con mi narrativa de marca» (`optimizador-bio-ig`), con una captura de su perfil.
+
 ## Dónde funciona
 
 | Dónde | Estado |

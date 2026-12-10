@@ -24,6 +24,10 @@ También usa las skills `higgsfield-expert` y `elevenlabs-expert`, y tus cuentas
 
 Antes de trabajar te hace unas preguntas, una a la vez y con un ejemplo de respuesta: qué producto u oferta anuncias, a quién se lo vendes, qué promesa sí puedes probar (nada de prometer lo que no se puede comprobar), en qué plataforma va y cuántos créditos quieres gastar. Si ya contestaste tu nicho, avatar u oferta en otra skill, los lee de `~/.nbl-skills/perfil.md` y no te los vuelve a preguntar; lo demás lo guarda en `~/.nbl-skills/ugc-ad-pipeline.md` (Windows: `%USERPROFILE%\.nbl-skills\`). Si algo cambia, dile y lo actualiza.
 
+## Al terminar
+
+Lo que te entrega lo anota en `~/.nbl-skills/avances.md` (Windows: `%USERPROFILE%\.nbl-skills\avances.md`) para que las otras skills de Nomad lo aprovechen sin que se lo vuelvas a explicar. Al final de cada entrega te dice qué sigue y con qué frase pedirlo. Después de esta skill normalmente toca: Subir el anuncio a Ads Manager (ninguna skill del catálogo monta campañas) y, para el siguiente, «Busca anuncios ganadores de mi giro» (`investigador-contenido`).
+
 ## Dónde funciona
 
 | Dónde | Estado |
