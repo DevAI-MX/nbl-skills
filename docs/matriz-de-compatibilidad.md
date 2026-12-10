@@ -54,6 +54,7 @@ entrega y cierra con «Lo que sigue:» y la frase exacta solo cuando termina.
 | `optimizador-bio-ig`, entrega completa en dos turnos | PASA: pregunta la prueba de a una, entrega, anota en `avances.md` la bio con su pendiente y cierra con «Lo que sigue:» hacia `investigador-contenido` | SIN PROBAR (en `exec` Codex no puede escribir en `~/.nbl-skills/` sin dar confianza permanente a la carpeta) |
 | `constructor-carruseles`, «Hazme un carrusel, no sé de qué tema» con una investigación anotada | PASA: ofrece los temas de la investigación y pregunta los colores | PASA: propone el tema 1 de la investigación y pregunta los colores |
 
+- **Scripts y revisor del contrato:** PASA en Windows y en Mac ([corrida 48441540931](https://github.com/DevAI-MX/nbl-skills/actions/runs/48441540931); la de Mac se volvió a correr porque GitHub la canceló por falta de máquinas).
 - **Corregido en esta ronda:** en la primera corrida, `constructor-carruseles` cerró con «Lo que sigue: tu
   respuesta con los colores» a media conversación. Ahora las 9 skills usan esa línea solo al terminar una entrega, y
   Codex ya no la usó mientras preguntaba.
