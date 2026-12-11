@@ -1,6 +1,6 @@
 {
   "name": "bienvenida",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Presenta las skills del catálogo de Nomad que la persona tiene instaladas, explica para qué sirve cada una y cómo pedírsela, vuelve a dar la bienvenida de una skill y enseña lo que las skills guardaron de ella en ~/.nbl-skills/. Se instala…",
   "author": {
     "name": "Eduardo Solórzano"
