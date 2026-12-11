@@ -62,6 +62,21 @@ entrega y cierra con «Lo que sigue:» y la frase exacta solo cuando termina.
   personal instalada en la Mac de Abrahán (`syk-content-scripter`), así que no mide esta skill. Falta repetirla con
   un video real.
 
+## Ronda del 11-dic-2026: instalar desde un chat en Windows
+
+Caso real del 10-dic-2026: un miembro con Windows y solo la app de escritorio pidió instalar una skill y Claude le dijo
+que corriera él los comandos en PowerShell. Al día siguiente lo resolvió reinstalando la app desde Microsoft Store.
+
+- **Arreglo:** la frase de instalación pide que Claude corra los comandos solo; si `claude` no existe, ofrece instalar
+  Claude Code y, si no se puede, instala la skill desde su ZIP en `%USERPROFILE%\.claude\skills`. La nota de Windows
+  dice además que en la app de escritorio se elija Local y no Cloud en la pestaña Code, y que si no aparece se
+  actualice o se reinstale desde Microsoft Store. La documentación oficial no describe una diferencia entre la app de
+  la web y la de la tienda; ese paso sale del caso del miembro.
+- **Instalación manual de los 8 ZIP en PowerShell:** PASA en `windows-latest`
+  ([corrida 48855060095](https://github.com/DevAI-MX/nbl-skills/actions/runs/48855060095)): las 8 quedaron con su
+  `SKILL.md`. Scripts y revisor del contrato: PASA en Windows y Mac en la misma corrida.
+- **Sin probar:** la frase nueva en un chat real de Windows con solo la app de escritorio.
+
 ## Windows
 
 No hay una máquina con Windows a la mano. Estado de esas dos columnas:
