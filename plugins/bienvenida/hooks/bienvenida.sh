@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Bienvenida de las skills. Corre al abrir Claude Code (Mac: bash; Windows: Git Bash).
+# Bienvenida de las skills. Corre al abrir Claude Code (Mac y Linux: sh; Windows: Git Bash, o bienvenida.ps1 sin él).
 # Busca las skills de este catálogo que ya están instaladas y no se le han presentado a la persona, y le pide a
 # Claude que se las presente antes de atender su primer mensaje. Cada skill se presenta una sola vez.
 # Solo lee el registro de plugins y deja un archivo vacío por skill presentada. No usa red.
