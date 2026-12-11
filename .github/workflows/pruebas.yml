@@ -23,3 +23,21 @@ jobs:
         run: python -m pip install pytest numpy pillow
       - name: Contrato y pruebas de todas las skills
         run: python scripts/probar_todo.py
+      # El mismo comando que se le pasa a quien no puede instalar desde un chat en Windows (10-dic-2026), tal cual,
+      # en Windows PowerShell 5.1 y con un perfil de prueba. Baja los ZIP publicados en main.
+      - name: Instalación manual de los ZIP en Windows PowerShell
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $env:USERPROFILE = Join-Path $env:RUNNER_TEMP "perfil-prueba"
+          New-Item -ItemType Directory -Force $env:USERPROFILE | Out-Null
+          $skills = "narrativa-de-marca","optimizador-bio-ig","investigador-contenido","constructor-carruseles","editor-dopaminico","elevenlabs-expert","higgsfield-expert","ugc-ad-pipeline"
+          $dest = "$env:USERPROFILE\.claude\skills"
+          New-Item -ItemType Directory -Force $dest | Out-Null
+          foreach ($s in $skills) { $zip = "$env:TEMP\$s.zip"; Invoke-WebRequest "https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/$s.zip" -OutFile $zip -UseBasicParsing; Expand-Archive $zip -DestinationPath $dest -Force; Remove-Item $zip }
+          Get-ChildItem $dest | Select-Object Name
+          $faltan = $skills | Where-Object { -not (Test-Path (Join-Path $dest "$_\SKILL.md")) }
+          if ($faltan) { throw "No quedaron: $($faltan -join ', ')" }
+          $sobran = Get-ChildItem $dest -Name | Where-Object { $skills -notcontains $_ }
+          if ($sobran) { throw "Carpetas de mas: $($sobran -join ', ')" }
+          Write-Host "Las $($skills.Count) skills quedaron con su SKILL.md en $dest"

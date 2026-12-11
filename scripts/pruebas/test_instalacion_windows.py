@@ -61,6 +61,18 @@ class FraseDeClaudeCode(unittest.TestCase):
                     self.assertNotIn("/descargas/", f.group(0))
 
 
+class InstalacionManualEnPowerShell(unittest.TestCase):
+    """La CI de Windows corre el comando manual de los ZIP; su lista tiene que traer todos los ZIP publicados."""
+
+    def test_la_lista_del_comando_trae_todos_los_zip(self):
+        flujo = (RAIZ / ".github" / "workflows" / "pruebas.yml").read_text(encoding="utf-8")
+        linea = re.search(r"^\s*\$skills = (.+)$", flujo, re.M)
+        self.assertIsNotNone(linea, "falta el paso de PowerShell en la CI")
+        en_comando = set(re.findall(r'"([a-z0-9-]+)"', linea.group(1)))
+        publicados = {p.stem for p in (RAIZ / "descargas").glob("*.zip")}
+        self.assertEqual(en_comando, publicados)
+
+
 class LineaDeTerminal(unittest.TestCase):
     def test_dice_que_hacer_si_powershell_no_reconoce_claude(self):
         for doc in documentos():
