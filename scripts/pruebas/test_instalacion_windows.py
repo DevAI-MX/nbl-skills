@@ -79,6 +79,13 @@ class LineaDeTerminal(unittest.TestCase):
             with self.subTest(doc=doc.name):
                 self.assertIn(f"instala Claude Code con `{INSTALADOR_WINDOWS}`", doc.read_text(encoding="utf-8"))
 
+    def test_dice_que_elijan_local_en_la_app_de_escritorio(self):
+        for doc in documentos():
+            with self.subTest(doc=doc.name):
+                texto = doc.read_text(encoding="utf-8")
+                self.assertIn("esté elegido Local y no Cloud", texto)
+                self.assertIn("Microsoft Store", texto)
+
 
 if __name__ == "__main__":
     unittest.main()

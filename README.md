@@ -6,7 +6,7 @@ Skills para Claude y Codex, de la comunidad de Nomad Business Lab. Cada una se i
 
 Cada skill trae dos frases para copiar: una para **Claude Code** y otra para **Codex**. Pégala en un chat: se instala sola y, al terminar, te explica qué hace, qué pedirle y qué programas te faltan. Son las mismas frases en Mac y en Windows.
 
-**¿Prefieres la terminal?** También está la línea para copiar; es la misma en la Terminal de Mac y en PowerShell. La skill se presenta sola: en Claude Code al abrir un chat nuevo, y en Codex la primera vez que la usas. En Windows, si PowerShell no reconoce `claude`, instala Claude Code con `irm https://claude.ai/install.ps1 | iex`, cierra y abre PowerShell y vuelve a pegar la línea.
+**¿Prefieres la terminal?** También está la línea para copiar; es la misma en la Terminal de Mac y en PowerShell. La skill se presenta sola: en Claude Code al abrir un chat nuevo, y en Codex la primera vez que la usas. En Windows, si PowerShell no reconoce `claude`, instala Claude Code con `irm https://claude.ai/install.ps1 | iex`, cierra y abre PowerShell y vuelve a pegar la línea. Si usas la app de escritorio de Claude y la skill no se instala en tu computadora, revisa que en la pestaña Code esté elegido Local y no Cloud en el selector de entorno; si no aparece Local, actualiza la app o reinstálala desde Microsoft Store.
 
 **En Codex usa una sola forma**, la frase o la terminal, para no tenerla dos veces. La terminal necesita el comando `codex`; si solo tienes la app de ChatGPT, usa la frase.
 
