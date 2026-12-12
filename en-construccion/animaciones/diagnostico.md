@@ -332,14 +332,8 @@ Se guardan en `~/.nbl-skills/` como dice el contrato. Lo que sirve a todas las s
 - MIT, de LemoLab, 2026 (`MD/referencias/lemo-LICENSE`): se pueden incluir conservando el aviso.
 - Lo mismo con Howseen (`howseen-LICENSE`) y los módulos kinetic-reel y painted-animation, que traen su `LICENSE`.
 
-**La música de la librería**
-- Es lo más delicado. En `musica.csv`, 320 de 567 pistas vienen del curso AvatarHype, incluida «paris», la que usa la demo.
-- Otras 45 vienen del material de un cliente. El origen de las 173 «libreria» no dice licencia.
-- No hay permiso escrito de redistribuirlas: [PENDIENTE]. Mientras tanto, la skill no puede incluir pistas. O trae unas pocas libres de derechos con su licencia, o le pide su música a la persona.
-
-**Los efectos de sonido**
-- En `sfx.csv`, 264 son «libreria», 58 de AvatarHype, 2 del material de un cliente y 1 de Openverse (CC0).
-- Solo el de Openverse tiene licencia anotada (`licencias-openverse.csv`). Mismo problema que la música.
+**La música y los efectos de la librería**
+- La música y los efectos de la librería de Abrahán no tienen permiso para redistribuirse; no se incluyen. Cada persona usa su propia librería.
 
 **Generación de imágenes**
 - Los sprites de pixel necesitan Codex (cuenta de ChatGPT) o Gemini. Otra persona necesita una de esas cuentas, o el pixel queda fuera.
@@ -368,7 +362,7 @@ Se guardan en `~/.nbl-skills/` como dice el contrato. Lo que sirve a todas las s
 1. ¿Qué estilos entran en la versión para Nomad: solo papel, que es el único aprobado entero, o también pixel, 2D y bloques aunque sigan en prueba?
 2. ¿Las 43 guías de lemo-opuscar se regalan como «estilos extra sin probar», o se dejan fuera para no prometer lo que no está hecho?
 3. ¿La persona trae su propio guion y su narración, o la skill también escribe el guion? Si lo escribe, ¿con qué método, sabiendo que el de SYK es rioplatense?
-4. ¿Con qué música sale la skill? ¿Tienes permiso para regalar pistas del curso AvatarHype, o compramos o elegimos un paquete libre de derechos?
+4. Contestada: La música y los efectos de la librería de Abrahán no tienen permiso para redistribuirse; no se incluyen. Cada persona usa su propia librería.
 5. ¿Pedimos a cada persona su foto para hacer su monito con parecido, aunque eso exija una cuenta de Codex o Gemini en pixel, o se entrega un personaje genérico que ella personaliza con colores?
 
 ---
