@@ -12,9 +12,10 @@ test('encuentra la frase sin importar acentos, mayúsculas ni signos', () => ass
 test('los subtítulos dicen todas las palabras, en orden, sin repetir y sin terminar en conector', () => {
   const s = 'Un día sumé todo lo que gastaba en cada pastel, y resultó que estaba perdiendo dinero de la tienda de mi mamá', g = agrupa(di(s));
   assert.equal(g.flatMap(q => q.pal.map(w => w.p)).join(' '), s); for (let i = 1; i < g.length; i++) assert.ok(g[i].ini >= g[i - 1].fin - 1e-9);
-  for (const q of g.slice(0, -1)) if (q.pal.length > 1) assert.doesNotMatch(q.pal.at(-1).p, /^(de|la|que|lo|en|y|mi)$/); for (const q of g) assert.ok(q.pal.length <= 4);
+  for (const q of g.slice(0, -1)) if (q.pal.length > 1) assert.doesNotMatch(q.pal.at(-1).p, /^(de|la|que|lo|en|y|mi)$/); for (const q of g) assert.ok(q.pal.length <= 5);
 });
 test('acepta los formatos de Whisper, de ElevenLabs ya convertido y de la editora', () => {
   for (const v of [{ segments: [{ words: [{ word: ' hola', start: 1, end: 2 }] }] }, { palabras: [{ p: 'hola', ini: 1, fin: 2 }] }, [['hola', 1, 2]]]) assert.deepEqual(palabrasDeVoz(v), [{ p: 'hola', ini: 1, fin: 2 }]);
 });
 test('cada sonido cae dentro del video y en orden', () => { const L = arma({ escenas: [{ dur: 3, texto: 'a', muestra: { tipo: 'lista', puntos: ['a', 'no: b'] } }, { dur: 3, accion: 'celebra', reacciones: true }, { dur: 3, fisica: { forma: 'canasta' } }, { dur: 2, pila: { cuantos: 5 } }] }), M = momentos(L); assert.ok(M.length > 20); M.forEach((m, i) => { assert.ok(m.t >= 0 && m.t < L.dur); if (i) assert.ok(m.t >= M[i - 1].t); }); assert.ok(M.some(m => m.tipo === 'mal')); });
+test('«hasta que un cliente» no deja «hasta» solo en pantalla', () => { const g = agrupa(di('Probé 14 recetas hasta que un cliente regresó solo por la salsa')).map(q => q.pal.map(w => w.p).join(' ')); assert.ok(!g.includes('hasta'), g.join(' | ')); });

@@ -4,7 +4,7 @@ import { Volumen, Tinta, Pixel } from '../pintores.js';
 import { lugar, CIELOS, FONDO } from '../lugares.js';
 import { dibujaPersonaje, gente, completa } from '../personaje.js';
 import { pose } from '../poses.js';
-import { muestra, TAM, icono } from '../objetos.js';
+import { muestra, tam, icono } from '../objetos.js';
 import { escenaEn, encuadre, lugaresActores, actorX, accionEn, letrero, subtitulo, INSERTO, ACTOR_Z, anota } from '../guion.js';
 
 const RAYOS = ['#2f9e6e', '#3f7cc4', '#f0b232', '#7b5ea7', '#e8674a'], lejos = (a, b) => { const A = rgb(a), B = rgb(b); return Math.hypot(...A.map((v, i) => v - B[i])) > 120; };
@@ -69,7 +69,7 @@ export function crearMundo(D, oficio) {
     if (['celebra'].includes(acc)) confeti(x, (t - e.ini - (e.accion === 'celebra' ? 0.1 : (e.cambia ?? (e.fin - e.ini) * 0.55))) % 2.8, A);
   }
   function inserto(x, p, e, t, d) {
-    { const [w, h] = TAM[e.muestra.tipo] || TAM.icono, k = Math.min(INSERTO.w / w, INSERTO.h / h) * pop(d - 0.2) * (e.muestra.escala || 1), Y = INSERTO.y + Math.sin(t * 1.8) * 8; if (k > 0) { x.save(); x.translate(INSERTO.x, Y); if (oficio === 'detallado') { x.shadowColor = 'rgba(10,6,28,0.5)'; x.shadowBlur = 0; } x.scale(k, k); x.rotate(Math.sin(t * 1.1) * 0.012); if (oficio !== 'pixel') { x.fillStyle = 'rgba(10,6,28,0.22)'; x.beginPath(); x.roundRect(-w / 2 + 16, -h / 2 + 26, w, h, 60); if (!['icono', 'nota'].includes(e.muestra.tipo)) x.fill(); } muestra(p, e.muestra, d - 0.2, marca); x.restore(); anota('inserto', INSERTO.x - w * k / 2, Y - h * k / 2, w * k, h * k, e.muestra.tipo); } }
+    { const [w, h] = tam(e.muestra), k = Math.min(INSERTO.w / w, INSERTO.h / h) * pop(d - 0.2) * (e.muestra.escala || 1), Y = INSERTO.y + Math.sin(t * 1.8) * 8; if (k > 0) { x.save(); x.translate(INSERTO.x, Y); if (oficio === 'detallado') { x.shadowColor = 'rgba(10,6,28,0.5)'; x.shadowBlur = 0; } x.scale(k, k); x.rotate(Math.sin(t * 1.1) * 0.012); if (oficio !== 'pixel') { x.fillStyle = 'rgba(10,6,28,0.22)'; x.beginPath(); x.roundRect(-w / 2 + 16, -h / 2 + 26, w, h, 60); if (!['icono', 'nota'].includes(e.muestra.tipo)) x.fill(); } muestra(p, e.muestra, d - 0.2, marca); x.restore(); anota('inserto', INSERTO.x - w * k / 2, Y - h * k / 2, w * k, h * k, e.muestra.tipo); } }
   }
   return {
     inserto,
@@ -98,7 +98,7 @@ export function crearPixel(D) {
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   function texto(s, K, y, d, tam, sub) {
     const pals = s.toUpperCase().split(/\s+/), max = w * 0.92; let a; for (let T = tam; T >= 8; T -= 8) { x.font = `400 ${T}px ${LETRAS.pixel}`; const esp = Math.round(T * 0.5), lin = [[]]; let q = 0, cabe = true; for (const p of pals) { const m = x.measureText(p).width; if (m > max) cabe = false; if (q && q + esp + m > max) { lin.push([]); q = 0; } lin.at(-1).push({ p, w: m, x: q ? q + esp : 0 }); q = q ? q + esp + m : m; } a = { s: T, lin: lin.map(l => ({ pal: l, w: l.at(-1).x + l.at(-1).w })) }; if (cabe && lin.length <= (sub ? 1 : T > 16 ? 2 : 3)) break; } x.textBaseline = 'alphabetic'; x.textAlign = 'left'; const lh = Math.round(a.s * 1.06); let n = 0; const hT = a.lin.length * lh; anota(sub ? 'sub' : 'texto', (w / 2 - Math.max(...a.lin.map(l => l.w)) / 2) / G, (y - hT / 2) / G, Math.max(...a.lin.map(l => l.w)) / G, hT / G, sub ? 'subtítulo' : 'letrero');
-    a.lin.forEach((l, r) => l.pal.forEach(q => { if (d < n++ * 0.09) return; const X = Math.round(w / 2 - l.w / 2 + q.x), Y = Math.round(y - hT / 2 + lh * r + a.s * 0.8); x.fillStyle = '#0d0b16'; for (const [p, b] of [[-1, 0], [1, 0], [0, -1], [0, 1], [2, 1], [1, 2], [2, 2], [-1, -1], [1, -1], [-1, 1], [2, 0], [0, 2], [-2, 0], [0, -2], [3, 2], [2, 3], [3, 3]]) x.fillText(q.p, X + p, Y + b); x.fillStyle = K.has(limpia(q.p)) ? marca.acento : '#ffffff'; x.fillText(q.p, X, Y); }));
+    a.lin.forEach((l, r) => l.pal.forEach(q => { if (d < n++ * 0.09) return; const X = Math.round(w / 2 - l.w / 2 + q.x), Y = Math.round(y - hT / 2 + lh * r + a.s * 0.8); x.fillStyle = '#0d0b16'; for (const [p, b] of [[-1, 0], [1, 0], [0, -1], [0, 1], [2, 1], [1, 2], [2, 2], [-1, -1], [1, -1], [-1, 1], [2, 0], [0, 2], [-2, 0], [0, -2], [3, 2], [2, 3], [3, 3]]) x.fillText(q.p, X + p, Y + b); x.fillStyle = K.has(limpia(q.p)) ? marca.acentoVivo : '#ffffff'; x.fillText(q.p, X, Y); }));
   }
   return { pinta(sal, t, op = {}) {
     const e = escenaEn(L, t), d = t - e.ini; x.reset(); x.setTransform(G, 0, 0, G, 0, 0); x.imageSmoothingEnabled = true; mundo.escena(x, e, t, G, op.sinFondo); x.setTransform(1, 0, 0, 1, 0, 0);

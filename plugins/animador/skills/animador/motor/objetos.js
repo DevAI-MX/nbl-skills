@@ -31,6 +31,8 @@ export function icono(p, n, x, y, tam, c, giro = 0) { const k = p.x; k.save(); k
 
 // ---------- insertos ----------
 // Cada uno se dibuja centrado en (0,0). medidas(tipo) dice cuánto ocupa. t = segundos desde que entró la escena.
+// el chat se encoge si trae pocos mensajes, para no dejar la tarjeta vacía
+export const tam = m => m.tipo === 'chat' ? [560, Math.min(700, 250 + (m.mensajes?.length || 1) * 130)] : TAM[m.tipo] || TAM.icono;
 export const TAM = { celular: [440, 800], lista: [560, 620], contador: [560, 360], barras: [560, 520], nota: [520, 420], icono: [360, 360], chat: [560, 700], tabla: [640, 560] };
 const num = v => Math.round(v).toLocaleString('en-US');
 export const formatea = (m, v) => `${m.antes || ''}${m.decimales ? v.toFixed(m.decimales) : num(v)}${m.despues || ''}`;
@@ -71,7 +73,7 @@ const DIB = {
     if (m.estado === 'pago') { const k = pop(t - 0.5); icono(p, 'palomita', 0, -150, 230 * k, A); p.txt(m.titulo || 'Pago recibido', 0, 20, 42, '#24222c', { max: 350 }); p.txt(formatea({ antes: '$', ...m }, (m.valor ?? 1500) * sale(tramo(t, 0.5, 1.5))), 0, 120, 78, '#24222c', { peso: 900, max: 350 }); return; }
     icono(p, m.icono || 'corazon', 0, -60, 260 * (1 + 0.05 * Math.sin(t * 5)), A); if (m.titulo) p.txt(m.titulo, 0, 190, 44, '#24222c', { max: 340, peso: 900 });
   },
-  chat(p, m, t, A) { p.rr(-280, -350, 560, 700, 44, '#ffffff', { sinRaya: true }); p.cir(-212, -286, 34, A, { acento: true, fino: true }); p.txt(m.titulo || 'Cliente', -160, -286, 38, '#24222c', { a: 'left', max: 380 }); p.lin([[-256, -236], [256, -236]], '#e2ddd2', 4); p.x.save(); p.x.translate(0, 56); mensajes(p, m.mensajes || [], t, A, 510, 550, 38); p.x.restore(); },
+  chat(p, m, t, A) { const h = tam(m)[1], y = -h / 2; p.rr(-280, y, 560, h, 44, '#ffffff', { sinRaya: true }); p.cir(-212, y + 64, 34, A, { acento: true, fino: true }); p.txt(m.titulo || 'Cliente', -160, y + 64, 38, '#24222c', { a: 'left', max: 380 }); p.lin([[-256, y + 114], [256, y + 114]], '#e2ddd2', 4); p.x.save(); p.x.translate(0, 56); mensajes(p, m.mensajes || [], t, A, 510, h - 150, 38); p.x.restore(); },
   lista(p, m, t, A) {
     const n = m.puntos.length, h = 150 + n * 118, en = i => 0.45 + i * (m.ritmo || 0.75); p.rr(-280, -h / 2, 560, h, 40, '#ffffff', { sinRaya: true }); p.txt(m.titulo || '', 0, -h / 2 + 74, 50, '#24222c', { peso: 900, max: 490 });
     m.puntos.forEach((s, i) => { const k = pop(t - en(i)), y = -h / 2 + 176 + i * 118; if (k <= 0) return; const no = /^(no|x):/i.test(s), tx = s.replace(/^(no|x|si|sí):\s*/i, ''); p.x.save(); p.x.translate(-220, y); p.x.scale(k, k); icono(p, no ? 'tache' : 'palomita', 0, 0, 76, A); p.x.restore(); const L = parte(p, tx, 39, 400); L.slice(0, 2).forEach((l, q) => p.txt(l, -164, y + (q - (Math.min(L.length, 2) - 1) / 2) * 42, 39, '#24222c', { a: 'left', max: 410, peso: 700 })); });

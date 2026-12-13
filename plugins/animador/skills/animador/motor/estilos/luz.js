@@ -4,7 +4,7 @@ import { W, H, TAU, limita, mezcla, suave, sale, tramo, azar, alfa, claro, pop }
 import { Luz } from '../pintores.js';
 import { gente, completa } from '../personaje.js';
 import { pose, piernasAndando } from '../poses.js';
-import { muestra, TAM, icono } from '../objetos.js';
+import { muestra, tam, icono } from '../objetos.js';
 import { escenaEn, accionEn, letrero, subtitulo, anota } from '../guion.js';
 
 export function crear(D) {
@@ -14,6 +14,7 @@ export function crear(D) {
     x.save(); x.translate(X, Y - ps.dy * s); x.scale(s, s); x.rotate((ps.inclina || 0) * 1.2); x.lineCap = x.lineJoin = 'round'; x.shadowColor = alfa(col, 0.75); x.shadowBlur = 30 * s; x.strokeStyle = x.fillStyle = col; const r = 92, cad = -270, hom = -566, cy = -690, li = (P, w = 40) => { x.lineWidth = w; x.beginPath(); P.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.stroke(); };
     const pi = ps.piernas || [{ x: 0, y: 0 }, { x: 0, y: 0 }]; [-1, 1].forEach((l, i) => { const p = pi[i], px = ps.sueltas ? l * (50 + Math.abs(p.x) * 1.3) : ps.piernas ? p.x * 1.5 : l * 46, py = -p.y * 1.2; li([[l * 8, cad], [(px + l * 10) / 2 + (ps.piernas && !ps.sueltas ? 22 : 0), (cad + py) / 2], [px, py - 18]], 42); });
     li([[0, cad], [0, hom - 20]], 56); for (const [m, l] of [[ps.izq, -1], [ps.der, 1]]) { const S = [l * 26, hom + 44], M = [l * (26 + (m[0] + 40) * 0.95), hom + 44 + m[1] * 0.98], e = [(S[0] + M[0]) / 2 + l * 34, (S[1] + M[1]) / 2 + (m[1] < -40 ? 10 : 22)]; li([S, e, M], 36); }
+    if (ps.sostiene === 'laptop') { const c0 = x.fillStyle; x.fillStyle = A; x.shadowColor = A; x.beginPath(); x.roundRect(-104, hom + 66, 208, 124, 14); x.fill(); x.fillStyle = c0; x.shadowColor = alfa(col, 0.75); li([[-118, hom + 196], [118, hom + 196]], 14); }
     if (ps.sostiene === 'celular') { const c0 = x.fillStyle; x.fillStyle = A; x.shadowColor = A; x.beginPath(); x.roundRect(-34, hom + 84, 68, 112, 12); x.fill(); x.fillStyle = c0; x.shadowColor = alfa(col, 0.75); }
     const mx = (ps.mira || 0) * 18; x.beginPath(); x.arc(mx * 0.5, cy, r, 0, TAU); x.fill();
     // silueta del peinado y accesorio, para que se reconozca
@@ -36,7 +37,7 @@ export function crear(D) {
     // la multitud respira atrás cuando la escena lo pide
     if (e.gente) for (let i = 0; i < 9; i++) { if (i === 4) continue; x.save(); x.globalAlpha = al * 0.42 * tramo(d, 0.2 + i * 0.05, 0.5 + i * 0.05); mono(x, { tipo: 'persona', peinado: ['corto', 'largo', 'chongo', 'puntas', 'afro'][i % 5] }, pose(['quieto', 'saluda', 'habla'][i % 3], t + i, { semilla: i }), 70 + i * 118, Y - 26, 0.40, '#cfd3e4', t); x.restore(); }
     mono(x, personaje, { ...pose(acc, t, { semilla: 1 }), ...(e.con ? { mira: 0.7 } : {}) }, X0 + en, Y, s, BL, t); if (e.con) mono(x, completa(e.con === 'amigo' ? (D.amigo || gente(40)) : e.con), { ...pose(e.con_accion || 'habla', t, { semilla: 2 }), mira: -0.7 }, 790, Y, s, e.con_apagado ? '#6b7187' : BL, t);
-    const p = new Luz(x, marca, { fondo: '#0b0d16' }); p.t = t; if (e.muestra) { const [w, h] = TAM[e.muestra.tipo] || TAM.icono, k = Math.min(470 / w, 640 / h) * (e.muestra.escala || 1), q = pop(d - 0.25), X = 770, Y2 = 930 + Math.sin(t * 1.6) * 8; if (q > 0) { x.save(); x.translate(X, Y2); x.scale(k * q, k * q); muestra(p, e.muestra, Math.max(0, d - 0.25), marca); x.restore(); anota('inserto', X - w * k / 2, Y2 - h * k / 2, w * k, h * k, e.muestra.tipo); } }
+    const p = new Luz(x, marca, { fondo: '#0b0d16' }); p.t = t; if (e.muestra) { const [w, h] = tam(e.muestra), k = Math.min(470 / w, 640 / h) * (e.muestra.escala || 1), q = pop(d - 0.25), X = 770, Y2 = 930 + Math.sin(t * 1.6) * 8; if (q > 0) { x.save(); x.translate(X, Y2); x.scale(k * q, k * q); muestra(p, e.muestra, Math.max(0, d - 0.25), marca); x.restore(); anota('inserto', X - w * k / 2, Y2 - h * k / 2, w * k, h * k, e.muestra.tipo); } }
     if (e.reacciones) ['corazon', 'mensaje', 'seguidor', 'corazon', 'estrella', 'corazon'].forEach((n, i) => { const q = d - 0.45 - i * 0.24; if (q < 0) return; const u = (q % 2.4) / 2.4, l = i % 2 ? 1 : -1; x.save(); x.globalAlpha = al * Math.sin(u * Math.PI); icono(p, n, X0 + l * (230 + (i % 3) * 70) + Math.sin(q * 2 + i) * 18, 1150 - u * 560, 100, A); x.restore(); });
     if (acc === 'celebra' || acc === 'idea') for (let i = 0; i < 16; i++) { const a = -Math.PI * (0.02 + i / 15 * 0.96), r0 = 142 + 14 * Math.sin(t * 7 + i * 1.7), r1 = r0 + 42; x.save(); x.globalAlpha = al * 0.9 * tramo(d, 0.25, 0.5); x.strokeStyle = i % 3 ? BL : A; x.lineWidth = 7; x.lineCap = 'round'; x.shadowColor = x.strokeStyle; x.shadowBlur = 22; const CY = Y - 690 * s; x.beginPath(); x.moveTo(X0 + Math.cos(a) * r0, CY + Math.sin(a) * r0); x.lineTo(X0 + Math.cos(a) * r1, CY + Math.sin(a) * r1); x.stroke(); x.restore(); }
     x.restore();

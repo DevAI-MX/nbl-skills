@@ -6,7 +6,7 @@ import { Tinta } from '../pintores.js';
 import { lugar, CIELOS, FONDO } from '../lugares.js';
 import { dibujaPersonaje, gente, completa, medidas } from '../personaje.js';
 import { pose } from '../poses.js';
-import { muestra, TAM, icono } from '../objetos.js';
+import { muestra, tam, icono } from '../objetos.js';
 import { escenaEn, encuadre, lugaresActores, actorX, accionEn, letrero, subtitulo, INSERTO, ACTOR_Z, anota } from '../guion.js';
 import { confeti } from './mundo.js';
 
@@ -53,7 +53,7 @@ export function crear(D) {
     const piezas = S.piezas.map(z => { const ap = Math.max(1.6, 3.2 - z.z), q = papel(z.w, z.h, z.ligera ? 130 : Math.min(760, 2637 / ap * 1.1), z.techo); s.add(q.g); return { z, q, f: -1 }; });
     const yo = papel(1150, 1420, 880), otro = e.con ? papel(1150, 1420, 800) : null; s.add(yo.g); if (otro) s.add(otro.g);
     const reac = e.reacciones ? ['corazon', 'mensaje', 'seguidor', 'corazon', 'estrella', 'corazon'].map((n, i) => { const q = papel(250, 230, 800); q.pinta(p => { p.rr(-100, -200, 200, 180, 44, '#ffffff'); icono(p, n, 0, -110, 128, A); }); s.add(q.g); return q; }) : [];
-    let ins = null; if (e.muestra) { const [w, h] = TAM[e.muestra.tipo] || TAM.icono, k = Math.min(INSERTO.w / w, INSERTO.h / h) * (e.muestra.escala || 1); ins = { q: papel(w + 60, h + 60, 1000), w, h, k, f: -1 }; s.add(ins.q.g); }
+    let ins = null; if (e.muestra) { const [w, h] = tam(e.muestra), k = Math.min(INSERTO.w / w, INSERTO.h / h) * (e.muestra.escala || 1); ins = { q: papel(w + 60, h + 60, 1000), w, h, k, f: -1 }; s.add(ins.q.g); }
     return { s, S, piezas, yo, otro, reac, ins, nub };
   }
   const bisagra = (g, d) => { g.rotation.x = -Math.PI / 2 * (1 - limita(resorte(d, 9, 0.52), -0.12, 1.12)); };

@@ -226,6 +226,7 @@ function objeto(p, j, m) {
 export function objetoEnMano(p, tipo, der, izq, j) {
   const cx = (der[0] + izq[0]) / 2, cy = (der[1] + izq[1]) / 2;
   if (tipo === 'celular') { p.rr(cx - 44, cy - 92, 88, 150, 18, '#23222b', { caja: [cx - 44, cy - 92, 88, 150] }); p.cir(cx - 22, cy - 68, 10, '#5b6170', { sin: true }); p.cir(cx, cy - 10, 14, p.marca.acento, { sin: true, acento: true, lleno: true, liso: true }); }
+  if (tipo === 'laptop') { p.rr(cx - 136, cy - 128, 272, 162, 16, '#9aa3b5', { caja: [cx - 136, cy - 128, 272, 162] }); p.cir(cx, cy - 56, 22, p.marca.acento, { sin: true, acento: true, lleno: true, liso: true }); p.rr(cx - 156, cy + 26, 312, 26, 12, '#6d7588', { fino: true }); }
   if (tipo === 'caja') { p.rr(cx - 150, cy - 130, 300, 200, 12, '#cf9c62'); p.rr(cx - 30, cy - 130, 60, 200, 0, p.marca.acento, { fino: true, liso: true, acento: true }); }
 }
 

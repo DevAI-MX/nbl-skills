@@ -3,7 +3,7 @@ import { W, H, lienzo, limita, mezcla, suave, sale, tramo, pop, azar, claro, TAU
 import { Plumon } from '../pintores.js';
 import { dibujaPersonaje, gente, completa, medidas } from '../personaje.js';
 import { pose } from '../poses.js';
-import { muestra, TAM, icono } from '../objetos.js';
+import { muestra, tam, icono } from '../objetos.js';
 import { escenaEn, accionEn, letrero, subtitulo, anota } from '../guion.js';
 import { pintaReacciones } from './mundo.js';
 
@@ -25,7 +25,7 @@ export function crear(D) {
     const uno = (q, quien, ac, X, sem, dir) => { q.x.save(); q.x.translate(X, Y); q.x.scale(s, s); const ps = pose(ac, t, { semilla: sem, dir }); if (dir) ps.mira = ps.mira * 0.5 + dir * 0.5; dibujaPersonaje(q, quien, ps); q.x.restore(); const m = medidas(quien); anota('cara', X - m.rx * s, Y + (m.cy - m.ry) * s, m.rx * 2 * s, m.ry * 2 * s, 'cara ' + sem); };
     traza(x, e.accion === 'entra' ? 1 : tramo(d, 0.05, 0.75), c => { const q = new Plumon(c, marca); q.t = t; q.lin(k => { k.moveTo(X0 - 250, Y + 8); k.quadraticCurveTo(X0, Y + 20, X0 + 260, Y + 4); }, '#9aa3ad', 8); uno(q, personaje, acc, X0 + en, 1, con ? 1 : 0); if (con) { q.lin(k => { k.moveTo(530, Y + 10); k.quadraticCurveTo(760, Y + 20, 1010, Y + 4); }, '#9aa3ad', 8); uno(q, con, e.con_accion || 'habla', 775, 2, -1); } });
     garabatos(p, t, e);
-    if (e.muestra) { const [w, h] = TAM[e.muestra.tipo] || TAM.icono, k = Math.min(440 / w, 680 / h) * (e.muestra.escala || 1), X = 790, Y2 = 960; traza(x, tramo(d, 0.45, 1.05), c => { const q = new Plumon(c, marca, { hachura: true }); q.t = t; c.save(); c.translate(X, Y2 + Math.sin(t * 1.6) * 5); c.scale(k, k); muestra(q, e.muestra, Math.max(0, d - 0.55), marca); c.restore(); }); flecha(p, [430, 800], [X - w * k / 2 - 14, 800], sale(tramo(d, 0.95, 1.35)), -100); anota('inserto', X - w * k / 2, Y2 - h * k / 2, w * k, h * k, e.muestra.tipo); }
+    if (e.muestra) { const [w, h] = tam(e.muestra), k = Math.min(440 / w, 680 / h) * (e.muestra.escala || 1), X = 790, Y2 = 960; traza(x, tramo(d, 0.45, 1.05), c => { const q = new Plumon(c, marca, { hachura: true }); q.t = t; c.save(); c.translate(X, Y2 + Math.sin(t * 1.6) * 5); c.scale(k, k); muestra(q, e.muestra, Math.max(0, d - 0.55), marca); c.restore(); }); flecha(p, [430, 800], [X - w * k / 2 - 14, 800], sale(tramo(d, 0.95, 1.35)), -100); anota('inserto', X - w * k / 2, Y2 - h * k / 2, w * k, h * k, e.muestra.tipo); }
     if (e.reacciones) pintaReacciones(p, d, X0, Y - md.alto * s + 60, A);
     if (acc === 'celebra') for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; if (Math.abs(Math.sin(a)) > 0.8) continue; const r = 330 + 24 * Math.sin(t * 9 + i), r2 = r + 70; p.lin([[X0 + Math.cos(a) * r, 860 + Math.sin(a) * r * 1.25], [X0 + Math.cos(a) * r2, 860 + Math.sin(a) * r2 * 1.25]], i % 2 ? A : '#3f7cc4', 12); }
   }

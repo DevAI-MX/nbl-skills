@@ -4,14 +4,14 @@ import { W, H, TAU, lienzo, limita, mezcla, suave, sale, tramo, pop, resorte, az
 import { Pintor } from '../pintores.js';
 import { dibujaPersonaje, medidas } from '../personaje.js';
 import { pose } from '../poses.js';
-import { muestra, TAM, icono } from '../objetos.js';
+import { muestra, tam, icono } from '../objetos.js';
 import { escenaEn, accionEn, letrero, subtitulo, anota } from '../guion.js';
 import { Volumen } from '../pintores.js';
 
 class Limpio extends Pintor { pinta(q, c, o = {}) { const x = this.x; x.fillStyle = c; x.fill(q); } miembro(p, c, w) { this.lin(p, c, w); } }
 export function crear(D) {
   const { marca, L, personaje } = D, A = marca.acento, AT = marca.acentoTexto, papel = marca.claro || '#f4f1ea', tin = '#16151c';
-  const caja = e => { const m = e.muestra; if (!m) return { w: 560, h: 560, r: 280 }; const [w, h] = m.tipo === 'lista' ? [560, 150 + m.puntos.length * 118] : m.tipo === 'tabla' ? [640, 130 + m.filas.length * 104] : TAM[m.tipo] || TAM.icono, k = Math.min(760 / w, 740 / h); return { w: w * k, h: h * k, r: m.tipo === 'celular' ? 60 * k : m.tipo === 'icono' ? 110 : 44, k }; };
+  const caja = e => { const m = e.muestra; if (!m) return { w: 560, h: 560, r: 280 }; const [w, h] = m.tipo === 'lista' ? [560, 150 + m.puntos.length * 118] : m.tipo === 'tabla' ? [640, 130 + m.filas.length * 104] : tam(m), k = Math.min(760 / w, 740 / h); return { w: w * k, h: h * k, r: m.tipo === 'celular' ? 60 * k : m.tipo === 'icono' ? 110 : 44, k }; };
   const Y0 = 985;
   function fondo(x, t) { x.fillStyle = papel; x.fillRect(0, 0, W, H); for (const [i, c, r] of [[0, A, 460], [1, '#ffffff', 560], [2, claro(A, 0.5), 400]]) { const a = t * (0.16 + i * 0.05) + i * 2.1, X = W / 2 + Math.sin(a) * 380, Y = 900 + Math.cos(a * 0.8) * 620, g = x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, alfa(c, i === 1 ? 0.9 : 0.24)); g.addColorStop(1, alfa(c, 0)); x.fillStyle = g; x.fillRect(0, 0, W, H); } x.fillStyle = 'rgba(22,21,28,0.2)'; const dy = (t * 12) % 44; for (let a = 22; a < W; a += 44) for (let b = -22; b < H + 44; b += 44) { x.beginPath(); x.arc(a, b + dy, 2.8, 0, TAU); x.fill(); } }
   function contenido(x, e, t, al) { if (al <= 0) return; const d = t - e.ini, p = new Limpio(x, marca); p.t = t; x.save(); x.globalAlpha = al; const c = caja(e); if (e.muestra) { x.scale(c.k, c.k); muestra(p, e.muestra, Math.max(0, d - 0.3), marca); } else { x.beginPath(); x.arc(0, 0, 268, 0, TAU); x.clip(); x.fillStyle = claro(A, 0.62); x.fillRect(-300, -300, 600, 600); const v = new Volumen(x, marca); v.t = t; x.translate(0, 590); x.scale(0.94, 0.94); dibujaPersonaje(v, personaje, pose(accionEn(e, t), t, { semilla: 1 })); } x.restore(); }

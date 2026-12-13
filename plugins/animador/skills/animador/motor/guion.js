@@ -20,7 +20,9 @@ export function agrupa(pal, max = 3, letras = 17) {
   cierra();
   // un renglón no termina en «de», «que», «la»…: esa palabra pasa al siguiente si se dice de corrido
   for (let i = 0; i < g.length - 1; i++) while (g[i].length > 1 && UNEN.has(limpia(g[i].at(-1).p)) && !/[.!?…,;:]$/.test(g[i].at(-1).p) && g[i + 1][0].ini - g[i].at(-1).fin <= 0.35) g[i + 1].unshift(g[i].pop());
-  for (let i = 0; i < g.length; i++) if (g[i].length > max + 1) { const m = g[i].splice(Math.ceil(g[i].length / 2)); g.splice(i + 1, 0, m); while (g[i].length > 1 && UNEN.has(limpia(g[i].at(-1).p))) g[i + 1].unshift(g[i].pop()); }
+  for (let i = 0; i < g.length - 1; i++) if (g[i].length === 1 && UNEN.has(limpia(g[i][0].p)) && g[i + 1][0].ini - g[i][0].fin <= 0.35) { g[i + 1].unshift(g[i][0]); g.splice(i--, 1); }
+  // si quedó largo se parte cerca de la mitad, donde tampoco termine en conector
+  for (let i = 0; i < g.length; i++) if (g[i].length > max + 1) { const m = g[i].length / 2, c = g[i].map((w, k) => k + 1).filter(k => k < g[i].length && !UNEN.has(limpia(g[i][k - 1].p))).sort((a, b) => Math.abs(a - m) - Math.abs(b - m))[0]; if (c) g.splice(i + 1, 0, g[i].splice(c)); }
   return g.map((q, i) => ({ pal: q, ini: q[0].ini, fin: Math.min(g[i + 1]?.[0].ini ?? 1e9, q.at(-1).fin + 0.45) }));
 }
 export function arma(guion, voz) {
@@ -100,7 +102,7 @@ export function letrero(x, e, t, estilo, marca, { y = 436, ancho = 920 } = {}) {
     if (cl && o.seleccion && !(i && K.has(limpia(l.pal[i - 1].p)))) { let z = i; while (l.pal[z + 1] && K.has(limpia(l.pal[z + 1].p))) z++; const w0 = w; { const w = { w: l.pal[z].x + l.pal[z].w - w0.x }; x.strokeStyle = marca.acento; x.lineWidth = 4; x.fillStyle = marca.acento + '2e'; x.fillRect(-10, -a.s * 0.6, w.w + 20, a.s * 1.18); x.strokeRect(-10, -a.s * 0.6, w.w + 20, a.s * 1.18); x.fillStyle = marca.acento; for (const [p, q] of [[-10, -0.6], [w.w + 10, -0.6], [-10, 0.58], [w.w + 10, 0.58]]) x.fillRect(p - 7, q * a.s - 7, 14, 14); } }
     if (o.contorno) { x.lineJoin = 'round'; x.strokeStyle = o.contorno; x.lineWidth = o.ancho; x.strokeText(w.p, 0, 0); }
     if (o.brilla) { x.shadowColor = cl ? marca.acento : 'rgba(255,253,246,0.55)'; x.shadowBlur = cl ? 34 : 18; }
-    x.fillStyle = cl ? (o.caja === '#fbf8f0' || estilo === 'interfaz' ? marca.acentoTexto : marca.acento) : o.color;
+    x.fillStyle = cl ? (o.caja === '#fbf8f0' || estilo === 'interfaz' ? marca.acentoTexto : marca.acentoVivo || marca.acento) : o.color;
     if (cl && o.cursiva) { const f = `italic 400 ${a.s * 1.16}px ${LETRAS.fina}`; x.font = f; const q = x.measureText(w.p).width; x.save(); x.scale(Math.min(1, w.w / q), 1); x.fillText(w.p, 0, 0); x.restore(); x.font = `${o.peso} ${a.s}px ${o.letra}`; } else x.fillText(w.p, 0, 0);
     if (cl && o.subraya) { const u = sale(tramo(d, 0.35 + n * 0.07, 0.7 + n * 0.07)); x.strokeStyle = marca.acentoTexto; x.lineWidth = 11; x.lineCap = 'round'; x.beginPath(); x.moveTo(0, a.s * 0.52); x.quadraticCurveTo(w.w * 0.5 * u, a.s * 0.60, w.w * u, a.s * 0.50); x.stroke(); }
     x.restore();
@@ -111,6 +113,6 @@ export function subtitulo(x, L, t, estilo, marca, { y = 1456 } = {}) {
   const g = L.subs.find(q => t >= q.ini - 0.03 && t < q.fin); if (!g) return; const oscuro = ['luz', 'objetos'].includes(estilo), claroFondo = ['pizarron', 'interfaz'].includes(estilo), K = new Set((L.escenas.flatMap(e => e.clave || [])).flatMap(s => String(s).split(/\s+/)).map(limpia));
   const fam = marca.letra ? `'Marca', ${LETRAS.base}` : LETRAS.base, a = acomoda(x, g.pal.map(q => q.p.replace(/[.,;:]$/, '')), fam, 900, 72, 900, 1), w = a.lin[0].w; anota('sub', W / 2 - w / 2, y - a.s * 0.6, w, a.s * 1.2, 'subtítulo');
   x.save(); x.font = `900 ${a.s}px ${fam}`; x.textBaseline = 'middle'; x.textAlign = 'left'; x.lineJoin = 'round';
-  a.lin[0].pal.forEach((q, i) => { const ya = t >= g.pal[i].ini - 0.04, cl = K.has(limpia(q.p)), X = W / 2 - w / 2 + q.x; x.globalAlpha = ya ? 1 : claroFondo || oscuro ? 0.32 : 0.0; if (!claroFondo) { x.strokeStyle = 'rgba(14,11,22,0.94)'; x.lineWidth = 15; x.strokeText(q.p, X, y); } x.fillStyle = cl ? (claroFondo ? marca.acentoTexto : marca.acento) : claroFondo ? '#16151c' : '#ffffff'; x.fillText(q.p, X, y); });
+  a.lin[0].pal.forEach((q, i) => { const ya = t >= g.pal[i].ini - 0.04, cl = K.has(limpia(q.p)), X = W / 2 - w / 2 + q.x; x.globalAlpha = ya ? 1 : claroFondo || oscuro ? 0.32 : 0.0; if (!claroFondo) { x.strokeStyle = 'rgba(14,11,22,0.94)'; x.lineWidth = 15; x.strokeText(q.p, X, y); } x.fillStyle = cl ? (claroFondo ? marca.acentoTexto : marca.acentoVivo || marca.acento) : claroFondo ? '#16151c' : '#ffffff'; x.fillText(q.p, X, y); });
   x.restore();
 }

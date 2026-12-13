@@ -3,7 +3,7 @@ import { arma, momentos, CAJAS, limpiaCajas } from './guion.js';
 import { completa, dibujaPersonaje } from './personaje.js';
 import { pose } from './poses.js';
 import { CAMARA } from './objetos.js';
-import { W, H, oscuro, brillo } from './nucleo.js';
+import { W, H, oscuro, claro, brillo } from './nucleo.js';
 
 const out = document.getElementById('salida'), x = out.getContext('2d'), D = window.DATOS;
 const deMarca = r => r.startsWith('/') ? r : '/proyecto/' + r;
@@ -15,6 +15,9 @@ else {
   const marca = { acento: '#f2a71b', ...D.marca }; marca.acentoTexto = brillo(marca.acento) > 0.6 ? oscuro(marca.acento, 0.34) : marca.acento;
   if (marca.letra) { const f = new FontFace('Marca', `url(${deMarca(marca.letra)})`); await f.load(); document.fonts.add(f); }
   if (marca.logo) { const i = new Image(); i.src = deMarca(marca.logo); await i.decode(); marca.logoImg = i; }
+  // un color oscuro se pierde sobre fondo negro: en esos estilos se aclara lo justo
+  if (['luz', 'objetos'].includes(D.guion.estilo)) for (let k = 0; k < 8 && brillo(marca.acento) < 0.46; k++) marca.acento = claro(marca.acento, 0.12);
+  marca.acentoVivo = marca.acento; for (let k = 0; k < 8 && brillo(marca.acentoVivo) < 0.46; k++) marca.acentoVivo = claro(marca.acentoVivo, 0.12);
   const L = arma(D.guion, D.voz), ctx = { marca, L, personaje: completa(D.personaje), amigo: D.amigo && completa(D.amigo), guion: D.guion }, E = D.guion.estilo;
   const mods = { detallado: ['mundo.js', m => m.crearMundo(ctx, 'detallado')], caricatura: ['mundo.js', m => m.crearMundo(ctx, 'caricatura')], pixel: ['mundo.js', m => m.crearPixel(ctx)], papel: ['papel.js', m => m.crear(ctx)], bloques: ['bloques.js', m => m.crear(ctx)], dialogo: ['bloques.js', m => m.crear(ctx)], pizarron: ['pizarron.js', m => m.crear(ctx)], luz: ['luz.js', m => m.crear(ctx)], objetos: ['objetos3.js', m => m.crear(ctx)], interfaz: ['interfaz.js', m => m.crear(ctx)] };
   if (!mods[E]) throw new Error(`No existe el estilo «${E}». Los que hay: ${Object.keys(mods).join(', ')}.`);
