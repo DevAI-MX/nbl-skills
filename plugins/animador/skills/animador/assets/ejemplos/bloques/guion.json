@@ -1,0 +1,62 @@
+{
+ "estilo": "bloques",
+ "escenas": [
+  {
+   "dur": 2.6,
+   "lugar": "tienda",
+   "hora": "dia",
+   "accion": "preocupado",
+   "texto": "Todo me toca a mí",
+   "clave": "Todo"
+  },
+  {
+   "dur": 3,
+   "lugar": "oficina",
+   "hora": "dia",
+   "accion": "idea",
+   "texto": "Haz una lista",
+   "clave": "lista",
+   "muestra": {
+    "tipo": "lista",
+    "titulo": "Lo que se repite",
+    "puntos": [
+     "Contestar dudas",
+     "Mandar precios",
+     "Agendar citas"
+    ],
+    "ritmo": 0.6
+   }
+  },
+  {
+   "dur": 2.8,
+   "lugar": "cafe",
+   "hora": "dia",
+   "accion": "celular",
+   "texto": "Y quítate una cosa",
+   "clave": "una",
+   "muestra": {
+    "tipo": "chat",
+    "titulo": "Citas",
+    "mensajes": [
+     {
+      "de": "ella",
+      "texto": "¿Hay lugar hoy?"
+     },
+     {
+      "de": "yo",
+      "texto": "Sí, a las 5"
+     }
+    ]
+   }
+  },
+  {
+   "dur": 2.6,
+   "lugar": "azotea",
+   "hora": "noche",
+   "accion": "celebra",
+   "texto": "Hoy sales temprano",
+   "clave": "temprano",
+   "reacciones": true
+  }
+ ]
+}

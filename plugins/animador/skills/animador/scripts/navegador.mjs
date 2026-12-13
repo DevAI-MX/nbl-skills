@@ -42,7 +42,7 @@ export async function abrir(datos, { proyecto = '.', archivos = {}, avisa = cons
   if (typeof WebSocket === 'undefined') throw new Error('Tu Node es muy viejo: hace falta la versión 22 o más.');
   const web = await servidor(proyecto, archivos), puerto = web.address().port, perfil = mkdtempSync(join(tmpdir(), 'animador-'));
   const gpu = process.platform === 'win32' ? ['--use-angle=d3d11'] : process.platform === 'darwin' ? ['--use-angle=metal'] : ['--no-sandbox', '--enable-unsafe-swiftshader'];
-  const proc = spawn(exe, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${perfil}`, '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--ignore-gpu-blocklist', '--hide-scrollbars', '--mute-audio', ...gpu, 'about:blank'], { stdio: 'ignore' });
+  const proc = spawn(exe, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${perfil}`, '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--use-mock-keychain', '--password-store=basic', '--disable-sync', '--disable-background-networking', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--ignore-gpu-blocklist', '--hide-scrollbars', '--mute-audio', ...gpu, 'about:blank'], { stdio: 'ignore' });
   const cerrar = async () => { try { proc.kill(); } catch {} web.close(); await espera(300); try { rmSync(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {} };
   try {
     const marca = join(perfil, 'DevToolsActivePort'); let vueltas = 0;
@@ -51,7 +51,7 @@ export async function abrir(datos, { proyecto = '.', archivos = {}, avisa = cons
     let pag; for (let i = 0; i < 50 && !pag; i++) { pag = (await (await fetch(`http://127.0.0.1:${dp}/json`)).json()).find(x => x.type === 'page'); if (!pag) await espera(100); }
     const ws = new WebSocket(pag.webSocketDebuggerUrl); await new Promise((ok, mal) => { ws.onopen = ok; ws.onerror = () => mal(new Error('No pude hablar con el navegador.')); });
     let n = 0; const pend = new Map();
-    const manda = (method, params = {}) => new Promise((ok, mal) => { const id = ++n; pend.set(id, { ok, mal }); ws.send(JSON.stringify({ id, method, params })); });
+    const manda = (method, params = {}) => new Promise((ok, mal) => { const id = ++n; const reloj = setTimeout(() => { pend.delete(id); mal(new Error('El navegador dejó de contestar. Cierra programas pesados y vuelve a intentar.')); }, 60000); pend.set(id, { ok: v => { clearTimeout(reloj); ok(v); }, mal: e => { clearTimeout(reloj); mal(e); } }); ws.send(JSON.stringify({ id, method, params })); });
     const errores = [];
     ws.onmessage = ev => {
       const m = JSON.parse(ev.data);

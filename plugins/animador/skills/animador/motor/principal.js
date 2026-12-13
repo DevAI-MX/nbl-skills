@@ -22,7 +22,7 @@ else {
   if (E !== 'luz') CAMARA.dibuja = (p, t) => { p.x.save(); p.x.translate(0, 470); p.x.scale(0.62, 0.62); dibujaPersonaje(p, ctx.personaje, pose('habla', t, { semilla: 2 })); p.x.restore(); };
   const extra = D.extra ? await import('/proyecto/' + D.extra) : null;
   const pinta = t => {
-    limpiaCajas(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.clearRect(0, 0, W, H); estilo.pinta(x, t, D.opciones || {});
+    limpiaCajas(); x.reset(); estilo.pinta(x, t, D.opciones || {});
     if (extra?.dibuja) extra.dibuja(x, t, { L, marca, personaje: ctx.personaje });
     if (marca.arroba && !D.opciones?.sinTexto) { x.save(); x.font = "700 30px Inter"; x.textAlign = 'center'; const claro = ['pizarron', 'interfaz'].includes(E), yA = E === 'objetos' ? 296 : 1540; x.lineWidth = 6; x.lineJoin = 'round'; x.strokeStyle = claro ? 'rgba(255,255,255,0.7)' : 'rgba(14,11,22,0.55)'; x.strokeText(marca.arroba, W / 2, yA); x.fillStyle = claro ? '#5d5966' : '#ffffff'; x.globalAlpha = 0.9; x.fillText(marca.arroba, W / 2, yA); x.restore(); }
     if (marca.logoImg && !D.opciones?.sinTexto) { const i = marca.logoImg, k = Math.min(150 / i.width, 80 / i.height); x.drawImage(i, 70, 330, i.width * k, i.height * k); }

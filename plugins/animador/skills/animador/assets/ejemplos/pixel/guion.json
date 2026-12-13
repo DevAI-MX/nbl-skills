@@ -1,0 +1,57 @@
+{
+ "estilo": "pixel",
+ "escenas": [
+  {
+   "dur": 2.4,
+   "lugar": "cuarto",
+   "hora": "noche",
+   "accion": "cansado",
+   "texto": "Nivel 1: cero clientes",
+   "clave": "cero"
+  },
+  {
+   "dur": 2.8,
+   "lugar": "oficina",
+   "hora": "dia",
+   "accion": "escribe",
+   "texto": "Mandas 20 mensajes",
+   "clave": "20",
+   "muestra": {
+    "tipo": "contador",
+    "titulo": "mensajes",
+    "a": 20
+   }
+  },
+  {
+   "dur": 2.8,
+   "lugar": "cafe",
+   "hora": "dia",
+   "accion": "celular",
+   "texto": "Uno te contesta",
+   "clave": "Uno",
+   "muestra": {
+    "tipo": "celular",
+    "titulo": "Luis",
+    "mensajes": [
+     {
+      "de": "ella",
+      "texto": "¿Cuánto cuesta?"
+     },
+     {
+      "de": "yo",
+      "texto": "Te cuento"
+     }
+    ]
+   }
+  },
+  {
+   "dur": 2.6,
+   "lugar": "azotea",
+   "hora": "tarde",
+   "accion": "celebra",
+   "texto": "Subiste de nivel",
+   "clave": "nivel",
+   "reacciones": true
+  }
+ ]
+}

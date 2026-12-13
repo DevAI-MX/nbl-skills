@@ -1,0 +1,56 @@
+{
+ "estilo": "objetos",
+ "escenas": [
+  {
+   "dur": 4.4,
+   "fisica": {
+    "forma": "canasta",
+    "cuantos": 40,
+    "entran": 3,
+    "etiquetas": [
+     "mensajes",
+     "ventas"
+    ]
+   },
+   "texto": "Manda más mensajes de los que crees",
+   "clave": "más mensajes"
+  },
+  {
+   "dur": 2.8,
+   "pila": {
+    "cuantos": 11,
+    "textos": [
+     "Pedido"
+    ],
+    "titulo": "pedidos",
+    "vale": 1
+   },
+   "texto": "Se van juntando",
+   "clave": "juntando"
+  },
+  {
+   "dur": 3,
+   "fisica": {
+    "forma": "lluvia",
+    "cuantos": 60,
+    "icono": "moneda",
+    "tam": 52,
+    "contar": true,
+    "etiquetas": [
+     "ganancia"
+    ],
+    "antes": "$",
+    "vale": 350
+   },
+   "texto": "Y un día cae todo junto",
+   "clave": "todo junto"
+  },
+  {
+   "dur": 2.2,
+   "conPersonaje": true,
+   "accion": "orgullo",
+   "texto": "No pares",
+   "clave": "pares"
+  }
+ ]
+}

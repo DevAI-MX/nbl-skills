@@ -1,0 +1,16 @@
+{
+ "nombre": "Profe Nico",
+ "piel": "#e0a47c",
+ "pelo": "#3b2a20",
+ "peinado": "lado",
+ "barba": "bigote",
+ "lentes": "redondos",
+ "ojos": "punto",
+ "ropa": {
+  "prenda": "camisa",
+  "color": "#4f9d8f",
+  "color2": "#f4efe4"
+ },
+ "pantalon": "#6b5a48",
+ "zapatos": "#5a3a22"
+}

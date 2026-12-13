@@ -1,0 +1,52 @@
+{
+ "estilo": "caricatura",
+ "escenas": [
+  {
+   "dur": 2.4,
+   "lugar": "cafe",
+   "hora": "dia",
+   "accion": "entra",
+   "luego": "habla",
+   "texto": "¡Escúchame bien!",
+   "clave": "bien"
+  },
+  {
+   "dur": 2.6,
+   "lugar": "tienda",
+   "hora": "dia",
+   "accion": "duda",
+   "texto": "Vendes barato",
+   "clave": "barato",
+   "muestra": {
+    "tipo": "barras",
+    "titulo": "Ganancia",
+    "datos": [
+     [
+      "Tú",
+      3
+     ],
+     [
+      "Ellos",
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "dur": 2.4,
+   "lugar": "rayos",
+   "accion": "preocupado",
+   "texto": "¡Y terminas perdiendo!",
+   "clave": "perdiendo"
+  },
+  {
+   "dur": 2.6,
+   "lugar": "calle",
+   "hora": "dia",
+   "accion": "celebra",
+   "texto": "Sube tu precio",
+   "clave": "Sube",
+   "reacciones": true
+  }
+ ]
+}

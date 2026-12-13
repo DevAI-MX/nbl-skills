@@ -1,0 +1,44 @@
+{
+ "estilo": "luz",
+ "escenas": [
+  {
+   "dur": 2.6,
+   "accion": "cansado",
+   "texto": "Lo dejaste para mañana",
+   "clave": "mañana"
+  },
+  {
+   "dur": 2.6,
+   "accion": "celular",
+   "texto": "Y mañana hiciste lo mismo",
+   "clave": "lo mismo",
+   "muestra": {
+    "tipo": "celular",
+    "titulo": "Yo",
+    "mensajes": [
+     {
+      "de": "yo",
+      "texto": "Mañana empiezo"
+     },
+     {
+      "de": "yo",
+      "texto": "Ahora sí, mañana"
+     }
+    ]
+   }
+  },
+  {
+   "dur": 2.6,
+   "accion": "corre",
+   "texto": "Haz solo cinco minutos",
+   "clave": "cinco minutos"
+  },
+  {
+   "dur": 2.6,
+   "accion": "celebra",
+   "texto": "Ya empezaste",
+   "clave": "empezaste",
+   "reacciones": true
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 export const SR = 48000;
 const TAU = Math.PI * 2, nota = m => 440 * 2 ** ((m - 69) / 12);
@@ -122,7 +122,7 @@ export function masteriza(p, salida, { lufs = -14, pico = -1 } = {}) {
 }
 export function bandaSonora({ momentos, dur, estilo, guion = {}, audio, carpeta = '.', salida }) {
   const id = [...JSON.stringify(guion.escenas?.map(e => e.texto) || '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7), elegida = guion.musica === undefined ? DE_ESTILO[estilo] : guion.musica;
-  const mus = elegida === 'no' || elegida === false ? null : TEMAS[elegida] ? musica(elegida, dur, { semilla: id }) : leeAudio(join(carpeta, elegida), { dur, repite: true });
+  const mus = elegida === 'no' || elegida === false ? null : TEMAS[elegida] ? musica(elegida, dur, { semilla: id }) : leeAudio(resolve(carpeta, elegida), { dur, repite: true });
   if (mus && !TEMAS[elegida]) for (let i = 0; i < mus.length; i++) mus[i] *= Math.min(1, Math.max(0, (dur - i / SR) / 0.8));
   const fx = guion.efectos === false ? pista(dur) : efectos(momentos, dur, estilo), voz = audio ? leeAudio(audio) : null;
   return { musica: elegida, ...masteriza(mezcla({ mus, fx, voz, dur }), salida) };

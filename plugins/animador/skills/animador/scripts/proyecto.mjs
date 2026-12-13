@@ -67,6 +67,7 @@ export function cargar(ruta) {
   // logo y letra: si viven en la carpeta general se sirven desde ahí con ruta segura dentro del proyecto
   const copia = []; for (const k of ['logo', 'letra']) if (marca[k]) { const q = isAbsolute(marca[k]) ? marca[k] : [join(carpeta, marca[k]), join(casa(), marca[k])].find(existsSync); if (!q || !existsSync(q)) fallas.push(`marca: no encontré el archivo de ${k} «${marca[k]}».`); else copia.push([k, q]); }
   if (g.extra) { const q = resolve(carpeta, g.extra); if (relative(carpeta, q).startsWith('..' + sep) || !existsSync(q)) fallas.push(`No encontré ${g.extra} dentro de la carpeta del video.`); }
+  if (/\.\w{3,4}$/.test(g.musica || '') && !existsSync(resolve(carpeta, g.musica))) fallas.push(`No encontré la música ${g.musica}.`);
   let L = null; if (!fallas.length) try { L = arma(g, voz); } catch (e) { fallas.push(e.message); }
   if (fallas.length) throw new Falla('Hay que corregir esto antes de seguir:\n- ' + fallas.join('\n- '));
   const salida = join(carpeta, 'salida'); mkdirSync(salida, { recursive: true });
