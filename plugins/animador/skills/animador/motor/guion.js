@@ -12,11 +12,15 @@ export function buscaFrase(pal, frase, desde = 0) {
   for (let i = desde; i <= pal.length - f.length; i++) if (f.every((w, k) => limpia(pal[i + k].p) === w)) return i;
   return -1;
 }
+const UNEN = new Set('de del la el los las un una unos unas lo al a en con por para sin sobre entre hacia hasta desde que y e o u ni pero como cuando si porque su sus mi mis tu tus se te me le'.split(' '));
 export function agrupa(pal, max = 3, letras = 17) {
   const g = []; let a = [];
   const cierra = () => { if (a.length) g.push(a); a = []; };
-  pal.forEach((w, i) => { const largo = a.reduce((s, q) => s + q.p.length + 1, 0) + w.p.length; if (a.length && (a.length >= max || largo > letras || w.ini - a.at(-1).fin > 0.35 || /[.!?…]$/.test(a.at(-1).p))) cierra(); a.push(w); });
+  pal.forEach((w, i) => { const largo = a.reduce((s, q) => s + q.p.length + 1, 0) + w.p.length; if (a.length && (a.length >= max || largo > letras || w.ini - a.at(-1).fin > 0.35 || /[.!?…,;:]$/.test(a.at(-1).p))) cierra(); a.push(w); });
   cierra();
+  // un renglón no termina en «de», «que», «la»…: esa palabra pasa al siguiente si se dice de corrido
+  for (let i = 0; i < g.length - 1; i++) while (g[i].length > 1 && UNEN.has(limpia(g[i].at(-1).p)) && !/[.!?…,;:]$/.test(g[i].at(-1).p) && g[i + 1][0].ini - g[i].at(-1).fin <= 0.35) g[i + 1].unshift(g[i].pop());
+  for (let i = 0; i < g.length; i++) if (g[i].length > max + 1) { const m = g[i].splice(Math.ceil(g[i].length / 2)); g.splice(i + 1, 0, m); while (g[i].length > 1 && UNEN.has(limpia(g[i].at(-1).p))) g[i + 1].unshift(g[i].pop()); }
   return g.map((q, i) => ({ pal: q, ini: q[0].ini, fin: Math.min(g[i + 1]?.[0].ini ?? 1e9, q.at(-1).fin + 0.45) }));
 }
 export function arma(guion, voz) {
