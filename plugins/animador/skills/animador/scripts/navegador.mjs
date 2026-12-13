@@ -3,7 +3,7 @@
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
-import { homedir, tmpdir } from 'node:os';
+import { homedir, tmpdir, userInfo } from 'node:os';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -37,12 +37,19 @@ function servidor(proyecto, archivos) {
 }
 const espera = ms => new Promise(r => setTimeout(r, ms));
 
+// Sin llavero: con --use-mock-keychain y --password-store=basic el navegador nunca pide ni toca las contraseñas de la persona.
+export function argumentos(perfil) {
+  const gpu = process.platform === 'win32' ? ['--use-angle=d3d11'] : process.platform === 'darwin' ? ['--use-angle=metal'] : ['--no-sandbox', '--enable-unsafe-swiftshader'];
+  return ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${perfil}`, '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--use-mock-keychain', '--password-store=basic', '--disable-sync', '--disable-background-networking', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--ignore-gpu-blocklist', '--hide-scrollbars', '--mute-audio', ...gpu, 'about:blank'];
+}
+// Aunque el programa corra con otra carpeta personal (las pruebas lo hacen), el navegador recibe la verdadera.
+export function entornoDelNavegador(env = process.env, real = userInfo().homedir) { return { ...env, HOME: real, ...(process.platform === 'win32' ? { USERPROFILE: real } : {}) }; }
+
 export async function abrir(datos, { proyecto = '.', archivos = {}, avisa = console.log } = {}) {
   const exe = buscarNavegador(); if (!exe) throw new Error('No encontré Chrome, Edge ni Brave. Instala uno, o pon su ruta en la variable NAVEGADOR.');
   if (typeof WebSocket === 'undefined') throw new Error('Tu Node es muy viejo: hace falta la versión 22 o más.');
   const web = await servidor(proyecto, archivos), puerto = web.address().port, perfil = mkdtempSync(join(tmpdir(), 'animador-'));
-  const gpu = process.platform === 'win32' ? ['--use-angle=d3d11'] : process.platform === 'darwin' ? ['--use-angle=metal'] : ['--no-sandbox', '--enable-unsafe-swiftshader'];
-  const proc = spawn(exe, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${perfil}`, '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--use-mock-keychain', '--password-store=basic', '--disable-sync', '--disable-background-networking', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--ignore-gpu-blocklist', '--hide-scrollbars', '--mute-audio', ...gpu, 'about:blank'], { stdio: 'ignore' });
+  const proc = spawn(exe, argumentos(perfil), { stdio: 'ignore', env: entornoDelNavegador() });
   const cerrar = async () => { try { proc.kill(); } catch {} web.close(); await espera(300); try { rmSync(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {} };
   try {
     const marca = join(perfil, 'DevToolsActivePort'); let vueltas = 0;

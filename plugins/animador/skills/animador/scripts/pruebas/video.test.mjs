@@ -4,13 +4,14 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, sep } from 'node:path';
-import { abrir, buscarNavegador, candidatos, rutaServida } from '../navegador.mjs';
+import { abrir, argumentos, buscarNavegador, candidatos, entornoDelNavegador, rutaServida } from '../navegador.mjs';
 import { problemas } from '../video.mjs';
 import { editora } from '../entorno.mjs';
 import { ESTILOS } from '../proyecto.mjs';
 
 const puede = buscarNavegador() && typeof WebSocket !== 'undefined' ? false : 'no hay navegador';
 test('busca el navegador en Mac y en Windows', () => { assert.ok(candidatos('darwin', {}, '/Users/x').some(p => p.includes('Google Chrome.app'))); assert.ok(candidatos('win32', { PROGRAMFILES: 'C:\\Program Files', LOCALAPPDATA: 'C:\\L' }, 'C:\\U').some(p => p.includes('msedge.exe'))); assert.equal(candidatos('darwin', { NAVEGADOR: '/mio' }, '/')[0], '/mio'); });
+test('el navegador nunca toca el llavero de la persona', () => { const a = argumentos('/tmp/perfil'); for (const f of ['--use-mock-keychain', '--password-store=basic', '--headless=new', '--user-data-dir=/tmp/perfil']) assert.ok(a.includes(f), `falta ${f}`); assert.equal(entornoDelNavegador({ HOME: '/tmp/otra', X: '1' }, '/Users/real').HOME, '/Users/real'); assert.equal(entornoDelNavegador({ X: '1' }, '/r').X, '1'); });
 test('el servidor local no deja salir de la carpeta', () => { const d = join(tmpdir(), 'x'); assert.equal(rutaServida('/proyecto/%2e%2e/%2e%2e/etc/passwd', d), null); assert.equal(rutaServida('/otra/cosa', d), null); assert.ok(rutaServida('/proyecto/a/b.png', d).endsWith(`a${sep}b.png`)); assert.equal(rutaServida('/marca/logo.png', d), null); assert.equal(rutaServida('/marca/logo.png', d, { logo: '/l.png' }), '/l.png'); });
 test('detecta texto fuera de lugar, letrero sobre la cara y cabeza cortada', () => {
   const cara = { tipo: 'cara', id: 'cara', x: 400, y: 600, w: 280, h: 280 }, let1 = { tipo: 'texto', id: 'letrero', x: 200, y: 350, w: 600, h: 120 }; assert.deepEqual(problemas([cara, let1]), []);
