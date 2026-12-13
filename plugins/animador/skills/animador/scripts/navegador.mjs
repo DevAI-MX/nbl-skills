@@ -19,16 +19,17 @@ export function candidatos(plataforma = process.platform, env = process.env, cas
 }
 export const buscarNavegador = () => candidatos().find(p => existsSync(p));
 
-// /motor/... sale de la skill y /proyecto/... de la carpeta del video; nada fuera de esas dos carpetas.
-export function rutaServida(url, proyecto) {
-  const limpio = decodeURIComponent(url.split('?')[0]), m = limpio.match(/^\/(motor|proyecto)\/(.+)$/);
+// /motor/... sale de la skill, /proyecto/... de la carpeta del video y /marca/... es el logo o la letra de la persona; nada más.
+export function rutaServida(url, proyecto, archivos = {}) {
+  const limpio = decodeURIComponent(url.split('?')[0]), suyo = limpio.match(/^\/marca\/(logo|letra)\b/); if (suyo) return archivos[suyo[1]] || null;
+  const m = limpio.match(/^\/(motor|proyecto)\/(.+)$/);
   if (!m) return null;
   const base = m[1] === 'motor' ? MOTOR : resolve(proyecto), f = resolve(base, normalize(m[2]));
   return f.startsWith(base + sep) ? f : null;
 }
-function servidor(proyecto) {
+function servidor(proyecto, archivos) {
   const s = createServer((q, r) => {
-    const f = rutaServida(q.url, proyecto);
+    const f = rutaServida(q.url, proyecto, archivos);
     if (!f || !existsSync(f) || !statSync(f).isFile()) { r.writeHead(404); return r.end(); }
     r.writeHead(200, { 'content-type': TIPOS[extname(f).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store' }); r.end(readFileSync(f));
   });
@@ -36,10 +37,10 @@ function servidor(proyecto) {
 }
 const espera = ms => new Promise(r => setTimeout(r, ms));
 
-export async function abrir(datos, { proyecto = '.', avisa = console.log } = {}) {
+export async function abrir(datos, { proyecto = '.', archivos = {}, avisa = console.log } = {}) {
   const exe = buscarNavegador(); if (!exe) throw new Error('No encontré Chrome, Edge ni Brave. Instala uno, o pon su ruta en la variable NAVEGADOR.');
   if (typeof WebSocket === 'undefined') throw new Error('Tu Node es muy viejo: hace falta la versión 22 o más.');
-  const web = await servidor(proyecto), puerto = web.address().port, perfil = mkdtempSync(join(tmpdir(), 'animador-'));
+  const web = await servidor(proyecto, archivos), puerto = web.address().port, perfil = mkdtempSync(join(tmpdir(), 'animador-'));
   const gpu = process.platform === 'win32' ? ['--use-angle=d3d11'] : process.platform === 'darwin' ? ['--use-angle=metal'] : ['--no-sandbox', '--enable-unsafe-swiftshader'];
   const proc = spawn(exe, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${perfil}`, '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--ignore-gpu-blocklist', '--hide-scrollbars', '--mute-audio', ...gpu, 'about:blank'], { stdio: 'ignore' });
   const cerrar = async () => { try { proc.kill(); } catch {} web.close(); await espera(300); try { rmSync(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {} };

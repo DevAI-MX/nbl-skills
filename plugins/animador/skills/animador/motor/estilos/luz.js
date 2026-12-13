@@ -14,6 +14,7 @@ export function crear(D) {
     x.save(); x.translate(X, Y - ps.dy * s); x.scale(s, s); x.rotate((ps.inclina || 0) * 1.2); x.lineCap = x.lineJoin = 'round'; x.shadowColor = alfa(col, 0.75); x.shadowBlur = 30 * s; x.strokeStyle = x.fillStyle = col; const r = 92, cad = -270, hom = -566, cy = -690, li = (P, w = 40) => { x.lineWidth = w; x.beginPath(); P.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.stroke(); };
     const pi = ps.piernas || [{ x: 0, y: 0 }, { x: 0, y: 0 }]; [-1, 1].forEach((l, i) => { const p = pi[i], px = ps.sueltas ? l * (50 + Math.abs(p.x) * 1.3) : ps.piernas ? p.x * 1.5 : l * 46, py = -p.y * 1.2; li([[l * 8, cad], [(px + l * 10) / 2 + (ps.piernas && !ps.sueltas ? 22 : 0), (cad + py) / 2], [px, py - 18]], 42); });
     li([[0, cad], [0, hom - 20]], 56); for (const [m, l] of [[ps.izq, -1], [ps.der, 1]]) { const S = [l * 26, hom + 44], M = [l * (26 + (m[0] + 40) * 0.95), hom + 44 + m[1] * 0.98], e = [(S[0] + M[0]) / 2 + l * 34, (S[1] + M[1]) / 2 + (m[1] < -40 ? 10 : 22)]; li([S, e, M], 36); }
+    if (ps.sostiene === 'celular') { const c0 = x.fillStyle; x.fillStyle = A; x.shadowColor = A; x.beginPath(); x.roundRect(-34, hom + 84, 68, 112, 12); x.fill(); x.fillStyle = c0; x.shadowColor = alfa(col, 0.75); }
     const mx = (ps.mira || 0) * 18; x.beginPath(); x.arc(mx * 0.5, cy, r, 0, TAU); x.fill();
     // silueta del peinado y accesorio, para que se reconozca
     const k = j.peinado; if (j.tipo === 'animal') { for (const l of [-1, 1]) { x.beginPath(); if (j.especie === 'conejo') x.ellipse(l * 40, cy - 150, 24, 78, l * 0.15, 0, TAU); else if (['oso', 'perro', 'buho'].includes(j.especie)) x.arc(l * 72, cy - 66, 36, 0, TAU); else { x.moveTo(l * 88, cy - 30); x.lineTo(l * 92, cy - 150); x.lineTo(l * 20, cy - 86); } x.fill(); } }
@@ -25,7 +26,7 @@ export function crear(D) {
     x.restore(); anota('cara', X - r * s, Y + (cy - r) * s, r * 2 * s, r * 2 * s, 'cara');
   }
   function fondo(x, t, e) {
-    const c = [['#05070f', '#101a3a'], ['#0a0704', '#2a1d0c'], ['#04090a', '#0a2a2a'], ['#0a0510', '#24103c']][e.tono ?? e.i % 4]; x.fillStyle = c[0]; x.fillRect(0, 0, W, H); const X = W / 2 + Math.sin(t * 0.4) * 120, g = x.createRadialGradient(X, 930, 40, X, 930, 900); g.addColorStop(0, c[1]); g.addColorStop(1, alfa(c[1], 0)); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const c = [['#05070f', '#101a3a'], ['#0d0606', '#3a1712'], ['#04090a', '#0a2a2a'], ['#0a0510', '#24103c']][e.tono ?? e.i % 4]; x.fillStyle = c[0]; x.fillRect(0, 0, W, H); const X = W / 2 + Math.sin(t * 0.4) * 120, g = x.createRadialGradient(X, 930, 40, X, 930, 900); g.addColorStop(0, c[1]); g.addColorStop(1, alfa(c[1], 0)); x.fillStyle = g; x.fillRect(0, 0, W, H);
     for (let i = 0; i < 46; i++) { const px = (azar(i) * W + Math.sin(t * 0.3 + i) * 70 + W) % W, py = (azar(i + 9) * H - t * (18 + azar(i + 4) * 40) + H * 4) % H; x.fillStyle = `rgba(255,250,235,${0.08 + 0.16 * Math.abs(Math.sin(t * 1.4 + i))})`; x.beginPath(); x.arc(px, py, 1.6 + azar(i + 2) * 3.4, 0, TAU); x.fill(); }
   }
   const linea = (x, a, b, y, k) => { if (k <= 0) return; x.save(); x.strokeStyle = alfa(BL, 0.5); x.lineWidth = 5; x.shadowColor = BL; x.shadowBlur = 16; const m = (a + b) / 2; x.beginPath(); x.moveTo(mezcla(m, a, k), y); x.lineTo(mezcla(m, b, k), y); x.stroke(); x.restore(); };

@@ -54,12 +54,14 @@ function mensajes(p, lista, t, A, ancho, alto, tam = 36) {
   });
   x.restore();
 }
+// quién sale en la pantalla cuando el celular está grabando; lo pone principal.js
+export const CAMARA = { dibuja: null };
 const DIB = {
   icono(p, m, t, A) { const k = 1 + 0.04 * Math.sin(t * 4); icono(p, m.icono || 'estrella', 0, 0, 340 * k, m.color || A, Math.sin(t * 2.2) * 0.06); },
   celular(p, m, t, A) {
     const w = 440, h = 800, x = p.x; p.rr(-w / 2, -h / 2, w, h, 60, '#23212b', {}); p.rr(-w / 2 + 20, -h / 2 + 22, w - 40, h - 44, 44, '#faf8f3', { sin: true, liso: true, sinRaya: true }); p.rr(-60, -h / 2 + 36, 120, 26, 13, '#23212b', S);
     if (m.mensajes) { p.txt(m.titulo || 'Cliente', 0, -h / 2 + 106, 34, '#24222c', { max: 340 }); p.lin([[-180, -h / 2 + 138], [180, -h / 2 + 138]], '#dcd8ce', 4); x.save(); x.translate(0, 70); mensajes(p, m.mensajes, t, A, 372, 590, 31); x.restore(); return; }
-    if (m.estado === 'grabar') { p.rr(-176, -316, 352, 520, 24, claro(A, 0.55), { sin: true, liso: true, sinRaya: true }); p.cir(0, -90, 74, '#8a5a3b', { fino: true }); p.rr(-100, -10, 200, 214, 60, '#4d5a78', { fino: true }); const on = Math.floor(t * 2.4) % 2; p.cir(-140, -280, 15, on ? '#ff3b30' : '#f7b3ae', S); p.txt('REC', -80, -278, 34, '#24222c', { peso: 900 }); p.cir(0, 290, 54, '#ffffff', { fino: true }); p.cir(0, 290, 34 + on * 4, '#ff3b30', S); return; }
+    if (m.estado === 'grabar') { p.rr(-176, -316, 352, 520, 24, claro(A, 0.55), { sin: true, liso: true, sinRaya: true }); if (CAMARA.dibuja) { x.save(); x.beginPath(); x.roundRect(-176, -316, 352, 520, 24); x.clip(); CAMARA.dibuja(p, t); x.restore(); } else { p.cir(0, -90, 74, '#8a5a3b', { fino: true }); p.rr(-100, -10, 200, 214, 60, '#4d5a78', { fino: true }); } const on = Math.floor(t * 2.4) % 2; p.cir(-140, -280, 15, on ? '#ff3b30' : '#f7b3ae', S); p.txt('REC', -80, -278, 34, '#24222c', { peso: 900 }); p.cir(0, 290, 54, '#ffffff', { fino: true }); p.cir(0, 290, 34 + on * 4, '#ff3b30', S); return; }
     if (m.estado === 'publicar') {
       const sube = tramo(t, 1.0, 2.1), listo = t > 2.15; p.rr(-176, -316, 352, 440, 24, claro(A, 0.45), { sin: true, liso: true, sinRaya: true }); icono(p, listo ? 'palomita' : 'estrella', 0, -100, 200 * (listo ? pop(t - 2.15) : 1), A);
       if (t < 1.0) { const k = t > 0.8 ? 0.92 : 1; p.rr(-150 * k, 180, 300 * k, 108, 54, A, { acento: true }); p.txt(m.boton || 'PUBLICAR', 0, 236, 46 * k, contraste(A), { peso: 900, max: 250 }); }
@@ -76,9 +78,9 @@ const DIB = {
   },
   contador(p, m, t, A) { const v = mezcla(m.de || 0, m.a ?? 100, sale(tramo(t, 0.35, m.tarda || 2.2))); p.rr(-280, -180, 560, 360, 40, '#ffffff', { sinRaya: true }); p.txt(m.titulo || '', 0, -104, 40, '#5d5966', { max: 490, peso: 700 }); p.txt(formatea(m, v), 0, 14, 138, p.fondo ? A : oscuro(A, p.hachura ? 0.25 : 0.12), { peso: 900, max: 480 }); p.rr(-220, 110, 440, 22, 11, '#e8e3d8', { sin: true, liso: true }); p.rr(-220, 110, Math.max(22, 440 * sale(tramo(t, 0.35, m.tarda || 2.2))), 22, 11, A, { ...S, acento: true }); },
   barras(p, m, t, A) {
-    const D = m.datos, max = Math.max(...D.map(d => d.valor)), w = 560, H = 270; p.rr(-280, -260, w, 520, 40, '#ffffff', { sinRaya: true }); p.txt(m.titulo || '', 0, -204, 42, '#24222c', { peso: 900, max: 490 });
+    const D = m.datos.map(d => Array.isArray(d) ? { nombre: d[0], valor: d[1] } : d), max = Math.max(...D.map(d => d.valor)), w = 560, H = 270; p.rr(-280, -260, w, 520, 40, '#ffffff', { sinRaya: true }); p.txt(m.titulo || '', 0, -204, 42, '#24222c', { peso: 900, max: 490 });
     const a = 470 / D.length; D.forEach((d, i) => { const k = sale(tramo(t, 0.4 + i * 0.28, 1.2 + i * 0.28)), h = Math.max(10, H * d.valor / max * k), x = -235 + i * a, ult = i === D.length - 1; p.rr(x + 10, 160 - h, a - 20, h, 12, ult ? A : '#b9b5c2', { acento: ult, fino: true }); p.txt(formatea(m, d.valor * k), x + a / 2, 160 - h - 30, 34, '#24222c', { peso: 900, max: a }); p.txt(d.nombre, x + a / 2, 204, 30, '#5d5966', { max: a - 6, peso: 700 }); });
   },
-  nota(p, m, t, A) { const L = parte(p, m.texto || '', 54, 440), k = tramo(t, 0.3, 0.3 + String(m.texto).length * 0.035), tot = String(m.texto).length; p.rr(-260, -210, 520, 420, 14, '#ffe88a', {}); p.rr(-70, -240, 140, 54, 4, '#f4efe0', { fino: true }); let v = Math.floor(tot * k); L.forEach((l, i) => { const s = l.slice(0, Math.max(0, v)); v -= l.length + 1; p.txt(s, -220, (i - (L.length - 1) / 2) * 70, 54, '#2b2833', { a: 'left', peso: 700 }); }); },
+  nota(p, m, t, A) { const L = parte(p, m.texto || '', 54, 440), k = tramo(t, 0.3, 0.3 + Math.min(String(m.texto).length * 0.035, (m.dura || 9) * 0.6)), tot = String(m.texto).length; p.rr(-260, -210, 520, 420, 14, '#ffe88a', {}); p.rr(-70, -240, 140, 54, 4, '#f4efe0', { fino: true }); let v = Math.floor(tot * k); L.forEach((l, i) => { const s = l.slice(0, Math.max(0, v)); v -= l.length + 1; p.txt(s, -220, (i - (L.length - 1) / 2) * 70, 54, '#2b2833', { a: 'left', peso: 700 }); }); },
   tabla(p, m, t, A) { const F = m.filas, h = 130 + F.length * 104; p.rr(-320, -h / 2, 640, h, 34, '#ffffff', { sinRaya: true }); p.txt(m.columnas[0], -165, -h / 2 + 62, 40, '#c9443a', { peso: 900, max: 270 }); p.txt(m.columnas[1], 160, -h / 2 + 62, 40, '#2c8a4a', { peso: 900, max: 270 }); p.lin([[0, -h / 2 + 30], [0, h / 2 - 30]], '#ddd8cd', 5); F.forEach((f, i) => { const y = -h / 2 + 166 + i * 104, a = 0.4 + i * 0.9; if (t > a) p.txt(f[0], -165, y, 36, '#5d5966', { max: 280, peso: 700 }); if (t > a + 0.4) p.txt(f[1], 160, y, 38, '#24222c', { max: 280, peso: 900 }); }); },
 };

@@ -22,8 +22,9 @@ export const completa = p => ({ ...BASE, ...p, proporciones: { ...BASE.proporcio
 // Gente de fondo: distinta según la semilla, para que el mundo no se repita.
 export function gente(i) {
   const e = (l, k) => l[Math.floor(azar(i * 7.7 + k) * l.length)];
-  return completa({ piel: e(['#f1c7a1', '#e0a47c', '#c98a5e', '#8d5a3b', '#f5d2b5', '#6b4430'], 1), pelo: e(['#2a1c18', '#5a3a22', '#8a5a34', '#b9b2a8', '#14110f', '#a8482a'], 2), peinado: e(OPCIONES.peinado, 3), barba: e(['', '', '', 'completa', 'bigote'], 4), lentes: e(['', '', '', 'redondos'], 5),
-    ropa: { prenda: e(['playera', 'sudadera', 'camisa', 'vestido', 'saco'], 6), color: e(['#3f7cc4', '#e8a33a', '#5aa06a', '#c4564f', '#7b5ea7', '#2f8f8f', '#d9739b', '#6d6a64'], 7), color2: '#f4efe4' }, pantalon: e(['#34343b', '#3f4f6e', '#6b5a48', '#4d3a5c'], 8), zapatos: e(['#f4efe4', '#2b2b30', '#a3483a'], 9), proporciones: { cabeza: 0.92 + azar(i) * 0.14, ancho: 0.9 + azar(i + 1) * 0.22, piernas: 0.95 + azar(i + 2) * 0.2 } });
+  const v = e(['playera', 'sudadera', 'camisa', 'vestido', 'saco'], 6);
+  return completa({ piel: e(['#f1c7a1', '#e0a47c', '#c98a5e', '#8d5a3b', '#f5d2b5', '#6b4430'], 1), pelo: e(['#2a1c18', '#5a3a22', '#8a5a34', '#b9b2a8', '#14110f', '#a8482a'], 2), peinado: e(OPCIONES.peinado, 3), barba: v === 'vestido' ? '' : e(['', '', '', 'completa', 'bigote'], 4), lentes: e(['', '', '', 'redondos'], 5),
+    ropa: { prenda: v, color: e(['#3f7cc4', '#e8a33a', '#5aa06a', '#c4564f', '#7b5ea7', '#2f8f8f', '#d9739b', '#6d6a64'], 7), color2: '#f4efe4' }, pantalon: e(['#34343b', '#3f4f6e', '#6b5a48', '#4d3a5c'], 8), zapatos: e(['#f4efe4', '#2b2b30', '#a3483a'], 9), proporciones: { cabeza: 0.92 + azar(i) * 0.14, ancho: 0.9 + azar(i + 1) * 0.22, piernas: 0.95 + azar(i + 2) * 0.2 } });
 }
 
 export function medidas(p) {

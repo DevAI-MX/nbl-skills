@@ -51,10 +51,10 @@ export const LETRAS = {
   gorda: "'Lilita One', sans-serif", mono: "'IBM Plex Mono', monospace", fina: "'Instrument Serif', serif",
 };
 // Acomoda palabras en renglones que caben en `ancho`; baja el tamaño hasta que quepan en `renglones`.
-export function acomoda(x, palabras, fuente, peso, tam, ancho, renglones = 2) {
+export function acomoda(x, palabras, fuente, peso, tam, ancho, renglones = 2, aire = 1) {
   for (let s = tam; s > 18; s -= 2) {
     x.font = `${peso} ${s}px ${fuente}`;
-    const esp = x.measureText(' ').width, lin = [[]]; let w = 0, cabe = true;
+    const esp = x.measureText(' ').width * aire, lin = [[]]; let w = 0, cabe = true;
     for (const p of palabras) {
       const a = x.measureText(p).width; if (a > ancho) { cabe = false; break; }
       if (w && w + esp + a > ancho) { lin.push([]); w = 0; }

@@ -3,6 +3,7 @@ import { W, H, FOCAL, limita, mezcla, suave, tramo, limpia, acomoda, sale, pop, 
 
 export function palabrasDeVoz(voz) {
   if (!voz) return [];
+  if (Array.isArray(voz)) return voz.map(([p, ini, fin]) => ({ p: String(p).trim(), ini: +ini, fin: +fin }));
   const l = voz.palabras || (voz.segments || voz.segmentos || []).flatMap(s => s.words || s.palabras || []);
   return l.map(w => ({ p: String(w.p ?? w.word ?? w.palabra ?? '').trim(), ini: +(w.ini ?? w.start ?? w.inicio), fin: +(w.fin ?? w.end) })).filter(w => w.p && Number.isFinite(w.ini));
 }
@@ -23,9 +24,10 @@ export function arma(guion, voz) {
   let t = 0, i0 = 0; const E = [];
   esc.forEach((e, i) => {
     if (pal.length && e.cuando) { const k = buscaFrase(pal, e.cuando, i0); if (k < 0) throw new Error(`La frase «${e.cuando}» de la escena ${i + 1} no está en la voz (o está antes que la escena anterior).`); i0 = k; t = i === 0 ? 0 : Math.max(0, pal[k].ini - 0.08); if (E.length) E.at(-1).fin = t; }
-    E.push({ ...e, i, ini: t }); t += e.dur ?? 3; E.at(-1).fin = t;
+    E.push({ ...e, i, ini: t, ...(e.muestra?.tipo === 'nota' ? { muestra: { dura: e.dur ?? 3, ...e.muestra } } : {}) }); t += e.dur ?? 3; E.at(-1).fin = t;
   });
   const dur = guion.dur ?? (pal.length ? Math.max(pal.at(-1).fin + 0.7, E.at(-1).ini + 1) : t); E.at(-1).fin = dur;
+  E.at(-1).ultima = true;
   E.forEach((e, i) => { if (e.fin - e.ini < 0.4) throw new Error(`La escena ${i + 1} dura menos de 0.4 s.`); });
   return { escenas: E, dur, subs: guion.subtitulos === false ? [] : agrupa(pal), conVoz: pal.length > 0 };
 }
@@ -47,6 +49,9 @@ export const INSERTO = { x: 792, y: 936, w: 410, h: 680 };
 // ---------- cajas para la revisión automática ----------
 export const CAJAS = []; export const limpiaCajas = () => { CAJAS.length = 0; }; export const anota = (tipo, x, y, w, h, id = '') => CAJAS.push({ tipo, x, y, w, h, id });
 
+// cada cuánto cae una bola en las escenas con física: lo usan el dibujo y el sonido
+export const ritmoFisica = e => e.fisica.ritmo || Math.min(0.09, ((e.fin - e.ini) * 0.62) / Math.min(e.fisica.cuantos || 40, 120));
+
 // ---------- momentos que suenan ----------
 export function momentos(L, extra = []) {
   const M = [];
@@ -57,6 +62,8 @@ export function momentos(L, extra = []) {
       if (m.tipo === 'contador') pon(d + 0.4, 'cuenta'); if (m.tipo === 'barras') m.datos.forEach((_, k) => pon(d + 0.4 + k * 0.28, 'sube'));
       if (m.mensajes) m.mensajes.forEach((q, k) => pon(d + (q.en ?? 0.35 + k * 0.95), q.de === 'yo' ? 'manda' : 'recibe'));
       if (m.estado === 'publicar') { pon(d + 0.85, 'clic'); pon(d + 2.15, 'logro'); } if (m.estado === 'pago') pon(d + 0.6, 'moneda'); if (m.estado === 'grabar') pon(d + 0.5, 'clic'); if (m.tipo === 'nota') pon(d + 0.3, 'teclea'); if (m.tipo === 'tabla') m.filas.forEach((_, k) => { pon(d + 0.4 + k * 0.9, 'mal'); pon(d + 0.8 + k * 0.9, 'bien'); }); }
+    if (e.fisica) { const n = Math.min(e.fisica.cuantos || 40, 120), c = ritmoFisica(e), b = e.fisica.entran ?? 3, canasta = e.fisica.forma === 'canasta'; let u = -1; for (let k = 0; k < n; k++) { const q = d + 0.15 + k * c + (canasta ? 1.15 : 0.5); if (q - u > 0.15 && q < e.fin - 0.1) { M.push([q, 'rebote']); u = q; } } if (canasta) for (let k = 0; k < b; k++) { const q = d + 0.15 + Math.floor((k + 0.7) * n / b) * c + 0.95; if (q < e.fin - 0.1) M.push([q, 'encesta']); } }
+    if (e.pila) for (let k = 0; k < (e.pila.cuantos || 12); k++) { const q = d + 0.44 + k * (e.pila.ritmo || 0.13); if (q < e.fin - 0.1) M.push([q, 'apila']); }
     if (['celebra'].includes(e.accion) || e.luego === 'celebra') M.push([e.ini + (e.accion === 'celebra' ? 0.15 : (e.cambia ?? (e.fin - e.ini) * 0.55)), 'logro']);
     if (e.accion === 'idea') M.push([e.ini + 0.3, 'idea']); if (e.accion === 'preocupado') M.push([e.ini + 0.15, 'susto']); if (e.reacciones) for (let k = 0; k < 6; k++) M.push([e.ini + 0.45 + k * 0.24, 'burbuja']);
   });
@@ -78,15 +85,15 @@ export const ESTILO_TEXTO = {
 const oscuroAcento = a => { const n = parseInt(a.slice(1), 16), l = 0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255); return l > 150 ? '#17151c' : '#ffffff'; };
 export function letrero(x, e, t, estilo, marca, { y = 436, ancho = 920 } = {}) {
   if (!e.texto) return; const o = { ...ESTILO_TEXTO[estilo] }, d = t - e.ini - 0.15, dS = e.fin - t; if (marca.letra && o.letra === LETRAS.base) o.letra = `'Marca', ${LETRAS.base}`; if (d < 0) return;
-  const K = claves(e), pal = (o.mayus ? String(e.texto).toUpperCase() : String(e.texto)).split(/\s+/), a = acomoda(x, pal, o.letra, o.peso, o.tam, ancho - 80, e.texto.length > 34 ? 3 : 2), lh = a.s * 1.22, hT = a.lin.length * lh, wT = Math.max(...a.lin.map(l => l.w)), es = pop(d);
+  const K = claves(e), pal = (o.mayus ? String(e.texto).toUpperCase() : String(e.texto)).split(/\s+/), a = acomoda(x, pal, o.letra, o.peso, o.tam, ancho - 80, e.texto.length > 34 ? 3 : 2, o.contorno ? 1.75 : 1.15), lh = a.s * 1.22, hT = a.lin.length * lh, wT = Math.max(...a.lin.map(l => l.w)), es = pop(d);
   const y0 = y - hT / 2; anota('texto', W / 2 - wT / 2 - (o.caja ? 40 : 0), y0 - (o.caja ? 18 : 0), wT + (o.caja ? 80 : 0), hT + (o.caja ? 36 : 0), 'letrero');
-  x.save(); x.globalAlpha = limita(dS / 0.12); x.textAlign = 'left'; x.textBaseline = 'middle'; x.translate(W / 2, y); if (o.gira) x.rotate(o.gira * (e.i % 2 ? -1 : 1));
+  x.save(); x.globalAlpha = e.ultima ? 1 : limita(dS / 0.12); x.textAlign = 'left'; x.textBaseline = 'middle'; x.translate(W / 2, y); if (o.gira) x.rotate(o.gira * (e.i % 2 ? -1 : 1));
   if (o.caja) { x.save(); x.scale(0.7 + 0.3 * es, 0.7 + 0.3 * es); x.beginPath(); x.roundRect(-wT / 2 - 40, -hT / 2 - 18, wT + 80, hT + 36, Math.min(o.radio, hT / 2 + 18)); if (o.sombra) { x.shadowColor = 'rgba(20,10,30,0.45)'; x.shadowBlur = 22; x.shadowOffsetY = 12; } x.fillStyle = o.caja; x.fill(); x.restore(); }
   let n = 0; x.font = `${o.peso} ${a.s}px ${o.letra}`;
-  a.lin.forEach((l, r) => l.pal.forEach(w => {
-    const k = pop(d - 0.05 - n++ * 0.07); if (k <= 0) return; const cl = K.has(limpia(w.p)), X = -l.w / 2 + w.x, Y = -hT / 2 + lh * (r + 0.5) + a.s * 0.03; x.save(); x.translate(X + w.w / 2, Y); x.scale(k, k); x.translate(-w.w / 2, 0);
+  a.lin.forEach((l, r) => l.pal.forEach((w, i) => {
+    const k = Math.min(1.07, pop(d - 0.05 - n++ * 0.07)); if (k <= 0) return; const cl = K.has(limpia(w.p)), X = -l.w / 2 + w.x, Y = -hT / 2 + lh * (r + 0.5) + a.s * 0.03; x.save(); x.translate(X + w.w / 2, Y); x.scale(k, k); x.translate(-w.w / 2, 0);
     if (cl && o.pastilla) { x.fillStyle = marca.acento; x.beginPath(); x.roundRect(-13, -a.s * 0.55, w.w + 26, a.s * 1.06, 18); x.fill(); x.fillStyle = oscuroAcento(marca.acento); x.fillText(w.p, 0, 0); x.restore(); return; }
-    if (cl && o.seleccion) { x.strokeStyle = marca.acento; x.lineWidth = 4; x.fillStyle = marca.acento + '2e'; x.fillRect(-10, -a.s * 0.6, w.w + 20, a.s * 1.18); x.strokeRect(-10, -a.s * 0.6, w.w + 20, a.s * 1.18); x.fillStyle = marca.acento; for (const [p, q] of [[-10, -0.6], [w.w + 10, -0.6], [-10, 0.58], [w.w + 10, 0.58]]) x.fillRect(p - 7, q * a.s - 7, 14, 14); }
+    if (cl && o.seleccion && !(i && K.has(limpia(l.pal[i - 1].p)))) { let z = i; while (l.pal[z + 1] && K.has(limpia(l.pal[z + 1].p))) z++; const w0 = w; { const w = { w: l.pal[z].x + l.pal[z].w - w0.x }; x.strokeStyle = marca.acento; x.lineWidth = 4; x.fillStyle = marca.acento + '2e'; x.fillRect(-10, -a.s * 0.6, w.w + 20, a.s * 1.18); x.strokeRect(-10, -a.s * 0.6, w.w + 20, a.s * 1.18); x.fillStyle = marca.acento; for (const [p, q] of [[-10, -0.6], [w.w + 10, -0.6], [-10, 0.58], [w.w + 10, 0.58]]) x.fillRect(p - 7, q * a.s - 7, 14, 14); } }
     if (o.contorno) { x.lineJoin = 'round'; x.strokeStyle = o.contorno; x.lineWidth = o.ancho; x.strokeText(w.p, 0, 0); }
     if (o.brilla) { x.shadowColor = cl ? marca.acento : 'rgba(255,253,246,0.55)'; x.shadowBlur = cl ? 34 : 18; }
     x.fillStyle = cl ? (o.caja === '#fbf8f0' || estilo === 'interfaz' ? marca.acentoTexto : marca.acento) : o.color;
