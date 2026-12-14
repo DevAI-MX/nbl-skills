@@ -25,6 +25,22 @@ música, en 4 estilos, con el personaje propio de cada persona y la misma calida
 5. **Calidad igualita** a la de los videos de Abrahán, con todos los loops de revisión dentro de la skill (ver «Los
    loops de calidad»).
 
+## Lo que se agregó en la llamada de Q&A con la comunidad (12-dic-2026)
+
+6. **Onboarding de clonación de voz en ElevenLabs.** La skill le ayuda a cada persona a clonar su voz, por la API o por
+   la web de ElevenLabs, y con esa voz narra los videos. Así, quien solo trae su guion en texto también sale con su
+   voz. La clave de ElevenLabs la pone cada quien y nunca se guarda en archivos ni en git.
+7. **Más estilos y reglas de cohesión.** Hay que dejar abierta la puerta a sumar estilos, y escribir reglas para que
+   cada video se sienta una sola pieza: un mismo estilo de principio a fin, el personaje igual en todas las escenas y
+   la narración guiando lo que se ve.
+8. **Guion con loops abiertos.** Un animado sin gancho no sirve. La skill revisa el guion antes de animar y pide esta
+   estructura:
+   - gancho que abre la curiosidad;
+   - supergancho que «lee la mente», en texto, en imagen y en sonido;
+   - reenganche con un cambio de formato (pizarrón, pantalla partida o una pantalla grabada);
+   - cuerpo, sin soltar la respuesta completa al principio: lo mejor se guarda para el final;
+   - reenganche final que deja una duda abierta y empuja a seguir la cuenta.
+
 ## Datos que pide la skill
 
 **Obligatorios:**
