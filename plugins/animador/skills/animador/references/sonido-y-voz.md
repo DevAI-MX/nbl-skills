@@ -31,7 +31,7 @@ La cuenta, el plan y el gasto son de la persona. Elegir o clonar la voz, el mode
 - **Camino B, conector oficial** de ElevenLabs, sin manejar llaves. Si no lo tiene, en Claude Code se instala con la [guía de ElevenLabs](https://github.com/elevenlabs/plugin/blob/main/INSTALL.md) y ella aprueba el acceso en su navegador.
   1. Escribe el texto en `voz.txt` y corre `voz estimar`.
   2. La voz sale de `creative_list_voices`; nunca inventes el id.
-  3. **El conector genera 4 versiones si no le dices otra cosa, y las cuatro se cobran.** Pide siempre `generations_count: 1`.
+  3. **El conector genera varias versiones si no le dices otra cosa, y todas se cobran.** Pide siempre `generations_count: 1`.
   4. Pide primero el precio con `estimate_only: true`, díselo y **espera el sí**. Después llama a `creative_generate_speech` una sola vez: si tarda, consulta el estado; volver a llamarla cobra otra vez.
   5. Guarda el audio como `voz.mp3` en la carpeta y corre `voz escuchar`.
 

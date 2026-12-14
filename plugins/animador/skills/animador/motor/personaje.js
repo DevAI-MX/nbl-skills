@@ -6,11 +6,11 @@ export const OPCIONES = {
   tipo: ['persona', 'animal', 'robot', 'objeto'],
   especie: ['gato', 'perro', 'zorro', 'oso', 'conejo', 'ajolote', 'buho'],
   objeto: ['taza', 'foco', 'libro', 'maceta', 'moneda', 'caja', 'nube'],
-  peinado: ['corto', 'copete', 'lado', 'puntas', 'rizado', 'afro', 'largo', 'ondulado', 'bob', 'chongo', 'coleta', 'trenzas', 'rapado', 'calvo'],
+  peinado: ['corto', 'copete', 'lado', 'puntas', 'rizado', 'afro', 'largo', 'ondulado', 'bob', 'chongo', 'coleta', 'trenzas', 'rapado', 'calvo', 'cortina'],
   prenda: ['playera', 'sudadera', 'camisa', 'saco', 'overol', 'vestido', 'bata'],
   barba: ['', 'completa', 'candado', 'bigote'], lentes: ['', 'redondos', 'cuadrados', 'sol'],
   accesorio: ['', 'gorra', 'gorro', 'sombrero', 'audifonos', 'moño', 'bufanda', 'diadema'],
-  ojos: ['punto', 'grandes', 'rasgo'], detalle: ['', 'franja', 'estrella', 'corazon', 'rayo', 'inicial'],
+  ojos: ['punto', 'grandes', 'rasgo'], detalle: ['', 'franja', 'estrella', 'corazon', 'rayo', 'inicial', 'sol'],
 };
 export const BASE = {
   nombre: 'Personaje', tipo: 'persona', especie: 'gato', objeto: 'taza', proporciones: { cabeza: 1, ancho: 1, piernas: 1 },
@@ -93,12 +93,15 @@ function torso(p, j, m, ps) {
   if (!robot && ['playera', 'vestido', 'sudadera', 'overol'].includes(P)) { const cc = P === 'overol' ? c2 : c; p.fig(q => { q.ellipse(0, top + 4, 50, 22, 0, 0, Math.PI); q.closePath(); }, j.tipo === 'animal' ? j.piel : oscuro(j.piel, 0.08), { sin: true, liso: true }); p.lin(q => q.ellipse(0, top + 4, 52, 24, 0, 0.1, Math.PI - 0.1), oscuro(cc, 0.22), 9); }
   if (P === 'camisa' && !robot) for (const s of [-1, 1]) p.pol([[s * 6, top + 30], [s * 62, top + 22], [s * 52, top - 20], [s * 20, top - 10]], claro(c, 0.25), { fino: true, liso: true });
 }
+// Sol de rayos finos, de -1 a 1: lo usan la playera en 2D y la de los muñecos 3D.
+export const SOL = Array.from({ length: 36 }, (_, i) => { const a = i * Math.PI / 18 - Math.PI / 2, r = i % 2 ? 0.56 : 1; return [Math.cos(a) * r, Math.sin(a) * r]; });
 function detalle(p, j, top, w) {
   const d = j.ropa.detalle, c = j.ropa.color2, o = { sin: true, liso: true, lleno: true, acento: true }, y = top + 138;
   if (d === 'franja') p.rr(-w - 10, y - 26, w * 2 + 20, 46, 0, c, o);
   else if (d === 'corazon') p.fig(q => { q.moveTo(0, y + 34); q.bezierCurveTo(-62, y - 8, -34, y - 52, 0, y - 22); q.bezierCurveTo(34, y - 52, 62, y - 8, 0, y + 34); }, c, o);
   else if (d === 'estrella') p.pol(Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5 - Math.PI / 2, r = i % 2 ? 18 : 42; return [Math.cos(a) * r, y + Math.sin(a) * r]; }), c, o);
   else if (d === 'rayo') p.pol([[10, y - 48], [-32, y + 8], [-4, y + 8], [-12, y + 46], [32, y - 12], [4, y - 12]], c, o);
+  else if (d === 'sol') p.pol(SOL.map(([a, b]) => [a * 54, y + b * 42]), c, o);
   else if (d === 'inicial') p.txt((j.nombre || 'A')[0].toUpperCase(), 0, y, 92, c, { peso: 900 });
 }
 
@@ -158,6 +161,16 @@ function peloFrente(p, j, m) {
   if (k === 'afro') return gorro(q => { q.moveTo(-rx - 6, cy - 6); q.bezierCurveTo(-rx - 10, cy - ry * 1.5, rx + 10, cy - ry * 1.5, rx + 6, cy - 6); q.bezierCurveTo(rx * 0.8, cy - ry * 0.62, -rx * 0.8, cy - ry * 0.62, -rx - 6, cy - 6); q.closePath(); }, { sin: !p.fondo, liso: true });
   if (k === 'rizado') { rizos(p, 0, cy - ry * 0.10, rx * 0.92, ry * 0.94, Math.PI * 1.0, TAU, 8, 50, c); p.fig(q => q.ellipse(0, cy - ry * 0.56, rx * 0.82, ry * 0.40, 0, 0, TAU), c, { sin: true, liso: !p.raya, caja: [-rx, cy - ry, rx * 2, ry] }); if (!p.fondo) for (let i = 0; i < 6; i++) p.lin(q => q.arc(-rx * 0.7 + i * rx * 0.28, cy - ry * (0.74 + 0.1 * Math.sin(i * 2)), 20, 0.3, 3.6), claro(c, 0.2), 7); return; }
   if (k === 'puntas') return gorro(q => { q.moveTo(-rx - 8, cy + 8); const n = 7; for (let i = 0; i <= n; i++) { const a = Math.PI + (i / n) * Math.PI, a2 = Math.PI + ((i + 0.5) / n) * Math.PI; q.lineTo(Math.cos(a) * (rx + 4), cy + Math.sin(a) * (ry + 2)); if (i < n) q.lineTo(Math.cos(a2) * (rx + 46) + 12, cy + Math.sin(a2) * (ry + 52)); } q.lineTo(rx + 8, cy + 8); q.lineTo(rx * 0.72, cy - ry * 0.36); q.lineTo(rx * 0.42, cy - ry * 0.16); q.lineTo(rx * 0.16, cy - ry * 0.44); q.lineTo(-rx * 0.16, cy - ry * 0.18); q.lineTo(-rx * 0.46, cy - ry * 0.44); q.lineTo(-rx * 0.74, cy - ry * 0.2); q.closePath(); });
+  if (k === 'cortina') {   // partido en medio, cae a los lados y tapa parte de las orejas
+    gorro(q => {
+      q.moveTo(0, cy - ry * 1.10); q.bezierCurveTo(rx * 0.34, cy - ry * 1.42, rx * 1.22, cy - ry * 1.16, rx * 1.16, cy - ry * 0.26); q.bezierCurveTo(rx * 1.14, cy - ry * 0.04, rx * 1.18, cy + ry * 0.08, rx * 1.28, cy + ry * 0.16);
+      q.bezierCurveTo(rx * 1.08, cy + ry * 0.26, rx * 0.90, cy + ry * 0.10, rx * 0.84, cy - ry * 0.14); q.bezierCurveTo(rx * 0.70, cy - ry * 0.46, rx * 0.34, cy - ry * 0.66, 0, cy - ry * 0.84);
+      q.bezierCurveTo(-rx * 0.34, cy - ry * 0.66, -rx * 0.70, cy - ry * 0.46, -rx * 0.84, cy - ry * 0.14); q.bezierCurveTo(-rx * 0.90, cy + ry * 0.10, -rx * 1.08, cy + ry * 0.26, -rx * 1.28, cy + ry * 0.16);
+      q.bezierCurveTo(-rx * 1.18, cy + ry * 0.08, -rx * 1.14, cy - ry * 0.04, -rx * 1.16, cy - ry * 0.26); q.bezierCurveTo(-rx * 1.22, cy - ry * 1.16, -rx * 0.34, cy - ry * 1.42, 0, cy - ry * 1.10); q.closePath();
+    }, { caja: [-rx * 1.3, cy - ry * 1.4, rx * 2.6, ry * 1.8] });
+    if (!p.fondo) { p.lin([[0, cy - ry * 1.08], [0, cy - ry * 0.86]], oscuro(c, 0.4), 7); for (const s of [-1, 1]) p.lin(q => { q.moveTo(s * rx * 0.22, cy - ry * 1.0); q.bezierCurveTo(s * rx * 0.62, cy - ry * 0.94, s * rx * 0.94, cy - ry * 0.62, s * rx * 0.98, cy - ry * 0.18); }, claro(c, 0.2), 9); }
+    return;
+  }
   const casco = (frente, extra = 30) => gorro(q => { q.moveTo(-rx - 8, cy + 14); q.bezierCurveTo(-rx - 26, cy - ry * 1.46 - extra, rx + 26, cy - ry * 1.46 - extra, rx + 8, cy + 14); frente(q); q.closePath(); });
   if (k === 'lado') casco(q => { q.quadraticCurveTo(rx * 0.86, cy - ry * 0.34, rx * 0.46, cy - ry * 0.50); q.quadraticCurveTo(-rx * 0.2, cy - ry * 0.30, -rx * 0.74, cy - ry * 0.06); q.quadraticCurveTo(-rx * 0.94, cy - ry * 0.1, -rx - 8, cy + 14); }, 40);
   else if (k === 'copete') { casco(q => { q.quadraticCurveTo(rx * 0.9, cy - ry * 0.4, rx * 0.6, cy - ry * 0.56); q.quadraticCurveTo(0, cy - ry * 0.70, -rx * 0.6, cy - ry * 0.56); q.quadraticCurveTo(-rx * 0.9, cy - ry * 0.4, -rx - 8, cy + 14); }, 24); p.fig(q => { q.moveTo(-rx * 0.66, cy - ry * 0.62); q.bezierCurveTo(-rx * 0.8, cy - ry * 1.42, rx * 0.5, cy - ry * 1.56, rx * 0.8, cy - ry * 1.02); q.bezierCurveTo(rx * 0.62, cy - ry * 0.6, 0, cy - ry * 0.56, -rx * 0.66, cy - ry * 0.62); }, c, { caja: [-rx * 0.7, cy - ry * 1.5, rx * 1.5, ry] }); if (!p.fondo) p.lin(q => { q.moveTo(-rx * 0.36, cy - ry * 0.80); q.quadraticCurveTo(0, cy - ry * 1.18, rx * 0.5, cy - ry * 1.06); }, claro(c, 0.2), 9); }

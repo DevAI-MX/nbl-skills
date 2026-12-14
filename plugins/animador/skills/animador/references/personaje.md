@@ -26,7 +26,7 @@ No tiene que ser una persona: animal, robot u objeto con cara funcionan muy bien
 }
 ```
 - `tipo`: `persona`, `animal` (con `especie`), `robot` u `objeto` (con `objeto`). En animal, robot y objeto, `piel` es el color principal y `pelo` el segundo.
-- `ropa.color2` es la playera de abajo, el cuello o el dibujo (`detalle`: franja, estrella, corazon, rayo, inicial).
+- `ropa.color2` es la playera de abajo, el cuello o el dibujo (`detalle`: franja, estrella, corazon, rayo, inicial, sol).
 - `proporciones` van de 0.7 a 1.4. Niño o tierno: cabeza 1.15 y piernas 0.8. Más adulto: cabeza 0.88 y piernas 1.2.
 - Todo lo que no pongas toma un valor normal.
 
