@@ -17,6 +17,20 @@ export const BASE = {
   piel: '#d99a6c', pelo: '#2a1c18', peinado: 'corto', barba: '', lentes: '', pecas: false, ojos: 'punto', color_ojos: '#3a2a22',
   ropa: { prenda: 'playera', color: '#3f7cc4', color2: '#f4efe4', detalle: '' }, pantalon: '#2f3550', zapatos: '#f4efe4', accesorio: '', color_accesorio: '#e0a33a',
 };
+// Cada estilo acomoda al mismo personaje a su manera: proporciones y ojos. No cambia colores ni rasgos.
+const MOLDES = {
+  caricatura: { cabeza: 1.24, piernas: 0.76, ancho: 1.08, ojos: 'grandes' },
+  pixel: { cabeza: 1.3, piernas: 0.7, ancho: 1.1 },
+  detallado: { cabeza: 0.86, piernas: 1.22, ancho: 0.94 },
+  papel: { cabeza: 1.1, piernas: 0.9 },
+  pizarron: { cabeza: 1.12, piernas: 0.88 },
+  interfaz: { cabeza: 1.16, piernas: 0.86 },
+};
+export function alEstilo(j, estilo) {
+  const m = MOLDES[estilo]; if (!m || !j) return j;
+  const q = j.proporciones, r = (a, b) => Math.min(1.7, Math.max(0.6, a * (b || 1)));
+  return { ...j, ojos: m.ojos && j.ojos === 'punto' && j.tipo !== 'objeto' ? m.ojos : j.ojos, proporciones: { cabeza: r(q.cabeza, m.cabeza), piernas: r(q.piernas, m.piernas), ancho: r(q.ancho, m.ancho) } };
+}
 export const completa = p => ({ ...BASE, ...p, proporciones: { ...BASE.proporciones, ...(p.proporciones || {}) }, ropa: { ...BASE.ropa, ...(p.ropa || {}) } });
 
 // Gente de fondo: distinta según la semilla, para que el mundo no se repita.
@@ -161,14 +175,11 @@ function peloFrente(p, j, m) {
   if (k === 'afro') return gorro(q => { q.moveTo(-rx - 6, cy - 6); q.bezierCurveTo(-rx - 10, cy - ry * 1.5, rx + 10, cy - ry * 1.5, rx + 6, cy - 6); q.bezierCurveTo(rx * 0.8, cy - ry * 0.62, -rx * 0.8, cy - ry * 0.62, -rx - 6, cy - 6); q.closePath(); }, { sin: !p.fondo, liso: true });
   if (k === 'rizado') { rizos(p, 0, cy - ry * 0.10, rx * 0.92, ry * 0.94, Math.PI * 1.0, TAU, 8, 50, c); p.fig(q => q.ellipse(0, cy - ry * 0.56, rx * 0.82, ry * 0.40, 0, 0, TAU), c, { sin: true, liso: !p.raya, caja: [-rx, cy - ry, rx * 2, ry] }); if (!p.fondo) for (let i = 0; i < 6; i++) p.lin(q => q.arc(-rx * 0.7 + i * rx * 0.28, cy - ry * (0.74 + 0.1 * Math.sin(i * 2)), 20, 0.3, 3.6), claro(c, 0.2), 7); return; }
   if (k === 'puntas') return gorro(q => { q.moveTo(-rx - 8, cy + 8); const n = 7; for (let i = 0; i <= n; i++) { const a = Math.PI + (i / n) * Math.PI, a2 = Math.PI + ((i + 0.5) / n) * Math.PI; q.lineTo(Math.cos(a) * (rx + 4), cy + Math.sin(a) * (ry + 2)); if (i < n) q.lineTo(Math.cos(a2) * (rx + 46) + 12, cy + Math.sin(a2) * (ry + 52)); } q.lineTo(rx + 8, cy + 8); q.lineTo(rx * 0.72, cy - ry * 0.36); q.lineTo(rx * 0.42, cy - ry * 0.16); q.lineTo(rx * 0.16, cy - ry * 0.44); q.lineTo(-rx * 0.16, cy - ry * 0.18); q.lineTo(-rx * 0.46, cy - ry * 0.44); q.lineTo(-rx * 0.74, cy - ry * 0.2); q.closePath(); });
-  if (k === 'cortina') {   // partido en medio, cae a los lados y tapa parte de las orejas
-    gorro(q => {
-      q.moveTo(0, cy - ry * 1.10); q.bezierCurveTo(rx * 0.34, cy - ry * 1.42, rx * 1.22, cy - ry * 1.16, rx * 1.16, cy - ry * 0.26); q.bezierCurveTo(rx * 1.14, cy - ry * 0.04, rx * 1.18, cy + ry * 0.08, rx * 1.28, cy + ry * 0.16);
-      q.bezierCurveTo(rx * 1.08, cy + ry * 0.26, rx * 0.90, cy + ry * 0.10, rx * 0.84, cy - ry * 0.14); q.bezierCurveTo(rx * 0.70, cy - ry * 0.46, rx * 0.34, cy - ry * 0.66, 0, cy - ry * 0.84);
-      q.bezierCurveTo(-rx * 0.34, cy - ry * 0.66, -rx * 0.70, cy - ry * 0.46, -rx * 0.84, cy - ry * 0.14); q.bezierCurveTo(-rx * 0.90, cy + ry * 0.10, -rx * 1.08, cy + ry * 0.26, -rx * 1.28, cy + ry * 0.16);
-      q.bezierCurveTo(-rx * 1.18, cy + ry * 0.08, -rx * 1.14, cy - ry * 0.04, -rx * 1.16, cy - ry * 0.26); q.bezierCurveTo(-rx * 1.22, cy - ry * 1.16, -rx * 0.34, cy - ry * 1.42, 0, cy - ry * 1.10); q.closePath();
-    }, { caja: [-rx * 1.3, cy - ry * 1.4, rx * 2.6, ry * 1.8] });
-    if (!p.fondo) { p.lin([[0, cy - ry * 1.08], [0, cy - ry * 0.86]], oscuro(c, 0.4), 7); for (const s of [-1, 1]) p.lin(q => { q.moveTo(s * rx * 0.22, cy - ry * 1.0); q.bezierCurveTo(s * rx * 0.62, cy - ry * 0.94, s * rx * 0.94, cy - ry * 0.62, s * rx * 0.98, cy - ry * 0.18); }, claro(c, 0.2), 9); }
+  if (k === 'cortina') {   // partido en medio: volumen arriba, dos mechones que se abren hacia los lados y puntas a la altura de la oreja
+    const lado = (q, s) => { q.bezierCurveTo(s * rx * 0.52, cy - ry * 1.52, s * rx * 1.22, cy - ry * 1.34, s * rx * 1.15, cy - ry * 0.44); q.bezierCurveTo(s * rx * 1.12, cy - ry * 0.18, s * rx * 1.15, cy - ry * 0.02, s * rx * 1.25, cy + ry * 0.07);
+      q.bezierCurveTo(s * rx * 1.04, cy + ry * 0.09, s * rx * 0.92, cy - ry * 0.02, s * rx * 0.88, cy - ry * 0.24); q.bezierCurveTo(s * rx * 0.80, cy - ry * 0.56, s * rx * 0.40, cy - ry * 0.64, s * rx * 0.07, cy - ry * 0.88); q.lineTo(0, cy - ry * 0.82); };
+    gorro(q => { q.moveTo(0, cy - ry * 1.14); lado(q, 1); q.lineTo(0, cy - ry * 1.14); lado(q, -1); q.closePath(); }, { caja: [-rx * 1.25, cy - ry * 1.45, rx * 2.5, ry * 1.55] });
+    if (!p.fondo) { p.lin([[0, cy - ry * 1.12], [0, cy - ry * 0.86]], oscuro(c, 0.4), 7); for (const s of [-1, 1]) { p.lin(q => { q.moveTo(s * rx * 0.16, cy - ry * 1.04); q.bezierCurveTo(s * rx * 0.66, cy - ry * 1.08, s * rx * 1.0, cy - ry * 0.78, s * rx * 1.02, cy - ry * 0.26); }, claro(c, 0.22), 9); p.lin(q => { q.moveTo(s * rx * 0.30, cy - ry * 0.86); q.quadraticCurveTo(s * rx * 0.78, cy - ry * 0.78, s * rx * 0.96, cy - ry * 0.40); }, oscuro(c, 0.35), 6); } }
     return;
   }
   const casco = (frente, extra = 30) => gorro(q => { q.moveTo(-rx - 8, cy + 14); q.bezierCurveTo(-rx - 26, cy - ry * 1.46 - extra, rx + 26, cy - ry * 1.46 - extra, rx + 8, cy + 14); frente(q); q.closePath(); });
