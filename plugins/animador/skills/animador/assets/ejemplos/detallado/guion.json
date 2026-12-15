@@ -1,0 +1,61 @@
+{
+ "estilo": "detallado",
+ "escenas": [
+  {
+   "dur": 2.8,
+   "lugar": "oficina",
+   "hora": "tarde",
+   "accion": "entra",
+   "luego": "duda",
+   "texto": "¿Y si doy clases en línea?",
+   "clave": "en línea"
+  },
+  {
+   "dur": 3,
+   "lugar": "cuarto",
+   "hora": "dia",
+   "accion": "habla",
+   "texto": "Graba una clase corta",
+   "clave": "una",
+   "muestra": {
+    "tipo": "celular",
+    "estado": "grabar"
+   }
+  },
+  {
+   "dur": 3,
+   "lugar": "azotea",
+   "hora": "tarde",
+   "accion": "senala",
+   "texto": "Y súbela hoy mismo",
+   "clave": "hoy",
+   "muestra": {
+    "tipo": "barras",
+    "titulo": "Alumnos",
+    "datos": [
+     [
+      "Ene",
+      4
+     ],
+     [
+      "Feb",
+      11
+     ],
+     [
+      "Mar",
+      26
+     ]
+    ]
+   }
+  },
+  {
+   "dur": 2.6,
+   "lugar": "calle",
+   "hora": "dia",
+   "accion": "orgullo",
+   "texto": "Ya tienes alumnos",
+   "clave": "alumnos",
+   "reacciones": true
+  }
+ ]
+}

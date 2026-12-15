@@ -1,0 +1,52 @@
+{
+ "estilo": "interfaz",
+ "escenas": [
+  {
+   "dur": 2.2,
+   "accion": "saluda",
+   "texto": "De una idea a un cobro",
+   "clave": "cobro"
+  },
+  {
+   "dur": 2.6,
+   "accion": "escribe",
+   "muestra": {
+    "tipo": "nota",
+    "titulo": "Idea",
+    "texto": "Enseñar a cuidar plantas en un departamento"
+   },
+   "texto": "La escribes",
+   "clave": "escribes"
+  },
+  {
+   "dur": 2.4,
+   "accion": "habla",
+   "muestra": {
+    "tipo": "celular",
+    "estado": "grabar"
+   },
+   "texto": "La grabas",
+   "clave": "grabas"
+  },
+  {
+   "dur": 2.8,
+   "accion": "celular",
+   "muestra": {
+    "tipo": "celular",
+    "estado": "publicar"
+   },
+   "texto": "La publicas",
+   "clave": "publicas"
+  },
+  {
+   "dur": 2.6,
+   "accion": "celebra",
+   "muestra": {
+    "tipo": "celular",
+    "estado": "pago"
+   },
+   "texto": "Y te pagan",
+   "clave": "pagan"
+  }
+ ]
+}

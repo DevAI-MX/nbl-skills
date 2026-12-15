@@ -200,6 +200,7 @@ Después de esta skill: «Hazme un anuncio UGC de mi oferta con esta voz» (`ugc
 | Investigar con datos qué funciona en Instagram o en anuncios de Meta | `investigador-contenido` |
 | Hacer un carrusel de Instagram | `constructor-carruseles` |
 | Editar un reel o un short ya grabado | `editor-dopaminico` |
+| Hacer un video animado con su propio personaje, sin salir a cámara | `animador` |
 | Generar una voz con IA en ElevenLabs | `elevenlabs-expert` |
 | Generar imagen o video con IA en Higgsfield | `higgsfield-expert` |
 | Hacer un anuncio UGC completo con IA, de la idea al video | `ugc-ad-pipeline` |

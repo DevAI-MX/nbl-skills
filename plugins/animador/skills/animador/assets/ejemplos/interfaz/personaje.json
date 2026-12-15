@@ -1,0 +1,17 @@
+{
+ "nombre": "Vale",
+ "piel": "#8d5a3b",
+ "pelo": "#1d1512",
+ "peinado": "ondulado",
+ "ojos": "grandes",
+ "ropa": {
+  "prenda": "playera",
+  "color": "#ffffff",
+  "color2": "#2f6bff",
+  "detalle": "corazon"
+ },
+ "pantalon": "#2f6bff",
+ "zapatos": "#ffffff",
+ "accesorio": "audifonos",
+ "color_accesorio": "#2f6bff"
+}

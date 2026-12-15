@@ -1,0 +1,12 @@
+{
+ "nombre": "Sam",
+ "piel": "#f1c7a1",
+ "pelo": "#2a1c18",
+ "peinado": "corto",
+ "accesorio": "gorro",
+ "color_accesorio": "#4fd1a5",
+ "ropa": {
+  "prenda": "sudadera",
+  "color": "#4fd1a5"
+ }
+}

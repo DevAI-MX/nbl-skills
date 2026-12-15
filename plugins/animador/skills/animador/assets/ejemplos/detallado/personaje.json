@@ -1,0 +1,17 @@
+{
+ "nombre": "Maestra Lía",
+ "piel": "#e0a47c",
+ "pelo": "#b9b2a8",
+ "peinado": "chongo",
+ "lentes": "cuadrados",
+ "ojos": "rasgo",
+ "ropa": {
+  "prenda": "saco",
+  "color": "#7b4fa3",
+  "color2": "#fbe9c8"
+ },
+ "pantalon": "#3a3350",
+ "zapatos": "#8c3b52",
+ "accesorio": "bufanda",
+ "color_accesorio": "#f0a63a"
+}

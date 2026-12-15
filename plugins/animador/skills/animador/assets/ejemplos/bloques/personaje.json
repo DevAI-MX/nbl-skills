@@ -1,0 +1,14 @@
+{
+ "nombre": "Tuerca",
+ "tipo": "robot",
+ "piel": "#7fd1d6",
+ "pelo": "#2b5d77",
+ "ropa": {
+  "prenda": "playera",
+  "color": "#f3f0e8",
+  "color2": "#ff7a45",
+  "detalle": "estrella"
+ },
+ "pantalon": "#2b5d77",
+ "zapatos": "#ff7a45"
+}

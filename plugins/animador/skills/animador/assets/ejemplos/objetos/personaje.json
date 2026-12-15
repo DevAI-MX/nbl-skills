@@ -1,0 +1,15 @@
+{
+ "nombre": "Zuri",
+ "tipo": "animal",
+ "especie": "zorro",
+ "piel": "#e98a3c",
+ "pelo": "#f7ead6",
+ "ropa": {
+  "prenda": "sudadera",
+  "color": "#2d4a8a",
+  "color2": "#f7c52b",
+  "detalle": "franja"
+ },
+ "pantalon": "#26304e",
+ "zapatos": "#f7ead6"
+}

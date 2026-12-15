@@ -29,13 +29,13 @@ Si te pierdes, pregúntale a la skill `bienvenida` «¿qué sigue?».
 **¿Las quieres todas?** En Claude Code:
 
 ```bash
-claude plugin marketplace add DevAI-MX/nbl-skills; claude plugin install constructor-carruseles@nbl-skills; claude plugin install editor-dopaminico@nbl-skills; claude plugin install elevenlabs-expert@nbl-skills; claude plugin install higgsfield-expert@nbl-skills; claude plugin install investigador-contenido@nbl-skills; claude plugin install narrativa-de-marca@nbl-skills; claude plugin install optimizador-bio-ig@nbl-skills; claude plugin install ugc-ad-pipeline@nbl-skills; claude plugin install gsap-skills@nbl-skills; claude plugin install impeccable@nbl-skills; claude plugin install ui-ux-pro-max@nbl-skills; claude plugin install design-taste-frontend@nbl-skills; claude plugin install web-design-guidelines@nbl-skills; claude plugin install building-components@nbl-skills; claude plugin install shadcn-ui@nbl-skills; claude plugin install seo-audit@nbl-skills; claude plugin install deep-research@nbl-skills; claude plugin install n8n-mcp-skills@nbl-skills
+claude plugin marketplace add DevAI-MX/nbl-skills; claude plugin install animador@nbl-skills; claude plugin install constructor-carruseles@nbl-skills; claude plugin install editor-dopaminico@nbl-skills; claude plugin install elevenlabs-expert@nbl-skills; claude plugin install higgsfield-expert@nbl-skills; claude plugin install investigador-contenido@nbl-skills; claude plugin install narrativa-de-marca@nbl-skills; claude plugin install optimizador-bio-ig@nbl-skills; claude plugin install ugc-ad-pipeline@nbl-skills; claude plugin install gsap-skills@nbl-skills; claude plugin install impeccable@nbl-skills; claude plugin install ui-ux-pro-max@nbl-skills; claude plugin install design-taste-frontend@nbl-skills; claude plugin install web-design-guidelines@nbl-skills; claude plugin install building-components@nbl-skills; claude plugin install shadcn-ui@nbl-skills; claude plugin install seo-audit@nbl-skills; claude plugin install deep-research@nbl-skills; claude plugin install n8n-mcp-skills@nbl-skills
 ```
 
 En Codex, las nuestras (las de otros autores van con su frase):
 
 ```bash
-codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add constructor-carruseles@nbl-skills; codex plugin add editor-dopaminico@nbl-skills; codex plugin add elevenlabs-expert@nbl-skills; codex plugin add higgsfield-expert@nbl-skills; codex plugin add investigador-contenido@nbl-skills; codex plugin add narrativa-de-marca@nbl-skills; codex plugin add optimizador-bio-ig@nbl-skills; codex plugin add ugc-ad-pipeline@nbl-skills
+codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add animador@nbl-skills; codex plugin add constructor-carruseles@nbl-skills; codex plugin add editor-dopaminico@nbl-skills; codex plugin add elevenlabs-expert@nbl-skills; codex plugin add higgsfield-expert@nbl-skills; codex plugin add investigador-contenido@nbl-skills; codex plugin add narrativa-de-marca@nbl-skills; codex plugin add optimizador-bio-ig@nbl-skills; codex plugin add ugc-ad-pipeline@nbl-skills
 ```
 
 ## Automatización con n8n
@@ -443,6 +443,46 @@ claude plugin marketplace add DevAI-MX/nbl-skills; claude plugin install seo-aud
 Creada por [Corey Haines](https://github.com/coreyhaines31/marketingskills) · licencia MIT · se instala desde el repo de su autor, así te llegan sus mejoras
 
 ## Video y anuncios con IA
+
+### `animador`
+
+Hace videos verticales animados dibujados 100 % por código, con tu propio personaje y tus colores: diez estilos para elegir viendo, con texto o tu voz, música hecha por código y revisión antes de entregar. No gasta créditos.
+
+Pégale esto a **Claude Code**:
+
+```
+Instala la skill `animador` de Nomad Business Lab en mi Claude Code. Hazlo tú con tu herramienta de comandos (Bash o PowerShell, los comandos son los mismos); no me pidas que abra una terminal. Corre `claude plugin marketplace add DevAI-MX/nbl-skills` (si ya está dado de alta, sigue) y luego `claude plugin install animador@nbl-skills`, y compruébalo con `claude plugin list`. Si `claude` no se reconoce o abre la app de escritorio (pasa en Windows cuando solo está la app), ofréceme instalar Claude Code; con mi sí, en Windows corre `irm https://claude.ai/install.ps1 | iex` en PowerShell y repite los comandos (si aún no se reconoce, usa `$env:USERPROFILE\.local\bin\claude.exe`). Si no quiero instalarlo o no se puede, instala la skill desde su ZIP: bájalo de https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/animador.zip y descomprímelo en `~/.claude/skills/` (en Windows, `$env:USERPROFILE\.claude\skills`, con `Invoke-WebRequest` y `Expand-Archive -Force`); comprueba que quedó `animador/SKILL.md` y avísame que así no le llegan las mejoras solas. Si no puedes correr comandos, dime que baje ese ZIP y lo suba en Configuración → Capacidades → Skills. Si quedó como plugin, dime cómo prender la actualización automática de `nbl-skills` (en /plugin → Marketplaces). Cuando quede, lee su `ONBOARDING.md` (si no trae, su `SKILL.md`) en la carpeta donde se instaló y preséntamela: qué hace, tres cosas que te puedo pedir y qué programas necesita. Revisa cuáles me faltan y no instales nada más sin mi sí. Al final crea el archivo vacío `~/.skills-bienvenida/animador` para que no se presente otra vez.
+```
+
+O esto a **Codex**:
+
+```
+$skill-installer Instala la skill de https://github.com/DevAI-MX/nbl-skills/tree/main/plugins/animador/skills/animador con el nombre `animador`. Cuando quede, lee su `ONBOARDING.md` (si no trae, su `SKILL.md`) en la carpeta donde se instaló y preséntamela: qué hace, tres cosas que te puedo pedir y qué programas necesita. Revisa cuáles me faltan y no instales nada más sin mi sí. Al final crea el archivo vacío `~/.skills-bienvenida/animador` para que no se presente otra vez.
+```
+
+Desde la terminal:
+
+```bash
+claude plugin marketplace add DevAI-MX/nbl-skills; claude plugin install animador@nbl-skills
+```
+
+```bash
+codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add animador@nbl-skills
+```
+
+<details><summary>Dónde funciona</summary>
+
+| Dónde | Estado |
+|---|---|
+| Claude Code en Mac | Sí: videos completos en los diez estilos, personaje desde fotos y animación encima de un video grabado. |
+| Windows | SIN PROBAR en una compu real. Está escrita para correr igual (usa Edge). |
+| Codex | SIN PROBAR. Va a pedir permiso para abrir el navegador. |
+| Voz de ElevenLabs | SIN PROBAR con una cuenta real. La voz grabada sí está probada. |
+| claude.ai | No: necesita tu computadora para dibujar. |
+
+</details>
+
+Versión 0.1.0 · [Bajar ZIP para claude.ai](https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/animador.zip)
 
 ### `editor-dopaminico`
 

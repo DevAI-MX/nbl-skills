@@ -18,6 +18,16 @@
       "source": "./plugins/bienvenida"
     },
     {
+      "name": "animador",
+      "description": "Hace videos verticales animados dibujados 100 % por código, con tu propio personaje y tus colores: diez estilos para elegir viendo, con texto o tu voz, música hecha por código y revisión antes de entregar. No gasta créditos.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Nomad Business Lab"
+      },
+      "category": "Video y anuncios con IA",
+      "source": "./plugins/animador"
+    },
+    {
       "name": "constructor-carruseles",
       "description": "Arma carruseles de Instagram listos para subir en 6 formatos, rehace en tu marca un carrusel viral que te gustó y te da los prompts para generar las imágenes en ChatGPT.",
       "version": "0.3.0",
