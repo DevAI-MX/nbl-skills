@@ -230,6 +230,7 @@ Después de esta skill: «Revisa mi perfil de Instagram con mi narrativa de marc
 | Generar una voz con IA en ElevenLabs | `elevenlabs-expert` |
 | Generar imagen o video con IA en Higgsfield | `higgsfield-expert` |
 | Hacer un anuncio UGC completo con IA, de la idea al video | `ugc-ad-pipeline` |
+| Leer sus chats de WhatsApp Desktop y sacar pendientes | `lector-whatsapp` |
 | Ver qué skills tiene y para qué sirve cada una | `bienvenida` |
 
 Ninguna skill del catálogo escribe anuncios de pago para Ads Manager, monta campañas, hace páginas web ni

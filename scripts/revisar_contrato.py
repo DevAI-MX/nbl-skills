@@ -15,7 +15,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 SKILLS_PROPIAS = (
     "animador", "bienvenida", "constructor-carruseles", "editor-dopaminico", "elevenlabs-expert", "higgsfield-expert",
-    "investigador-contenido", "narrativa-de-marca", "optimizador-bio-ig", "ugc-ad-pipeline",
+    "investigador-contenido", "lector-whatsapp", "narrativa-de-marca", "optimizador-bio-ig", "ugc-ad-pipeline",
 )
 SECCIONES_OBLIGATORIAS = (
     "## Primer uso", "## Alcance", "## Arranque (antes de trabajar)", "## Lo que aprovecho de las otras skills",

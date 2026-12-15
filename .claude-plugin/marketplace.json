@@ -78,6 +78,16 @@
       "source": "./plugins/investigador-contenido"
     },
     {
+      "name": "lector-whatsapp",
+      "description": "Lee tus chats de WhatsApp Desktop en Mac o Windows, transcribe las notas de voz y te dice qué prometiste, qué te pidieron y qué falta. Solo lee: nunca manda mensajes. Necesitas la app de WhatsApp instalada en tu computadora, con tu sesión abierta.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Nomad Business Lab"
+      },
+      "category": "Productividad",
+      "source": "./plugins/lector-whatsapp"
+    },
+    {
       "name": "narrativa-de-marca",
       "description": "Te entrevista con preguntas, una por una, hasta armar tu narrativa de marca: personaje, historia de origen, quiénes son, cómo piensan y a dónde van. Guarda un archivo que Claude Code y Codex cargan para hablar como tu marca.",
       "version": "0.1.0",
