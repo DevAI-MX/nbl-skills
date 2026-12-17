@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/bienvenida.sh\"",
+            "command": "echo `# <#` >/dev/null\nbash \"${CLAUDE_PLUGIN_ROOT}/hooks/bienvenida.sh\"; exit $?\n#> > $null\n. ([scriptblock]::Create((Get-Content -Raw -Encoding UTF8 -LiteralPath \"$env:CLAUDE_PLUGIN_ROOT\\hooks\\bienvenida.ps1\")))",
             "timeout": 10
           }
         ]
