@@ -65,4 +65,4 @@ Lo que contestas se guarda en `~/.nbl-skills/` (Windows: `%USERPROFILE%\.nbl-ski
 
 Baja el ZIP y súbelo en Configuración → Capacidades → Skills: https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/narrativa-de-marca.zip
 
-Versión 0.1.0.
+Versión 0.1.1.

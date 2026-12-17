@@ -95,18 +95,18 @@ class RevisarContrato(unittest.TestCase):
         self.assertIn("editor-dopaminico: el Alcance no dice «Si me piden algo fuera»", self.revisar({"editor-dopaminico": texto}))
 
     def test_arranque_sin_datos_que_necesito(self):
-        texto = skill_valida("higgsfield-expert").replace("### Datos que necesito", "### Otra")
-        self.assertIn("higgsfield-expert: el Arranque no trae la lista «Datos que necesito»", self.revisar({"higgsfield-expert": texto}))
+        texto = skill_valida("narrativa-de-marca").replace("### Datos que necesito", "### Otra")
+        self.assertIn("narrativa-de-marca: el Arranque no trae la lista «Datos que necesito»", self.revisar({"narrativa-de-marca": texto}))
 
     def test_algoritmo_con_pocos_pasos_verificables(self):
-        texto = skill_valida("ugc-ad-pipeline").replace("3. Revisión. Sale cuando: pasa la lista.", "3. Revisión.")
-        self.assertIn("ugc-ad-pipeline: el algoritmo tiene 2 pasos con «Sale cuando:» (mínimo 3)", self.revisar({"ugc-ad-pipeline": texto}))
+        texto = skill_valida("constructor-carruseles").replace("3. Revisión. Sale cuando: pasa la lista.", "3. Revisión.")
+        self.assertIn("constructor-carruseles: el algoritmo tiene 2 pasos con «Sale cuando:» (mínimo 3)", self.revisar({"constructor-carruseles": texto}))
 
     def test_algoritmo_sin_tope_ni_lista(self):
-        texto = skill_valida("ugc-ad-pipeline").replace("Tope: 3 vueltas por paso.", "").replace("### Lista de control antes de entregar", "")
-        fallas = self.revisar({"ugc-ad-pipeline": texto})
-        self.assertIn("ugc-ad-pipeline: el algoritmo no dice el tope de vueltas", fallas)
-        self.assertIn("ugc-ad-pipeline: el algoritmo no trae «### Lista de control antes de entregar»", fallas)
+        texto = skill_valida("constructor-carruseles").replace("Tope: 3 vueltas por paso.", "").replace("### Lista de control antes de entregar", "")
+        fallas = self.revisar({"constructor-carruseles": texto})
+        self.assertIn("constructor-carruseles: el algoritmo no dice el tope de vueltas", fallas)
+        self.assertIn("constructor-carruseles: el algoritmo no trae «### Lista de control antes de entregar»", fallas)
 
     def test_arranque_sin_revision_del_entorno(self):
         texto = skill_valida("bienvenida").replace("### Revisión del entorno", "### Otra")
@@ -143,8 +143,8 @@ class RevisarContrato(unittest.TestCase):
         self.assertIn("editor-dopaminico: la lista de control no revisa el cierre con «Lo que sigue:»", fallas)
 
     def test_ruta_incompleta(self):
-        texto = skill_valida("ugc-ad-pipeline").replace("| paso | `investigador-contenido` |", "")
-        self.assertIn("ugc-ad-pipeline: la ruta del catálogo no nombra a `investigador-contenido`", self.revisar({"ugc-ad-pipeline": texto}))
+        texto = skill_valida("constructor-carruseles").replace("| paso | `investigador-contenido` |", "")
+        self.assertIn("constructor-carruseles: la ruta del catálogo no nombra a `investigador-contenido`", self.revisar({"constructor-carruseles": texto}))
 
     def test_titulo_dentro_de_bloque_de_codigo_no_corta_la_seccion(self):
         texto = "## A\nuno\n```\n## no es titulo\n```\ndos\n## B\ntres"

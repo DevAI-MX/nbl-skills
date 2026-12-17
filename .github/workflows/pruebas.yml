@@ -51,7 +51,7 @@ jobs:
         run: |
           $env:USERPROFILE = Join-Path $env:RUNNER_TEMP "perfil-prueba"
           New-Item -ItemType Directory -Force $env:USERPROFILE | Out-Null
-          $skills = "animador","narrativa-de-marca","optimizador-bio-ig","investigador-contenido","lector-whatsapp","constructor-carruseles","editor-dopaminico","elevenlabs-expert","higgsfield-expert","ugc-ad-pipeline"
+          $skills = "animador","narrativa-de-marca","optimizador-bio-ig","investigador-contenido","lector-whatsapp","constructor-carruseles","editor-dopaminico"
           $dest = "$env:USERPROFILE\.claude\skills"
           New-Item -ItemType Directory -Force $dest | Out-Null
           foreach ($s in $skills) { $zip = "$env:TEMP\$s.zip"; Invoke-WebRequest "https://github.com/DevAI-MX/nbl-skills/raw/${{ github.sha }}/descargas/$s.zip" -OutFile $zip -UseBasicParsing; Expand-Archive $zip -DestinationPath $dest -Force; Remove-Item $zip }

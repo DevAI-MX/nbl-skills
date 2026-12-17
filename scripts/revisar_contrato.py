@@ -14,15 +14,15 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 SKILLS_PROPIAS = (
-    "animador", "bienvenida", "constructor-carruseles", "editor-dopaminico", "elevenlabs-expert", "higgsfield-expert",
-    "investigador-contenido", "lector-whatsapp", "narrativa-de-marca", "optimizador-bio-ig", "ugc-ad-pipeline",
+    "animador", "bienvenida", "constructor-carruseles", "editor-dopaminico", "investigador-contenido", "lector-whatsapp",
+    "narrativa-de-marca", "optimizador-bio-ig",
 )
 SECCIONES_OBLIGATORIAS = (
     "## Primer uso", "## Alcance", "## Arranque (antes de trabajar)", "## Lo que aprovecho de las otras skills",
     "## Cómo trabajo (algoritmo)", "## Al entregar: lo que sigue", "## Mapa del catálogo",
 )
 RUTA = ("narrativa-de-marca", "optimizador-bio-ig", "investigador-contenido", "constructor-carruseles",
-        "editor-dopaminico", "ugc-ad-pipeline")
+        "editor-dopaminico")
 MIN_PASOS_CON_SALIDA = 3
 PARTES_DEL_ALCANCE = ("Te ayudo con", "No hago", "Si me piden algo fuera", "te llaman por nombre")
 MAX_LINEAS_SKILL = 500

@@ -75,4 +75,4 @@ Lo que contestas se guarda en tu computadora, en `~/.nbl-skills/` (Windows: `%US
 
 Baja el ZIP y súbelo en Configuración → Capacidades → Skills: https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/investigador-contenido.zip
 
-Versión 0.3.0.
+Versión 0.3.1.

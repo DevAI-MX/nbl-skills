@@ -1,6 +1,6 @@
 {
   "name": "optimizador-bio-ig",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Revisa un perfil de Instagram propio o de un cliente con criterio de negocio y escribe una bio nueva que pasa un revisor automático. Se usa con «revisa mi perfil», «optimiza mi bio», «mi perfil no vende»,…",
   "author": {
     "name": "Abrahán Narcio"

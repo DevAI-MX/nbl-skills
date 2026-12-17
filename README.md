@@ -18,7 +18,6 @@ Cada skill trae dos frases para copiar: una para **Claude Code** y otra para **C
 2. `optimizador-bio-ig`: que tu perfil diga qué vendes. Pídele «Revisa mi perfil de Instagram» con una captura.
 3. `investigador-contenido`: qué funciona en tu nicho, con datos. Pídele «Investígame el contenido más viral de mi nicho».
 4. `constructor-carruseles` y `editor-dopaminico`: tu contenido de cada semana, con los temas y ganchos de tu investigación.
-5. Extra: `ugc-ad-pipeline` (con `elevenlabs-expert` y `higgsfield-expert`) para anuncios con IA.
 
 Si te pierdes, pregúntale a la skill `bienvenida` «¿qué sigue?».
 
@@ -29,13 +28,13 @@ Si te pierdes, pregúntale a la skill `bienvenida` «¿qué sigue?».
 **¿Las quieres todas?** En Claude Code:
 
 ```bash
-claude plugin marketplace add DevAI-MX/nbl-skills; claude plugin install animador@nbl-skills; claude plugin install constructor-carruseles@nbl-skills; claude plugin install editor-dopaminico@nbl-skills; claude plugin install elevenlabs-expert@nbl-skills; claude plugin install higgsfield-expert@nbl-skills; claude plugin install investigador-contenido@nbl-skills; claude plugin install lector-whatsapp@nbl-skills; claude plugin install narrativa-de-marca@nbl-skills; claude plugin install optimizador-bio-ig@nbl-skills; claude plugin install ugc-ad-pipeline@nbl-skills; claude plugin install gsap-skills@nbl-skills; claude plugin install impeccable@nbl-skills; claude plugin install ui-ux-pro-max@nbl-skills; claude plugin install design-taste-frontend@nbl-skills; claude plugin install web-design-guidelines@nbl-skills; claude plugin install building-components@nbl-skills; claude plugin install shadcn-ui@nbl-skills; claude plugin install seo-audit@nbl-skills; claude plugin install deep-research@nbl-skills; claude plugin install n8n-mcp-skills@nbl-skills
+claude plugin marketplace add DevAI-MX/nbl-skills; claude plugin install animador@nbl-skills; claude plugin install constructor-carruseles@nbl-skills; claude plugin install editor-dopaminico@nbl-skills; claude plugin install investigador-contenido@nbl-skills; claude plugin install lector-whatsapp@nbl-skills; claude plugin install narrativa-de-marca@nbl-skills; claude plugin install optimizador-bio-ig@nbl-skills; claude plugin install gsap-skills@nbl-skills; claude plugin install impeccable@nbl-skills; claude plugin install ui-ux-pro-max@nbl-skills; claude plugin install design-taste-frontend@nbl-skills; claude plugin install web-design-guidelines@nbl-skills; claude plugin install building-components@nbl-skills; claude plugin install shadcn-ui@nbl-skills; claude plugin install seo-audit@nbl-skills; claude plugin install deep-research@nbl-skills; claude plugin install n8n-mcp-skills@nbl-skills
 ```
 
 En Codex, las nuestras (las de otros autores van con su frase):
 
 ```bash
-codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add animador@nbl-skills; codex plugin add constructor-carruseles@nbl-skills; codex plugin add editor-dopaminico@nbl-skills; codex plugin add elevenlabs-expert@nbl-skills; codex plugin add higgsfield-expert@nbl-skills; codex plugin add investigador-contenido@nbl-skills; codex plugin add lector-whatsapp@nbl-skills; codex plugin add narrativa-de-marca@nbl-skills; codex plugin add optimizador-bio-ig@nbl-skills; codex plugin add ugc-ad-pipeline@nbl-skills
+codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add animador@nbl-skills; codex plugin add constructor-carruseles@nbl-skills; codex plugin add editor-dopaminico@nbl-skills; codex plugin add investigador-contenido@nbl-skills; codex plugin add lector-whatsapp@nbl-skills; codex plugin add narrativa-de-marca@nbl-skills; codex plugin add optimizador-bio-ig@nbl-skills
 ```
 
 ## Automatización con n8n
@@ -273,7 +272,7 @@ codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add investigador-
 
 </details>
 
-Versión 0.3.0 · [Bajar ZIP para claude.ai](https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/investigador-contenido.zip)
+Versión 0.3.1 · [Bajar ZIP para claude.ai](https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/investigador-contenido.zip)
 
 ### `deep-research`
 
@@ -338,7 +337,7 @@ codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add constructor-c
 
 </details>
 
-Versión 0.3.0 · [Bajar ZIP para claude.ai](https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/constructor-carruseles.zip)
+Versión 0.3.1 · [Bajar ZIP para claude.ai](https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/constructor-carruseles.zip)
 
 ### `narrativa-de-marca`
 
@@ -377,7 +376,7 @@ codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add narrativa-de-
 
 </details>
 
-Versión 0.1.0 · [Bajar ZIP para claude.ai](https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/narrativa-de-marca.zip)
+Versión 0.1.1 · [Bajar ZIP para claude.ai](https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/narrativa-de-marca.zip)
 
 ### `optimizador-bio-ig`
 
@@ -416,7 +415,7 @@ codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add optimizador-b
 
 </details>
 
-Versión 0.3.0 · [Bajar ZIP para claude.ai](https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/optimizador-bio-ig.zip)
+Versión 0.3.1 · [Bajar ZIP para claude.ai](https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/optimizador-bio-ig.zip)
 
 ### `seo-audit`
 
@@ -481,7 +480,7 @@ codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add lector-whatsa
 
 </details>
 
-Versión 0.1.0 · [Bajar ZIP](https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/lector-whatsapp.zip)
+Versión 0.1.1 · [Bajar ZIP](https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/lector-whatsapp.zip)
 
 ## Video y anuncios con IA
 
@@ -523,7 +522,7 @@ codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add animador@nbl-
 
 </details>
 
-Versión 0.1.0 · [Bajar ZIP para claude.ai](https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/animador.zip)
+Versión 0.1.1 · [Bajar ZIP para claude.ai](https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/animador.zip)
 
 ### `editor-dopaminico`
 
@@ -562,127 +561,5 @@ codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add editor-dopami
 
 </details>
 
-Versión 0.3.0 · [Bajar ZIP para claude.ai](https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/editor-dopaminico.zip)
+Versión 0.3.1 · [Bajar ZIP para claude.ai](https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/editor-dopaminico.zip)
 
-### `elevenlabs-expert`
-
-Voz con IA en ElevenLabs que suena humana: qué modelo, voz y ajustes usar en español mexicano, cómo clonar tu voz y qué plan necesitas para anuncios.
-
-Pégale esto a **Claude Code**:
-
-```
-Instala la skill `elevenlabs-expert` de Nomad Business Lab en mi Claude Code. Hazlo tú con tu herramienta de comandos (Bash o PowerShell, los comandos son los mismos); no me pidas que abra una terminal. Corre `claude plugin marketplace add DevAI-MX/nbl-skills` (si ya está dado de alta, sigue) y luego `claude plugin install elevenlabs-expert@nbl-skills`, y compruébalo con `claude plugin list`. Si `claude` no se reconoce o abre la app de escritorio (pasa en Windows cuando solo está la app), ofréceme instalar Claude Code; con mi sí, en Windows corre `irm https://claude.ai/install.ps1 | iex` en PowerShell y repite los comandos (si aún no se reconoce, usa `$env:USERPROFILE\.local\bin\claude.exe`). Si no quiero instalarlo o no se puede, instala la skill desde su ZIP: bájalo de https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/elevenlabs-expert.zip y descomprímelo en `~/.claude/skills/` (en Windows, `$env:USERPROFILE\.claude\skills`, con `Invoke-WebRequest` y `Expand-Archive -Force`); comprueba que quedó `elevenlabs-expert/SKILL.md` y avísame que así no le llegan las mejoras solas. Si no puedes correr comandos, dime que baje ese ZIP y lo suba en Configuración → Capacidades → Skills. Si quedó como plugin, dime cómo prender la actualización automática de `nbl-skills` (en /plugin → Marketplaces). Cuando quede, lee su `ONBOARDING.md` (si no trae, su `SKILL.md`) en la carpeta donde se instaló y preséntamela: qué hace, tres cosas que te puedo pedir y qué programas necesita. Revisa cuáles me faltan y no instales nada más sin mi sí. Al final crea el archivo vacío `~/.skills-bienvenida/elevenlabs-expert` para que no se presente otra vez.
-```
-
-O esto a **Codex**:
-
-```
-$skill-installer Instala la skill de https://github.com/DevAI-MX/nbl-skills/tree/main/plugins/elevenlabs-expert/skills/elevenlabs-expert con el nombre `elevenlabs-expert`. Cuando quede, lee su `ONBOARDING.md` (si no trae, su `SKILL.md`) en la carpeta donde se instaló y preséntamela: qué hace, tres cosas que te puedo pedir y qué programas necesita. Revisa cuáles me faltan y no instales nada más sin mi sí. Al final crea el archivo vacío `~/.skills-bienvenida/elevenlabs-expert` para que no se presente otra vez.
-```
-
-Desde la terminal:
-
-```bash
-claude plugin marketplace add DevAI-MX/nbl-skills; claude plugin install elevenlabs-expert@nbl-skills
-```
-
-```bash
-codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add elevenlabs-expert@nbl-skills
-```
-
-<details><summary>Dónde funciona</summary>
-
-| Dónde | Estado |
-|---|---|
-| Claude Code en Mac | Sí. |
-| Windows | Debería funcionar: no usa programas de tu computadora. |
-| Codex | Sí como guía, probado en Mac. Para generar, conecta ElevenLabs con `codex mcp add elevenlabs --url https://api.elevenlabs.io/v1/mcp`; esa conexión está sin probar. |
-| claude.ai | Sí, como guía; para generar, conecta ElevenLabs o usa su página. |
-
-</details>
-
-Versión 1.3.0 · [Bajar ZIP para claude.ai](https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/elevenlabs-expert.zip)
-
-### `higgsfield-expert`
-
-Imagen y video con IA en Higgsfield: qué modelo elegir, cómo escribir el prompt, cómo hacer avatares que hablan con tu voz y cómo no quemar créditos.
-
-Pégale esto a **Claude Code**:
-
-```
-Instala la skill `higgsfield-expert` de Nomad Business Lab en mi Claude Code. Hazlo tú con tu herramienta de comandos (Bash o PowerShell, los comandos son los mismos); no me pidas que abra una terminal. Corre `claude plugin marketplace add DevAI-MX/nbl-skills` (si ya está dado de alta, sigue) y luego `claude plugin install higgsfield-expert@nbl-skills`, y compruébalo con `claude plugin list`. Si `claude` no se reconoce o abre la app de escritorio (pasa en Windows cuando solo está la app), ofréceme instalar Claude Code; con mi sí, en Windows corre `irm https://claude.ai/install.ps1 | iex` en PowerShell y repite los comandos (si aún no se reconoce, usa `$env:USERPROFILE\.local\bin\claude.exe`). Si no quiero instalarlo o no se puede, instala la skill desde su ZIP: bájalo de https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/higgsfield-expert.zip y descomprímelo en `~/.claude/skills/` (en Windows, `$env:USERPROFILE\.claude\skills`, con `Invoke-WebRequest` y `Expand-Archive -Force`); comprueba que quedó `higgsfield-expert/SKILL.md` y avísame que así no le llegan las mejoras solas. Si no puedes correr comandos, dime que baje ese ZIP y lo suba en Configuración → Capacidades → Skills. Si quedó como plugin, dime cómo prender la actualización automática de `nbl-skills` (en /plugin → Marketplaces). Cuando quede, lee su `ONBOARDING.md` (si no trae, su `SKILL.md`) en la carpeta donde se instaló y preséntamela: qué hace, tres cosas que te puedo pedir y qué programas necesita. Revisa cuáles me faltan y no instales nada más sin mi sí. Al final crea el archivo vacío `~/.skills-bienvenida/higgsfield-expert` para que no se presente otra vez.
-```
-
-O esto a **Codex**:
-
-```
-$skill-installer Instala la skill de https://github.com/DevAI-MX/nbl-skills/tree/main/plugins/higgsfield-expert/skills/higgsfield-expert con el nombre `higgsfield-expert`. Cuando quede, lee su `ONBOARDING.md` (si no trae, su `SKILL.md`) en la carpeta donde se instaló y preséntamela: qué hace, tres cosas que te puedo pedir y qué programas necesita. Revisa cuáles me faltan y no instales nada más sin mi sí. Al final crea el archivo vacío `~/.skills-bienvenida/higgsfield-expert` para que no se presente otra vez.
-```
-
-Desde la terminal:
-
-```bash
-claude plugin marketplace add DevAI-MX/nbl-skills; claude plugin install higgsfield-expert@nbl-skills
-```
-
-```bash
-codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add higgsfield-expert@nbl-skills
-```
-
-<details><summary>Dónde funciona</summary>
-
-| Dónde | Estado |
-|---|---|
-| Claude Code en Mac | Sí. |
-| Windows | Debería funcionar: no usa programas de tu computadora. |
-| Codex | Sí como guía, probado en Mac. Para generar, conecta Higgsfield con `codex mcp add higgsfield --url https://mcp.higgsfield.ai/mcp`; esa conexión está sin probar. |
-| claude.ai | Sí, como guía; para generar, conecta Higgsfield o usa su página. |
-
-</details>
-
-Versión 2.2.0 · [Bajar ZIP para claude.ai](https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/higgsfield-expert.zip)
-
-### `ugc-ad-pipeline`
-
-Un anuncio UGC vertical de principio a fin: brief, guion, voz, persona, lip-sync, edición y entrega, usando ElevenLabs y Higgsfield.
-
-Pégale esto a **Claude Code**:
-
-```
-Instala la skill `ugc-ad-pipeline` de Nomad Business Lab en mi Claude Code. Hazlo tú con tu herramienta de comandos (Bash o PowerShell, los comandos son los mismos); no me pidas que abra una terminal. Corre `claude plugin marketplace add DevAI-MX/nbl-skills` (si ya está dado de alta, sigue) y luego `claude plugin install ugc-ad-pipeline@nbl-skills`, y compruébalo con `claude plugin list`. Si `claude` no se reconoce o abre la app de escritorio (pasa en Windows cuando solo está la app), ofréceme instalar Claude Code; con mi sí, en Windows corre `irm https://claude.ai/install.ps1 | iex` en PowerShell y repite los comandos (si aún no se reconoce, usa `$env:USERPROFILE\.local\bin\claude.exe`). Si no quiero instalarlo o no se puede, instala la skill desde su ZIP: bájalo de https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/ugc-ad-pipeline.zip y descomprímelo en `~/.claude/skills/` (en Windows, `$env:USERPROFILE\.claude\skills`, con `Invoke-WebRequest` y `Expand-Archive -Force`); comprueba que quedó `ugc-ad-pipeline/SKILL.md` y avísame que así no le llegan las mejoras solas. Si no puedes correr comandos, dime que baje ese ZIP y lo suba en Configuración → Capacidades → Skills. Si quedó como plugin, dime cómo prender la actualización automática de `nbl-skills` (en /plugin → Marketplaces). Cuando quede, lee su `ONBOARDING.md` (si no trae, su `SKILL.md`) en la carpeta donde se instaló y preséntamela: qué hace, tres cosas que te puedo pedir y qué programas necesita. Revisa cuáles me faltan y no instales nada más sin mi sí. Al final crea el archivo vacío `~/.skills-bienvenida/ugc-ad-pipeline` para que no se presente otra vez.
-```
-
-O esto a **Codex**:
-
-```
-$skill-installer Instala la skill de https://github.com/DevAI-MX/nbl-skills/tree/main/plugins/ugc-ad-pipeline/skills/ugc-ad-pipeline con el nombre `ugc-ad-pipeline`. Cuando quede, lee su `ONBOARDING.md` (si no trae, su `SKILL.md`) en la carpeta donde se instaló y preséntamela: qué hace, tres cosas que te puedo pedir y qué programas necesita. Revisa cuáles me faltan y no instales nada más sin mi sí. Al final crea el archivo vacío `~/.skills-bienvenida/ugc-ad-pipeline` para que no se presente otra vez.
-```
-
-Desde la terminal:
-
-```bash
-claude plugin marketplace add DevAI-MX/nbl-skills; claude plugin install ugc-ad-pipeline@nbl-skills
-```
-
-```bash
-codex plugin marketplace add DevAI-MX/nbl-skills; codex plugin add ugc-ad-pipeline@nbl-skills
-```
-
-<details><summary>Dónde funciona</summary>
-
-| Dónde | Estado |
-|---|---|
-| Claude Code en Mac | Se instala. Falta probar un anuncio completo. |
-| Windows | Debería funcionar; todavía no se ha probado en una Windows real. |
-| Codex | Debería funcionar; todavía no se ha probado. |
-| claude.ai | El brief, el guion y el plan; la edición necesita ffmpeg en tu computadora. |
-
-</details>
-
-Versión 1.3.0 · [Bajar ZIP para claude.ai](https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/ugc-ad-pipeline.zip)
-
----
-
-Hay una página lista por skill en [`paginas/`](paginas/) (la usamos en Skool).
-
-Este repo se genera solo desde el baúl privado de Devia; los cambios aquí se pierden en la siguiente publicación.

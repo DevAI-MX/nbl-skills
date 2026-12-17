@@ -21,9 +21,16 @@ Si trae silencios, muletillas o varias tomas, primero va con `editor-dopaminico`
 ## Su voz en ElevenLabs (opcional)
 **Estado: SIN PROBAR con una cuenta real.** Está probado contra un servidor de mentira. Dilo la primera vez.
 
-La cuenta, el plan y el gasto son de la persona. Elegir o clonar la voz, el modelo y la licencia es de `elevenlabs-expert`; aquí solo se usa la que ya aprobó.
+La cuenta, el plan y el gasto son de la persona. La voz se elige o se clona en la página de ElevenLabs; aquí solo se usa la que ya aprobó.
 
-- **Camino A, su llave.** Ella misma la pone en la variable `ELEVENLABS_API_KEY` de su computadora (pasos en la skill `elevenlabs-expert`). Nunca se la pidas en el chat ni la escribas en un archivo.
+- **Camino A, su llave.** Ella misma la pone en la variable `ELEVENLABS_API_KEY` de su computadora. Nunca se la pidas en el chat ni la escribas en un archivo.
+  Cómo la pone (dale estos pasos tal cual):
+  - Saca la llave en elevenlabs.io → *Developers* → *API Keys* → *Create API Key*. Basta con el permiso de *Text to Speech*; si la página deja ponerle límite de créditos, que se lo ponga.
+  - **Mac:** en la Terminal escribe `read -rs "k?Pega tu llave y da Enter: "; echo "export ELEVENLABS_API_KEY=$k" >> ~/.zshrc; unset k`. Pega la llave (no se ve al pegarla) y da Enter.
+  - **Windows:** *Inicio* → «variables de entorno» → *Editar las variables de entorno de esta cuenta* → *Nueva*. Nombre: `ELEVENLABS_API_KEY`. Valor: su llave. *Aceptar*.
+  - Cierra y vuelve a abrir Claude Code o Codex para que la vea. Revísalo con `animador.mjs entorno`: dice si la llave está, sin mostrarla.
+  - Si la llave se filtra, que la borre en la misma página y saque otra.
+  Licencia: el plan gratis de ElevenLabs no permite uso comercial; para un video de marca o de un cliente necesita un plan pagado. El acento sale de la voz que elija, no de un ajuste.
   1. Escribe el texto en `voz.txt`.
   2. `animador.mjs voz estimar <carpeta>` dice cuántos caracteres son.
   3. Díselo: «Esto gasta 312 caracteres de tu plan. ¿Lo genero?» **Espera el sí.** Cada repetición vuelve a gastar.

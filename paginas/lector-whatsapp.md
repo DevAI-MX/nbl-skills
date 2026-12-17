@@ -80,4 +80,4 @@ No manda, responde ni reacciona mensajes, no es un bot y no lee el WhatsApp de o
 
 Ahí no funciona, porque necesita leer la app de WhatsApp de tu computadora. Úsala en Claude Code o en Codex.
 
-Versión 0.1.0.
+Versión 0.1.1.

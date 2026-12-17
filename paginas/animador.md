@@ -71,7 +71,7 @@ Es opcional y la pagas tú en tu cuenta de ElevenLabs. Antes de generar, la skil
 
 ## Lo que no hace
 
-No edita videos grabados (para eso está `editor-dopaminico`; juntas te ponen tu personaje encima de tu video), no genera video ni imagen con IA (`higgsfield-expert`), no clona tu voz (`elevenlabs-expert`) y no publica.
+No edita videos grabados (para eso está `editor-dopaminico`; juntas te ponen tu personaje encima de tu video), no genera video ni imagen con IA, no clona tu voz (eso se hace en ElevenLabs) y no publica.
 
 ## Dónde funciona
 
@@ -87,4 +87,4 @@ No edita videos grabados (para eso está `editor-dopaminico`; juntas te ponen tu
 
 Baja el ZIP y súbelo en Configuración → Capacidades → Skills: https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/animador.zip
 
-Versión 0.1.0.
+Versión 0.1.1.
