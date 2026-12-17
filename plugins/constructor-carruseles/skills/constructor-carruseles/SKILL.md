@@ -430,9 +430,11 @@ Después de esta skill: «Edítame un reel sobre el mismo tema» (`editor-dopami
 | Investigar con datos qué funciona en Instagram o en anuncios de Meta | `investigador-contenido` |
 | Hacer un carrusel de Instagram | `constructor-carruseles` |
 | Editar un reel o un short ya grabado | `editor-dopaminico` |
+| Hacer un video animado con su propio personaje, sin salir a cámara | `animador` |
 | Generar una voz con IA en ElevenLabs | `elevenlabs-expert` |
 | Generar imagen o video con IA en Higgsfield | `higgsfield-expert` |
 | Hacer un anuncio UGC completo con IA, de la idea al video | `ugc-ad-pipeline` |
+| Leer sus chats de WhatsApp Desktop y sacar pendientes | `lector-whatsapp` |
 | Ver qué skills tiene y para qué sirve cada una | `bienvenida` |
 
 Ninguna skill del catálogo escribe anuncios de pago para Ads Manager, monta campañas, hace páginas web ni

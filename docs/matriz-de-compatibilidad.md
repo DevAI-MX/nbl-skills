@@ -90,3 +90,15 @@ No hay una máquina con Windows a la mano. Estado de esas dos columnas:
 2. **Skills en un chat:** en una PC con Windows (o una VM con Parallels o UTM en la Mac), instalar Claude Code y Codex,
    instalar cada skill con su frase del README y correr los mismos encargos de esta tabla. Anotar PASA o FALLA con
    lo que respondió.
+
+## Skills nuevas del 15-dic-2026
+
+Corridas en la Mac de Eduardo. Faltan Codex con una corrida completa y Windows en un chat.
+
+| Skill | Mac + Claude Code | Mac + Codex | Windows + Claude Code | Windows + Codex |
+|---|---|---|---|---|
+| animador | PASA: videos completos en los diez estilos, personaje desde fotos y capa transparente | SIN PROBAR | SIN PROBAR | SIN PROBAR |
+| lector-whatsapp | PASA: lee chats reales con historial, notas de voz e imágenes | Parcial: encuentra los chats; un resumen completo, SIN PROBAR | **FALLA**: abre, lista, busca y cierra, pero solo trajo el último mensaje de cada chat (5-dic). El arreglo está puesto y SIN PROBAR | SIN PROBAR |
+
+- **lector-whatsapp en Windows:** el 8-dic, en la Windows de GitHub, WhatsApp 2.2647.101.0 no abrió en modo lectura. Esa
+  máquina no tiene sesión de WhatsApp y la causa no se ha investigado.

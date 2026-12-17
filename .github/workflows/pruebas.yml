@@ -23,6 +23,26 @@ jobs:
         run: python -m pip install pytest numpy pillow
       - name: Contrato y pruebas de todas las skills
         run: python scripts/probar_todo.py
+      # Animador: dos videos completos (uno dibujado y uno 3D) con el navegador de la máquina, para saber si de verdad funciona en Windows.
+      - name: ffmpeg para los videos de animador
+        shell: bash
+        run: if [ "$RUNNER_OS" = "Windows" ]; then choco install ffmpeg -y --no-progress; else brew install ffmpeg; fi
+      - name: Videos completos con animador
+        shell: bash
+        run: |
+          A=plugins/animador/skills/animador
+          node $A/scripts/animador.mjs entorno || true
+          for e in papel bloques; do
+            mkdir -p "prueba animador/$e" && cp $A/assets/ejemplos/$e/*.json "prueba animador/$e/"
+            node $A/scripts/animador.mjs video "prueba animador/$e" --nombre "$e"
+          done
+      - name: Guardar los videos para verlos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: animador-${{ matrix.os }}
+          path: prueba animador/*/salida/*
+          if-no-files-found: ignore
       # El mismo comando que se le pasa a quien no puede instalar desde un chat en Windows (10-dic-2026), tal cual,
       # en Windows PowerShell 5.1 y con un perfil de prueba. Baja los ZIP publicados en main.
       - name: Instalación manual de los ZIP en Windows PowerShell
@@ -31,10 +51,10 @@ jobs:
         run: |
           $env:USERPROFILE = Join-Path $env:RUNNER_TEMP "perfil-prueba"
           New-Item -ItemType Directory -Force $env:USERPROFILE | Out-Null
-          $skills = "narrativa-de-marca","optimizador-bio-ig","investigador-contenido","constructor-carruseles","editor-dopaminico","elevenlabs-expert","higgsfield-expert","ugc-ad-pipeline"
+          $skills = "animador","narrativa-de-marca","optimizador-bio-ig","investigador-contenido","lector-whatsapp","constructor-carruseles","editor-dopaminico","elevenlabs-expert","higgsfield-expert","ugc-ad-pipeline"
           $dest = "$env:USERPROFILE\.claude\skills"
           New-Item -ItemType Directory -Force $dest | Out-Null
-          foreach ($s in $skills) { $zip = "$env:TEMP\$s.zip"; Invoke-WebRequest "https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/$s.zip" -OutFile $zip -UseBasicParsing; Expand-Archive $zip -DestinationPath $dest -Force; Remove-Item $zip }
+          foreach ($s in $skills) { $zip = "$env:TEMP\$s.zip"; Invoke-WebRequest "https://github.com/DevAI-MX/nbl-skills/raw/${{ github.sha }}/descargas/$s.zip" -OutFile $zip -UseBasicParsing; Expand-Archive $zip -DestinationPath $dest -Force; Remove-Item $zip }
           Get-ChildItem $dest | Select-Object Name
           $faltan = $skills | Where-Object { -not (Test-Path (Join-Path $dest "$_\SKILL.md")) }
           if ($faltan) { throw "No quedaron: $($faltan -join ', ')" }

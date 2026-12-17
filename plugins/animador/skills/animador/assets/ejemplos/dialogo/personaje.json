@@ -1,0 +1,16 @@
+{
+ "nombre": "Caro",
+ "piel": "#f1c7a1",
+ "pelo": "#a8482a",
+ "peinado": "bob",
+ "pecas": true,
+ "ojos": "punto",
+ "ropa": {
+  "prenda": "vestido",
+  "color": "#3f6fb5",
+  "color2": "#f6f0dc"
+ },
+ "zapatos": "#2b2b30",
+ "accesorio": "moño",
+ "color_accesorio": "#f2c230"
+}

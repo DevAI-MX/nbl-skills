@@ -1,8 +1,8 @@
 # Contrato de las skills propias del catálogo
 
-Este documento fija lo que toda skill propia de Nomad Business Lab cumple. Se aplica a: `bienvenida`,
+Este documento fija lo que toda skill propia de Nomad Business Lab cumple. Se aplica a: `animador`, `bienvenida`,
 `constructor-carruseles`, `editor-dopaminico`, `elevenlabs-expert`, `higgsfield-expert`,
-`investigador-contenido`, `narrativa-de-marca`, `optimizador-bio-ig` y `ugc-ad-pipeline`. Las skills de terceros
+`investigador-contenido`, `lector-whatsapp`, `narrativa-de-marca`, `optimizador-bio-ig` y `ugc-ad-pipeline`. Las skills de terceros
 (GSAP, impeccable y las demás) no se tocan: se instalan tal cual desde su repositorio.
 
 Antes de publicar una skill nueva o un cambio, corre `python3 scripts/revisar_contrato.py` (Windows:
@@ -192,9 +192,11 @@ recomienda, no obliga: si la persona pide otra cosa, se hace lo que pidió.
 | Investigar con datos qué funciona en Instagram o en anuncios de Meta | `investigador-contenido` |
 | Hacer un carrusel de Instagram | `constructor-carruseles` |
 | Editar un reel o un short ya grabado | `editor-dopaminico` |
+| Hacer un video animado con su propio personaje, sin salir a cámara | `animador` |
 | Generar una voz con IA en ElevenLabs | `elevenlabs-expert` |
 | Generar imagen o video con IA en Higgsfield | `higgsfield-expert` |
 | Hacer un anuncio UGC completo con IA, de la idea al video | `ugc-ad-pipeline` |
+| Leer sus chats de WhatsApp Desktop y sacar pendientes | `lector-whatsapp` |
 | Ver qué skills tiene y para qué sirve cada una | `bienvenida` |
 
 Ninguna skill del catálogo escribe anuncios de pago para Ads Manager, monta campañas, hace páginas web ni

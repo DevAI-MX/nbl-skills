@@ -1,0 +1,5 @@
+{"estilo":"papel","escenas":[
+{"dur":2.6,"lugar":"cuarto","hora":"noche","accion":"preocupado","texto":"¿Y si nadie me compra?","clave":"nadie"},
+{"dur":2.8,"lugar":"oficina","hora":"dia","accion":"idea","texto":"Pregunta antes de vender","clave":"Pregunta","muestra":{"tipo":"lista","titulo":"Mi plan","puntos":["Hablar con 10","Anotar dudas","Responder hoy"],"ritmo":0.6}},
+{"dur":3,"lugar":"cafe","hora":"dia","accion":"celular","texto":"Llega el primer pedido","clave":"primer pedido","muestra":{"tipo":"celular","titulo":"Ana","mensajes":[{"de":"ella","texto":"¿Todavía tienes galletas?"},{"de":"yo","texto":"¡Claro! ¿Cuántas cajas?"}]}},
+{"dur":2.6,"lugar":"calle","hora":"dia","accion":"celebra","texto":"Y se acabaron todas","clave":"todas","reacciones":true}]}

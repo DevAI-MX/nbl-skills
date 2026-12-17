@@ -1,0 +1,13 @@
+{
+ "nombre": "Tacho",
+ "tipo": "objeto",
+ "objeto": "taza",
+ "piel": "#e8533f",
+ "pelo": "#5a2d1c",
+ "ojos": "grandes",
+ "zapatos": "#3b2a20",
+ "ropa": {
+  "color": "#e8533f",
+  "color2": "#ffe9c9"
+ }
+}

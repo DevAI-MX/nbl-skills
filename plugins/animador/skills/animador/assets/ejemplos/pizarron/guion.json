@@ -1,0 +1,40 @@
+{
+ "estilo": "pizarron",
+ "escenas": [
+  {
+   "dur": 2.8,
+   "accion": "habla",
+   "texto": "¿Por qué no te compran?",
+   "clave": "no"
+  },
+  {
+   "dur": 3.2,
+   "accion": "senala",
+   "texto": "Hablas de ti",
+   "clave": "ti",
+   "muestra": {
+    "tipo": "lista",
+    "titulo": "Tu mensaje",
+    "puntos": [
+     "no: 10 años de experiencia",
+     "no: Somos líderes",
+     "si: Te quito este dolor"
+    ],
+    "ritmo": 0.7
+   }
+  },
+  {
+   "dur": 2.8,
+   "accion": "idea",
+   "texto": "Habla de su problema",
+   "clave": "su problema"
+  },
+  {
+   "dur": 2.6,
+   "accion": "celebra",
+   "texto": "Y escuchan",
+   "clave": "escuchan",
+   "reacciones": true
+  }
+ ]
+}

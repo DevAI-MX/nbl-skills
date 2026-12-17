@@ -1,0 +1,11 @@
+{
+  "name": "lector-whatsapp",
+  "version": "0.1.0",
+  "description": "Lee TUS chats de WhatsApp Desktop en Mac o Windows (texto, notas de voz, imágenes y documentos) y te dice qué prometiste, qué te pidieron y qué falta. Solo lee, nunca manda. Se usa con «¿qué me pidió Juan?», «resúmeme el grupo», «ponte al día con WhatsApp»,…",
+  "author": {
+    "name": "Nomad Business Lab"
+  },
+  "dependencies": [
+    "bienvenida"
+  ]
+}

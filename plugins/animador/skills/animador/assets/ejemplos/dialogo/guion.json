@@ -1,0 +1,67 @@
+{
+ "estilo": "dialogo",
+ "amigo": {
+  "nombre": "Beto",
+  "tipo": "animal",
+  "especie": "ajolote",
+  "piel": "#f2a6c0",
+  "pelo": "#d9607f",
+  "ropa": {
+   "prenda": "bata",
+   "color": "#ffffff",
+   "color2": "#5aa06a"
+  }
+ },
+ "escenas": [
+  {
+   "dur": 2.4,
+   "lugar": "cafe",
+   "hora": "dia",
+   "con": "amigo",
+   "habla": "yo",
+   "plano": "general",
+   "accion": "habla",
+   "texto": "¿Cuánto cobro por esto?",
+   "clave": "cobro"
+  },
+  {
+   "dur": 2.4,
+   "lugar": "cafe",
+   "hora": "dia",
+   "con": "amigo",
+   "habla": "otro",
+   "texto": "¿Cuánto te cuesta hacerlo?",
+   "clave": "cuesta"
+  },
+  {
+   "dur": 2,
+   "lugar": "cafe",
+   "hora": "dia",
+   "con": "amigo",
+   "habla": "yo",
+   "accion": "duda",
+   "texto": "Mmm... no sé",
+   "clave": "no sé"
+  },
+  {
+   "dur": 2.6,
+   "lugar": "cafe",
+   "hora": "dia",
+   "con": "amigo",
+   "habla": "otro",
+   "texto": "Entonces estás regalando",
+   "clave": "regalando"
+  },
+  {
+   "dur": 2.2,
+   "lugar": "cafe",
+   "hora": "dia",
+   "con": "amigo",
+   "habla": "yo",
+   "plano": "general",
+   "accion": "preocupado",
+   "texto": "¡Voy por la libreta!",
+   "clave": "libreta"
+  }
+ ]
+}

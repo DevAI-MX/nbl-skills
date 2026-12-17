@@ -1,0 +1,17 @@
+{
+ "nombre": "Teo",
+ "piel": "#f1c7a1",
+ "pelo": "#8a5a34",
+ "peinado": "puntas",
+ "ojos": "grandes",
+ "ropa": {
+  "prenda": "sudadera",
+  "color": "#3aa873",
+  "color2": "#f6f0dc",
+  "detalle": "rayo"
+ },
+ "pantalon": "#34406b",
+ "zapatos": "#e8533f",
+ "accesorio": "gorra",
+ "color_accesorio": "#34406b"
+}
