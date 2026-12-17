@@ -69,4 +69,4 @@ Lo que contestas se guarda en `~/.nbl-skills/` (Windows: `%USERPROFILE%\.nbl-ski
 
 Baja el ZIP y súbelo en Configuración → Capacidades → Skills: https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/optimizador-bio-ig.zip
 
-Versión 0.3.0.
+Versión 0.3.1.

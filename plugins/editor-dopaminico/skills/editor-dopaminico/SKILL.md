@@ -41,9 +41,7 @@ En Windows, donde este documento diga `python3` usa `py -3` (o `python`).
 - Enseñarte a grabarte (luz, encuadre, micrófono): ninguna skill del catálogo lo hace.
 - Motion graphics puros sin persona a cámara: ninguna skill del catálogo lo hace (aquí solo se apoyan el audio y los
   subtítulos).
-- Generar una voz con IA: `elevenlabs-expert`.
-- Generar imagen o video con IA: `higgsfield-expert`.
-- Hacer un anuncio UGC completo con IA, de la idea al video: `ugc-ad-pipeline`.
+- Generar voz, imagen o video con IA, o un anuncio UGC completo: ninguna skill del catálogo lo hace.
 - Investigar qué reels funcionan en tu nicho: `investigador-contenido`.
 - Hacer un carrusel: `constructor-carruseles`.
 - Publicar, programar o mandar el video a un cliente: ninguna skill del catálogo lo hace. Entrego el archivo y tú
@@ -195,7 +193,6 @@ script con `python3` (o `py -3`). Pruebas: `uvx --with numpy pytest -q scripts/p
 Al arrancar, además de `perfil.md`, `marca.md` y tu archivo, lee `~/.nbl-skills/avances.md` si existe: ahí
 cada skill anota lo que entregó. Úsalo así:
 - Entregas de `investigador-contenido`: los ganchos y formatos que ganaron, para proponer el gancho y la referencia.
-- Entregas de `elevenlabs-expert`: la voz y los ajustes aprobados, si el video lleva voz generada.
 - Entregas anteriores de esta skill: música y formatos ya usados, para no repetirlos seguido.
 Lo que tomes de ahí dilo en una línea («Uso el tema 1 de tu investigación del 3-dic»). Si una entrada no
 cuadra con lo que la persona dice hoy, manda lo que dice hoy. No inventes entregas que no estén anotadas.
@@ -386,7 +383,6 @@ Las skills se instalan por separado y no pueden leerse entre sí: esta tabla se 
 | 3 | Saber con datos qué funciona en tu nicho | `investigador-contenido` | `avances.md` tiene una entrega de `investigador-contenido` | «Investígame el contenido más viral de mi nicho» |
 | 4 | Publicar carruseles cada semana | `constructor-carruseles` | se repite | «Hazme un carrusel con el tema 1 de mi investigación» |
 | 5 | Publicar reels cada semana | `editor-dopaminico` | se repite | «Edítame este video» (con el archivo) |
-| Extra | Anuncios con IA, de la idea al video | `ugc-ad-pipeline` (usa `elevenlabs-expert` y `higgsfield-expert`) | se repite | «Hazme un anuncio UGC de mi oferta» |
 
 Para elegir lo que sigue: el primer paso del 1 al 3 que no esté hecho. Si los tres están hechos, lo que dice
 «Después de esta skill» abajo. Si la skill que toca no está instalada, di que existe en el catálogo de Nomad y
@@ -410,9 +406,6 @@ Después de esta skill: «Convierte este reel en un carrusel» (`constructor-car
 | Hacer un carrusel de Instagram | `constructor-carruseles` |
 | Editar un reel o un short ya grabado | `editor-dopaminico` |
 | Hacer un video animado con su propio personaje, sin salir a cámara | `animador` |
-| Generar una voz con IA en ElevenLabs | `elevenlabs-expert` |
-| Generar imagen o video con IA en Higgsfield | `higgsfield-expert` |
-| Hacer un anuncio UGC completo con IA, de la idea al video | `ugc-ad-pipeline` |
 | Leer sus chats de WhatsApp Desktop y sacar pendientes | `lector-whatsapp` |
 | Ver qué skills tiene y para qué sirve cada una | `bienvenida` |
 

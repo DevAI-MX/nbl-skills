@@ -67,7 +67,7 @@ Lo que contestas se guarda en `~/.nbl-skills/` (Windows: `%USERPROFILE%\.nbl-ski
 
 ## Lo que no hace
 
-No escribe guiones ni ganchos, no enseña a grabarse, no genera voz ni video con IA (para eso están `elevenlabs-expert` y `higgsfield-expert`) y no publica: te entrega el archivo y tú decides.
+No escribe guiones ni ganchos, no enseña a grabarse, no genera voz ni video con IA y no publica: te entrega el archivo y tú decides.
 
 ## Dónde funciona
 
@@ -82,4 +82,4 @@ No escribe guiones ni ganchos, no enseña a grabarse, no genera voz ni video con
 
 Baja el ZIP y súbelo en Configuración → Capacidades → Skills: https://github.com/DevAI-MX/nbl-skills/raw/main/descargas/editor-dopaminico.zip
 
-Versión 0.3.0.
+Versión 0.3.1.

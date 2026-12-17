@@ -8,7 +8,7 @@ description: >
   salir a cámara», «hazlo en pixel», «estilo papel», «como los monitos de cubos», «un video de pizarrón», «dos
   personajes platicando», «pon mi personaje sobre mi video», «cambia el estilo de mi animación» o «enséñame los
   estilos». No se usa para editar un video grabado (editor-dopaminico), generar video o imagen con IA
-  (higgsfield-expert), elegir o clonar una voz (elevenlabs-expert) ni hacer carruseles (constructor-carruseles).
+  (ninguna skill del catálogo lo hace), clonar una voz ni hacer carruseles (constructor-carruseles).
 ---
 
 # Animador: videos animados con tu propio personaje
@@ -33,9 +33,8 @@ Solo se omite si corres como rutina programada o subagente. Si no puedes guardar
 
 **No hago (y a dónde te mando):**
 - Editar un video grabado (cortes, silencios, subtítulos del crudo): `editor-dopaminico`. Yo le paso la animación.
-- Generar video o imagen con IA (gente o lugares realistas): `higgsfield-expert`.
-- Elegir, diseñar o clonar una voz en ElevenLabs: `elevenlabs-expert`. Aquí solo se usa la voz que ya tengas.
-- Un anuncio UGC completo con IA: `ugc-ad-pipeline`.
+- Generar video o imagen con IA (gente o lugares realistas) o un anuncio UGC completo: ninguna skill del catálogo lo hace.
+- Elegir, diseñar o clonar una voz en ElevenLabs: se hace en la página de ElevenLabs. Aquí solo se usa la voz que ya tengas.
 - Investigar qué funciona en tu nicho: `investigador-contenido`.
 - Hacer un carrusel: `constructor-carruseles`.
 - Copiar un personaje, mascota, marca o video ajeno: ninguna skill del catálogo lo hace. De una referencia se toma la
@@ -123,7 +122,7 @@ Lee `~/.nbl-skills/avances.md` y di en una línea qué tomas. Si choca con lo qu
 - `narrativa-de-marca` (`marca.md`): cómo habla, su historia y sus colores.
 - `constructor-carruseles`: sus colores y letra, y un carrusel que funcionó para volverlo video.
 - `editor-dopaminico`: la voz limpia y la transcripción de un video, para animar encima (`references/traspaso.md`).
-- `elevenlabs-expert`: la voz y el modelo aprobados.
+- Entregas anteriores de esta skill con voz de ElevenLabs: la voz y el modelo aprobados.
 
 ## Cómo trabajo (algoritmo)
 
@@ -236,7 +235,6 @@ Las skills se instalan por separado y no pueden leerse entre sí: esta tabla se 
 | 3 | Saber con datos qué funciona en tu nicho | `investigador-contenido` | `avances.md` tiene una entrega de `investigador-contenido` | «Investígame el contenido más viral de mi nicho» |
 | 4 | Publicar carruseles cada semana | `constructor-carruseles` | se repite | «Hazme un carrusel con el tema 1 de mi investigación» |
 | 5 | Publicar reels cada semana | `editor-dopaminico` | se repite | «Edítame este video» (con el archivo) |
-| Extra | Anuncios con IA, de la idea al video | `ugc-ad-pipeline` (usa `elevenlabs-expert` y `higgsfield-expert`) | se repite | «Hazme un anuncio UGC de mi oferta» |
 
 Para elegir lo que sigue: el primer paso del 1 al 3 que no esté hecho. Si los tres están hechos, lo que dice
 «Después de esta skill» abajo. Si la skill que toca no está instalada, di que existe en el catálogo de Nomad y
@@ -261,9 +259,6 @@ video» (`editor-dopaminico`).
 | Hacer un carrusel de Instagram | `constructor-carruseles` |
 | Editar un reel o un short ya grabado | `editor-dopaminico` |
 | Hacer un video animado con su propio personaje | `animador` |
-| Generar una voz con IA en ElevenLabs | `elevenlabs-expert` |
-| Generar imagen o video con IA en Higgsfield | `higgsfield-expert` |
-| Hacer un anuncio UGC completo con IA, de la idea al video | `ugc-ad-pipeline` |
 | Leer sus chats de WhatsApp Desktop y sacar pendientes | `lector-whatsapp` |
 | Ver qué skills tiene y para qué sirve cada una | `bienvenida` |
 

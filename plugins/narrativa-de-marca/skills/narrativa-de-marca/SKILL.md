@@ -39,8 +39,7 @@ Solo se omite si corres como rutina programada o subagente. Si no puedes guardar
 - Hacer carruseles: `constructor-carruseles`.
 - Investigar qué contenido o qué anuncios funcionan en tu nicho: `investigador-contenido`.
 - Editar un reel ya grabado: `editor-dopaminico`.
-- Guiones de anuncio UGC con IA: `ugc-ad-pipeline`.
-- Guiones de reels orgánicos, copy de ventas, correos o anuncios de pago para Ads Manager: ninguna skill del catálogo lo hace.
+- Guiones de reels orgánicos o de anuncios UGC, copy de ventas, correos o anuncios de pago para Ads Manager: ninguna skill del catálogo lo hace.
 - Escribir tu historia por ti o inventar lo que no me contaste: nadie debería hacerlo.
 
 **Si me piden algo fuera de esto:**
@@ -203,7 +202,6 @@ Las skills se instalan por separado y no pueden leerse entre sí: esta tabla se 
 | 3 | Saber con datos qué funciona en tu nicho | `investigador-contenido` | `avances.md` tiene una entrega de `investigador-contenido` | «Investígame el contenido más viral de mi nicho» |
 | 4 | Publicar carruseles cada semana | `constructor-carruseles` | se repite | «Hazme un carrusel con el tema 1 de mi investigación» |
 | 5 | Publicar reels cada semana | `editor-dopaminico` | se repite | «Edítame este video» (con el archivo) |
-| Extra | Anuncios con IA, de la idea al video | `ugc-ad-pipeline` (usa `elevenlabs-expert` y `higgsfield-expert`) | se repite | «Hazme un anuncio UGC de mi oferta» |
 
 Para elegir lo que sigue: el primer paso del 1 al 3 que no esté hecho. Si los tres están hechos, lo que dice
 «Después de esta skill» abajo. Si la skill que toca no está instalada, di que existe en el catálogo de Nomad y
@@ -227,9 +225,6 @@ Después de esta skill: «Revisa mi perfil de Instagram con mi narrativa de marc
 | Hacer un carrusel de Instagram | `constructor-carruseles` |
 | Editar un reel o un short ya grabado | `editor-dopaminico` |
 | Hacer un video animado con su propio personaje, sin salir a cámara | `animador` |
-| Generar una voz con IA en ElevenLabs | `elevenlabs-expert` |
-| Generar imagen o video con IA en Higgsfield | `higgsfield-expert` |
-| Hacer un anuncio UGC completo con IA, de la idea al video | `ugc-ad-pipeline` |
 | Leer sus chats de WhatsApp Desktop y sacar pendientes | `lector-whatsapp` |
 | Ver qué skills tiene y para qué sirve cada una | `bienvenida` |
 
